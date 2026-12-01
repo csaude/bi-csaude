@@ -1,0 +1,28 @@
+# One file for the whole repo: it applies to every folder below it.
+# It decides what Git takes when you commit. Ignored files are never pushed,
+# and a pull or branch switch never deletes them from your laptop.
+
+# ---- Power BI ----
+# Data and per-person settings: never in Git
+**/.pbi/cache.abf
+**/.pbi/localSettings.json
+# A PBIX contains data: we commit the project folders instead
+*.pbix
+
+# ---- Superset ----
+# Commit the unzipped export, never the zip
+superset/**/*.zip
+# Pipeline secrets and data
+*.env
+**/secrets/
+*service_account*.json
+# Data files (to add a CSV that truly belongs: git add -f file.csv)
+*.csv
+
+# ---- System files ----
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
+__pycache__/
+.venv/

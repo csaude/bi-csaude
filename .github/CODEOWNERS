@@ -1,0 +1,9 @@
+# Who maintains what. One line per folder: the path, then the maintainer's GitHub username.
+# On GitHub's free plan this is a list for the team; GitHub doesn't request reviews automatically.
+# Maintainers need write access to the repo. Later lines win when paths overlap.
+#
+# Fill in after the workspace is connected and the folder names are known, e.g.:
+# /powerbi/<ws>/BoletimMensal/        @<maintainer-username>
+# /powerbi/<ws>/MonitoriaDigitacao/   @<maintainer-username>
+# /superset/                          @<maintainer-username>
+# /docs/                              @<maintainer-username>
