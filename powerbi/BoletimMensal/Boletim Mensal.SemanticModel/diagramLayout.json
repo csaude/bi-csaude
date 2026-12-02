@@ -4,8 +4,8 @@
     {
       "ordinal": 0,
       "scrollPosition": {
-        "x": 228.88888041178387,
-        "y": 58.888886769612633
+        "x": 3747.8358356972217,
+        "y": 143.69328486553815
       },
       "nodes": [
         {
@@ -19,7 +19,7 @@
             "height": 128,
             "width": 234
           },
-          "zIndex": 36
+          "zIndex": 40
         },
         {
           "location": {
@@ -31,7 +31,7 @@
             "height": 128,
             "width": 234
           },
-          "zIndex": 31
+          "zIndex": 35
         },
         {
           "location": {
@@ -43,7 +43,7 @@
             "height": 300,
             "width": 234
           },
-          "zIndex": 32
+          "zIndex": 36
         },
         {
           "location": {
@@ -56,7 +56,7 @@
             "height": 128,
             "width": 234
           },
-          "zIndex": 33
+          "zIndex": 37
         },
         {
           "location": {
@@ -69,7 +69,7 @@
             "height": 128,
             "width": 234
           },
-          "zIndex": 44
+          "zIndex": 48
         },
         {
           "location": {
@@ -82,7 +82,7 @@
             "height": 224,
             "width": 234
           },
-          "zIndex": 50,
+          "zIndex": 54,
           "expandedHeight": 300
         },
         {
@@ -95,7 +95,7 @@
             "height": 176,
             "width": 234
           },
-          "zIndex": 34
+          "zIndex": 38
         },
         {
           "location": {
@@ -107,7 +107,7 @@
             "height": 300,
             "width": 234
           },
-          "zIndex": 48
+          "zIndex": 52
         },
         {
           "location": {
@@ -120,7 +120,7 @@
             "height": 104,
             "width": 234
           },
-          "zIndex": 49,
+          "zIndex": 53,
           "expandedHeight": 300
         },
         {
@@ -134,7 +134,7 @@
             "height": 364.9122807017543,
             "width": 234
           },
-          "zIndex": 52
+          "zIndex": 56
         },
         {
           "location": {
@@ -147,7 +147,7 @@
             "height": 213.40350877192975,
             "width": 234
           },
-          "zIndex": 51
+          "zIndex": 55
         },
         {
           "location": {
@@ -159,7 +159,7 @@
             "height": 152,
             "width": 234
           },
-          "zIndex": 35
+          "zIndex": 39
         },
         {
           "location": {
@@ -171,7 +171,7 @@
             "height": 176,
             "width": 234
           },
-          "zIndex": 37
+          "zIndex": 41
         },
         {
           "location": {
@@ -183,7 +183,7 @@
             "height": 124,
             "width": 234
           },
-          "zIndex": 38
+          "zIndex": 42
         },
         {
           "location": {
@@ -195,7 +195,7 @@
             "height": 104,
             "width": 234
           },
-          "zIndex": 25
+          "zIndex": 29
         },
         {
           "location": {
@@ -208,7 +208,7 @@
             "height": 128,
             "width": 234
           },
-          "zIndex": 26,
+          "zIndex": 30,
           "expandedHeight": 248
         },
         {
@@ -221,7 +221,7 @@
             "height": 248,
             "width": 234
           },
-          "zIndex": 27
+          "zIndex": 31
         },
         {
           "location": {
@@ -234,7 +234,7 @@
             "height": 248,
             "width": 234
           },
-          "zIndex": 28
+          "zIndex": 32
         },
         {
           "location": {
@@ -246,7 +246,7 @@
             "height": 104,
             "width": 234
           },
-          "zIndex": 29,
+          "zIndex": 33,
           "expandedHeight": 150.80701754385967
         },
         {
@@ -260,7 +260,7 @@
             "height": 152,
             "width": 234
           },
-          "zIndex": 30
+          "zIndex": 34
         },
         {
           "location": {
@@ -272,7 +272,7 @@
             "height": 300,
             "width": 234
           },
-          "zIndex": 39
+          "zIndex": 43
         },
         {
           "location": {
@@ -285,7 +285,7 @@
             "height": 104,
             "width": 234
           },
-          "zIndex": 42,
+          "zIndex": 46,
           "expandedHeight": 554.94736842105272
         },
         {
@@ -298,7 +298,7 @@
             "height": 457.89473684210532,
             "width": 234
           },
-          "zIndex": 40
+          "zIndex": 44
         },
         {
           "location": {
@@ -311,7 +311,7 @@
             "height": 446.1754385964914,
             "width": 276.10526315789457
           },
-          "zIndex": 41
+          "zIndex": 45
         },
         {
           "location": {
@@ -323,7 +323,7 @@
             "height": 248,
             "width": 234
           },
-          "zIndex": 24
+          "zIndex": 28
         },
         {
           "location": {
@@ -335,7 +335,7 @@
             "height": 200,
             "width": 234
           },
-          "zIndex": 23
+          "zIndex": 27
         },
         {
           "location": {
@@ -348,7 +348,7 @@
             "height": 248,
             "width": 234
           },
-          "zIndex": 43
+          "zIndex": 47
         },
         {
           "location": {
@@ -361,7 +361,7 @@
             "height": 224,
             "width": 234
           },
-          "zIndex": 47
+          "zIndex": 51
         },
         {
           "location": {
@@ -373,7 +373,7 @@
             "height": 152,
             "width": 234
           },
-          "zIndex": 17
+          "zIndex": 21
         },
         {
           "location": {
@@ -385,7 +385,7 @@
             "height": 128,
             "width": 234
           },
-          "zIndex": 18
+          "zIndex": 22
         },
         {
           "location": {
@@ -397,7 +397,7 @@
             "height": 128,
             "width": 234
           },
-          "zIndex": 19
+          "zIndex": 23
         },
         {
           "location": {
@@ -409,7 +409,7 @@
             "height": 128,
             "width": 234
           },
-          "zIndex": 20
+          "zIndex": 24
         },
         {
           "location": {
@@ -421,7 +421,7 @@
             "height": 300,
             "width": 234
           },
-          "zIndex": 21
+          "zIndex": 25
         },
         {
           "location": {
@@ -433,7 +433,7 @@
             "height": 300,
             "width": 234
           },
-          "zIndex": 22
+          "zIndex": 26
         },
         {
           "location": {
@@ -445,7 +445,7 @@
             "height": 152,
             "width": 234
           },
-          "zIndex": 45
+          "zIndex": 49
         },
         {
           "location": {
@@ -457,7 +457,7 @@
             "height": 128,
             "width": 234
           },
-          "zIndex": 13
+          "zIndex": 17
         },
         {
           "location": {
@@ -470,7 +470,7 @@
             "height": 104,
             "width": 234
           },
-          "zIndex": 14,
+          "zIndex": 18,
           "expandedHeight": 300
         },
         {
@@ -483,7 +483,7 @@
             "height": 300,
             "width": 234
           },
-          "zIndex": 15
+          "zIndex": 19
         },
         {
           "location": {
@@ -496,7 +496,7 @@
             "height": 128,
             "width": 234
           },
-          "zIndex": 16
+          "zIndex": 20
         },
         {
           "location": {
@@ -508,7 +508,7 @@
             "height": 272,
             "width": 234
           },
-          "zIndex": 11
+          "zIndex": 15
         },
         {
           "location": {
@@ -521,7 +521,7 @@
             "height": 300,
             "width": 234
           },
-          "zIndex": 12
+          "zIndex": 16
         },
         {
           "location": {
@@ -534,7 +534,7 @@
             "height": 152,
             "width": 234
           },
-          "zIndex": 8
+          "zIndex": 12
         },
         {
           "location": {
@@ -547,7 +547,7 @@
             "height": 128,
             "width": 234
           },
-          "zIndex": 9
+          "zIndex": 13
         },
         {
           "location": {
@@ -560,7 +560,7 @@
             "height": 104,
             "width": 234
           },
-          "zIndex": 10,
+          "zIndex": 14,
           "expandedHeight": 224
         },
         {
@@ -574,7 +574,7 @@
             "height": 300,
             "width": 234
           },
-          "zIndex": 7
+          "zIndex": 11
         },
         {
           "location": {
@@ -587,7 +587,7 @@
             "height": 152,
             "width": 234
           },
-          "zIndex": 6
+          "zIndex": 10
         },
         {
           "location": {
@@ -600,7 +600,7 @@
             "height": 272,
             "width": 234
           },
-          "zIndex": 46
+          "zIndex": 50
         },
         {
           "location": {
@@ -613,7 +613,7 @@
             "height": 128,
             "width": 234
           },
-          "zIndex": 5
+          "zIndex": 9
         },
         {
           "location": {
@@ -626,7 +626,7 @@
             "height": 128,
             "width": 234
           },
-          "zIndex": 2
+          "zIndex": 6
         },
         {
           "location": {
@@ -639,7 +639,7 @@
             "height": 300,
             "width": 234
           },
-          "zIndex": 3
+          "zIndex": 7
         },
         {
           "location": {
@@ -652,7 +652,7 @@
             "height": 128,
             "width": 234
           },
-          "zIndex": 4
+          "zIndex": 8
         },
         {
           "location": {
@@ -665,11 +665,76 @@
             "height": 300,
             "width": 234
           },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 5239.443322215544,
+            "y": 261.60618496614029
+          },
+          "nodeIndex": "BM_Mapping",
+          "nodeLineageTag": "460ab9da-0136-448a-9af9-f66fce853e03",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
           "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 5650.5091834848117,
+            "y": 69.138777455337078
+          },
+          "nodeIndex": "Dim_Idade",
+          "nodeLineageTag": "549bc365-1c00-4734-810f-44bc94d287b8",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 5663.0247646916405,
+            "y": 477.78158958723037
+          },
+          "nodeIndex": "Dim_Resultado",
+          "nodeLineageTag": "007efdd5-f475-43c6-88c6-103641973876",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 5654.9855742225591,
+            "y": 318.94926300064532
+          },
+          "nodeIndex": "Dim_Sexo",
+          "nodeLineageTag": "efcc469d-e8a7-42f3-bcfe-4af150839699",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 57
+        },
+        {
+          "location": {
+            "x": 6583.6579586034049,
+            "y": 0
+          },
+          "nodeIndex": "AllMeasures",
+          "nodeLineageTag": "535356aa-17b6-40f7-884a-1ed8f866a06e",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 4
         }
       ],
       "name": "All tables",
-      "zoomValue": 60,
+      "zoomValue": 33.868435803226674,
       "pinKeyFieldsToTop": false,
       "showExtraHeaderInfo": false,
       "hideKeyFieldsWhenCollapsed": false,

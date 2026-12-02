@@ -1,0 +1,30 @@
+table Dim_Resultado
+	lineageTag: 007efdd5-f475-43c6-88c6-103641973876
+
+	column 'Estado Seriologico'
+		dataType: string
+		lineageTag: 261312da-436d-4cd2-90b0-81a83220c8bd
+		summarizeBy: none
+		sourceColumn: Estado Seriologico
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdResultado
+		dataType: int64
+		formatString: 0
+		lineageTag: da9543bc-4f4d-40e9-94f5-2139fd44ed85
+		summarizeBy: none
+		sourceColumn: IdResultado
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Resultado = m
+		mode: import
+		source =
+				let
+				    Source = Table.AddIndexColumn(Table.Sort(Table.Distinct(Table.SelectColumns(BM_Mapping, {"Estado Seriologico"})), {"Estado Seriologico"}), "IdResultado", 1, 1, Int64.Type)
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

@@ -197,3 +197,19 @@ relationship dde1d131-db18-6b31-9fc5-8fde33d438aa
 	fromColumn: 'Resultados Preliminares'.Província
 	toColumn: 'Organisation Units'.Província
 
+relationship AutoDetected_130b451b-6162-4d69-a7ce-da2f55152471
+	fromColumn: BM_Mapping.Sexo
+	toColumn: Dim_Sexo.Sexo
+
+relationship AutoDetected_b57896e3-cd24-4c25-ae1f-1b8f626822d0
+	fromColumn: BM_Mapping.Idade
+	toColumn: Dim_Idade.Idade
+
+relationship AutoDetected_8acd8fe4-3289-4eb5-baf2-008fe785b092
+	fromColumn: BM_Mapping.'Estado Seriologico'
+	toColumn: Dim_Resultado.'Estado Seriologico'
+
+relationship 2cbbec14-5f78-0e5a-f1c7-ce98fc881d9e
+	fromColumn: 'Data Element Values'.EleCatAtt
+	toColumn: BM_Mapping.ElementCattAtt
+

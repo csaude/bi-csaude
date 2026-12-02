@@ -1,0 +1,30 @@
+table Dim_Sexo
+	lineageTag: efcc469d-e8a7-42f3-bcfe-4af150839699
+
+	column Sexo
+		dataType: string
+		lineageTag: eae295e5-e2dc-4f81-86a7-d8678b87a8fe
+		summarizeBy: none
+		sourceColumn: Sexo
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdSexo
+		dataType: int64
+		formatString: 0
+		lineageTag: 4950d41e-8bf2-4ee1-a5a4-dc52dc1b2b21
+		summarizeBy: none
+		sourceColumn: IdSexo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Sexo = m
+		mode: import
+		source =
+				let
+				    Source = Table.AddIndexColumn(Table.Sort(Table.Distinct(Table.SelectColumns(BM_Mapping, {"Sexo"})), {"Sexo"}), "IdSexo", 1, 1, Int64.Type)
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

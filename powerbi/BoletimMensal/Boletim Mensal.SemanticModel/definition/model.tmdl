@@ -12,7 +12,7 @@ queryGroup 'Query Errors - 7/21/2023 12:26:52 PM'
 
 	annotation PBI_QueryGroupOrder = 0
 
-annotation PBI_QueryOrder = ["Organisation Units","Periods","Date","Data Element Values","Data Elements","<15/15+ (Coarse)","BC","Cascata de Sexo","Cascata de Faixas etárias","Calendar","RangeStart","RangeEnd","Dim_Distrito","Dim_US","Faixa Etária - MICV","QUPID_US_Link","QUPID_US_Link_Double","Dim_QUPID","Páginas","VBC: grupos envolvidos","US com Lista semanal & Mensal (Visitas e buscas)","Dim_Period","VersionControl","Resultados Preliminares","US_Reporte_Preliminar","Resultados e Alcance da Meta","Errors in Resultados Preliminares","CACUM_OLD","Filters_COP23","DimPTV-CCR","Dim_(PTV-CCR)","Category Option Combo","KEYPOP_Autoteste","Doença Avançada (AHD TB)","Fact_Maternidade","ID_US","Dim_Target_BM","Dim_Mapping","Dim_Age","Dim_Gender","CXCA_FY2024Y2","Dim_DataSet","Dim_Mapping_BM","Dim_DNT","DNT_Sort","US_DAH","Dim_BM","Grupos de apoio","Dim_CascataTxTB"]
+annotation PBI_QueryOrder = ["Organisation Units","Periods","Date","Data Element Values","Data Elements","<15/15+ (Coarse)","BC","Cascata de Sexo","Cascata de Faixas etárias","Calendar","RangeStart","RangeEnd","Dim_Distrito","Dim_US","Faixa Etária - MICV","QUPID_US_Link","QUPID_US_Link_Double","Dim_QUPID","Páginas","VBC: grupos envolvidos","US com Lista semanal & Mensal (Visitas e buscas)","Dim_Period","VersionControl","Resultados Preliminares","US_Reporte_Preliminar","Resultados e Alcance da Meta","Errors in Resultados Preliminares","CACUM_OLD","Filters_COP23","DimPTV-CCR","Dim_(PTV-CCR)","Category Option Combo","KEYPOP_Autoteste","Doença Avançada (AHD TB)","Fact_Maternidade","ID_US","Dim_Target_BM","Dim_Mapping","Dim_Age","Dim_Gender","CXCA_FY2024Y2","Dim_DataSet","Dim_Mapping_BM","Dim_DNT","DNT_Sort","US_DAH","Dim_BM","Grupos de apoio","Dim_CascataTxTB","BM_Mapping","Dim_Sexo","Dim_Idade","Dim_Resultado","AllMeasures"]
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
@@ -72,6 +72,11 @@ ref table US_DAH
 ref table Dim_BM
 ref table 'Grupos de apoio'
 ref table Dim_CascataTxTB
+ref table BM_Mapping
+ref table Dim_Sexo
+ref table Dim_Idade
+ref table Dim_Resultado
+ref table AllMeasures
 
 ref cultureInfo en-US
 

@@ -1,0 +1,141 @@
+table BM_Mapping
+	lineageTag: 460ab9da-0136-448a-9af9-f66fce853e03
+
+	column 'Dataset Name'
+		dataType: string
+		lineageTag: bc966fa2-5190-41d4-9265-cabdc3a3fc75
+		summarizeBy: none
+		sourceColumn: Dataset Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dataelement Id'
+		dataType: string
+		lineageTag: 7905b049-1d18-4b0d-928a-5e29a79f94e6
+		summarizeBy: none
+		sourceColumn: Dataelement Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dataelement Name'
+		dataType: string
+		lineageTag: 35ddcaa4-f645-4105-9f07-118f26bf7b90
+		summarizeBy: none
+		sourceColumn: Dataelement Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Categoryoptioncombo Id'
+		dataType: string
+		lineageTag: bf21dfae-15df-42d9-ba65-cfd5e7b1b965
+		summarizeBy: none
+		sourceColumn: Categoryoptioncombo Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Categoryoptioncombo Name'
+		dataType: string
+		lineageTag: 081fa20b-9f39-424b-8736-2d4f4a526227
+		summarizeBy: none
+		sourceColumn: Categoryoptioncombo Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'AttributeOptionCombo Id'
+		dataType: string
+		lineageTag: 00973868-2353-43a6-a39a-fb465b17881b
+		summarizeBy: none
+		sourceColumn: AttributeOptionCombo Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'AttributeOptionCombo Name'
+		dataType: string
+		lineageTag: 14ec8cca-928c-4e35-9f83-512cbc591908
+		summarizeBy: none
+		sourceColumn: AttributeOptionCombo Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column ElementCattAtt
+		dataType: string
+		lineageTag: 150c5d0b-7e0d-464b-91f6-182e33bc7d38
+		summarizeBy: none
+		sourceColumn: ElementCattAtt
+
+		annotation SummarizationSetBy = Automatic
+
+	column Indicator
+		dataType: string
+		lineageTag: 94836d7c-8ced-4ce5-ab06-ced0503601d2
+		summarizeBy: none
+		sourceColumn: Indicator
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Indicator _Name_Datim'
+		dataType: string
+		lineageTag: f691f810-e2a4-4324-a3e1-b3109bf7a779
+		summarizeBy: none
+		sourceColumn: Indicator _Name_Datim
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Indicator _Name_Datim_1'
+		dataType: string
+		lineageTag: 711e0561-253e-404e-a789-3bd6fcd64a41
+		summarizeBy: none
+		sourceColumn: Indicator _Name_Datim_1
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sexo
+		dataType: string
+		lineageTag: 990c0805-3e18-4c6a-9494-7b5dd6adc976
+		summarizeBy: none
+		sourceColumn: Sexo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Idade
+		dataType: string
+		lineageTag: 15bdb8e0-3548-40a8-9740-e47add5b99e3
+		summarizeBy: none
+		sourceColumn: Idade
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Estado Seriologico'
+		dataType: string
+		lineageTag: ab8db53e-037e-4ba7-941b-d1d900b6e719
+		summarizeBy: none
+		sourceColumn: Estado Seriologico
+
+		annotation SummarizationSetBy = Automatic
+
+	column Support
+		dataType: string
+		lineageTag: 92e4a8ef-676a-4ac8-8c73-76e3be5e9c78
+		summarizeBy: none
+		sourceColumn: Support
+
+		annotation SummarizationSetBy = Automatic
+
+	partition BM_Mapping = m
+		mode: import
+		source =
+				let
+				  Source = GoogleSheets.Contents("https://docs.google.com/spreadsheets/d/18N9OBf2gngTgA5a7W5z5QIfkZ-Pf6iFO80mL9tk2M8Y/edit?gid=1880192852#gid=1880192852"),
+				  Sheet1 = Source{[name = "Sheet1", ItemKind = "Table"]}[Data],
+				  Headers = Table.PromoteHeaders(Sheet1, [PromoteAllScalars = true]),
+				  Kept = Table.SelectColumns(Headers, {"Dataset Name", "Dataelement Id", "Dataelement Name",
+				      "Categoryoptioncombo Id", "Categoryoptioncombo Name", "AttributeOptionCombo Id", "AttributeOptionCombo Name",
+				      "ElementCattAtt", "Indicator", "Indicator _Name_Datim", "Indicator _Name_Datim_1",
+				      "Sexo", "Idade", "Estado Seriologico", "Support"}),
+				  AsText = Table.TransformColumnTypes(Kept, List.Transform(Table.ColumnNames(Kept), each {_, type text})),
+				  Cleaned = Table.TransformColumns(AsText, {}, each if _ = null then null else Text.Trim(Text.Clean(_))),
+				  Typed = Table.TransformColumnTypes(Cleaned, List.Transform(Table.ColumnNames(Cleaned), each {_, type text})),
+				  KeyFilled = Table.SelectRows(Typed, each [ElementCattAtt] <> null and [ElementCattAtt] <> "")
+				in
+				  KeyFilled
+

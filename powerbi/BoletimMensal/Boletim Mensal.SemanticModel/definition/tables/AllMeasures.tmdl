@@ -1,0 +1,29 @@
+table AllMeasures
+	lineageTag: 535356aa-17b6-40f7-884a-1ed8f866a06e
+
+	measure Values = SUM('Data Element Values'[Desempenho Mensal])
+		lineageTag: ae052b95-235e-4344-bc1a-92f3109f87ec
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Column1
+		dataType: string
+		isHidden
+		lineageTag: baad0de9-aa2d-4aec-9531-35c2bfd9c1ca
+		summarizeBy: none
+		sourceColumn: Column1
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition AllMeasures = m
+		mode: import
+		source =
+				let
+				  Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t])
+				in
+				  Source
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,94 @@
+table Dim_Idade
+	lineageTag: 549bc365-1c00-4734-810f-44bc94d287b8
+
+	column Idade
+		dataType: string
+		lineageTag: c70076a7-1399-4081-b484-f92c662b33e0
+		summarizeBy: none
+		sourceColumn: Idade
+		sortByColumn: IdIdade
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdIdade
+		dataType: int64
+		formatString: 0
+		lineageTag: e41dc7ed-5dda-4687-91c8-b9272399dcd1
+		summarizeBy: none
+		sourceColumn: IdIdade
+
+		annotation SummarizationSetBy = Automatic
+
+	column Age_Group
+		dataType: string
+		lineageTag: 1239b055-b791-4c5f-b162-5b146f30169f
+		summarizeBy: none
+		sourceColumn: Age_Group
+
+		annotation SummarizationSetBy = Automatic
+
+	column Age_Group_name
+		dataType: string
+		lineageTag: ad77f92b-5aa1-456d-a018-c6541f92507f
+		summarizeBy: none
+		sourceColumn: Age_Group_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Faixa_Etária
+		dataType: string
+		lineageTag: 79c84551-4790-48cf-b45c-f3516f47fc6d
+		summarizeBy: none
+		sourceColumn: Faixa_Etária
+		sortByColumn: FaixaEtáriaID
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column FaixaEtáriaID
+		dataType: int64
+		formatString: 0
+		lineageTag: 7f261a0a-2da5-49a8-a744-98899df64900
+		summarizeBy: none
+		sourceColumn: FaixaEtáriaID
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Idade = m
+		mode: import
+		source =
+				let
+				    Bands = {
+				        {"<2 meses", "<15", "Crianças (0-14)"}, {"0-8 meses", "<15", "Crianças (0-14)"}, {"0-11 meses", "<15", "Crianças (0-14)"},
+				        {"<1", "<15", "Crianças (0-14)"}, {"<2", "<15", "Crianças (0-14)"}, {"0-4 anos", "<15", "Crianças (0-14)"},
+				        {"<10 anos", "<15", "Crianças (0-14)"}, {"0-14 anos", "<15", "Crianças (0-14)"}, {"<15", "<15", "Crianças (0-14)"},
+				        {"<25 anos", "N/D", "N/D"}, {"2-8 meses", "<15", "Crianças (0-14)"}, {"9-18 meses", "<15", "Crianças (0-14)"},
+				        {">=9 meses", "N/D", "N/D"}, {"1-4 anos", "<15", "Crianças (0-14)"}, {"1-9 anos", "<15", "Crianças (0-14)"},
+				        {"19 m - 4 anos", "<15", "Crianças (0-14)"}, {"2 - 4 anos", "<15", "Crianças (0-14)"}, {"2-14 anos", "<15", "Crianças (0-14)"},
+				        {"5-9", "<15", "Crianças (0-14)"}, {"5-14 anos", "<15", "Crianças (0-14)"}, {"10-14", "<15", "Crianças (0-14)"},
+				        {"15-19", ">=15", "Adolescentes (15-19)"}, {"15-24 anos", ">=15", "N/D"}, {"15 ou +anos", ">=15", "N/D"},
+				        {">=15", ">=15", "N/D"}, {"20-24", ">=15", "Adultos (20-49)"}, {">=20", ">=15", "N/D"},
+				        {"25-29", ">=15", "Adultos (20-49)"}, {"25-49 anos", ">=15", "Adultos (20-49)"}, {"25-59 anos", ">=15", "N/D"},
+				        {"25 ou +anos", ">=15", "N/D"}, {"30-34", ">=15", "Adultos (20-49)"}, {"30-49 anos", ">=15", "Adultos (20-49)"},
+				        {"35-39", ">=15", "Adultos (20-49)"}, {"40-44", ">=15", "Adultos (20-49)"}, {"40-49 anos", ">=15", "Adultos (20-49)"},
+				        {"45-49", ">=15", "Adultos (20-49)"}, {"50-54 anos", ">=15", "Adultos (50+)"}, {"50 ou +anos", ">=15", "Adultos (50+)"},
+				        {"55-59 anos", ">=15", "Adultos (50+)"}, {"60-64 anos", ">=15", "Adultos (50+)"}, {"65 ou +anos", ">=15", "Adultos (50+)"},
+				        {">=65 anos", ">=15", "Adultos (50+)"}, {"Desconhecida", "N/D", "N/D"}, {"Unknown age", "N/D", "N/D"}, {"N/A", "N/D", "N/D"}},
+				    Names = List.Transform(Bands, each _{0}),
+				    Source = Table.Distinct(Table.SelectColumns(BM_Mapping
+				    , {"Idade"})),
+				    Pos = Table.AddColumn(Source, "p", each List.PositionOf(Names, [Idade]), Int64.Type),
+				    IdIdade = Table.AddColumn(Pos, "IdIdade", each if [p] < 0 then 99 else [p] + 1, Int64.Type),
+				    Age_Group = Table.AddColumn(IdIdade, "Age_Group", each if [p] < 0 then "N/D" else Bands{[p]}{1}, type text),
+				    Age_Group_name = Table.AddColumn(Age_Group, "Age_Group_name", each if [Age_Group] = "<15" then "Crianças" else if [Age_Group] = ">=15" then "Adultos" else "N/D", type text),
+				    Faixa_Etaria = Table.AddColumn(Age_Group_name, "Faixa_Etária", each if [p] < 0 then "N/D" else Bands{[p]}{2}, type text),
+				    FaixaID = Table.AddColumn(Faixa_Etaria, "FaixaEtáriaID", each List.PositionOf({"Crianças (0-14)", "Adolescentes (15-19)", "Adultos (20-49)", "Adultos (50+)", "N/D"}, [Faixa_Etária]) + 1, Int64.Type),
+				    Result = Table.RemoveColumns(FaixaID, {"p"})
+				in
+				    Result
+
+	annotation PBI_ResultType = Table
+
