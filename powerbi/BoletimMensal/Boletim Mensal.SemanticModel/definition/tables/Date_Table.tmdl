@@ -1,10 +1,6 @@
 table Date_Table
 	lineageTag: 76262b14-6f52-478d-ba90-b0072a240d3f
 
-	measure 'Last Refreshed Date_Table' = UTCNOW()
-		formatString: General Date
-		lineageTag: a696b7dc-20d1-48c9-8d70-3a3a48d46287
-
 	measure YearQuarterNumber = SELECTEDVALUE('Date_Table'[Year Quarter Number])
 		lineageTag: f5ac14b4-fd5f-4719-b11a-10b531b189c8
 
@@ -13,10 +9,6 @@ table Date_Table
 	measure MaxYearQuarterNumber = MAX('Date_Table'[Year Month Key])
 		formatString: 0
 		lineageTag: 331eff20-b0e8-4543-9ef5-61ad7cc06902
-
-	measure YearMonthKey = SUM(Date_Table[Year Month Key])
-		formatString: 0
-		lineageTag: 8cb88ef9-2e60-42c1-b68d-93d4569485e6
 
 	column Date
 		formatString: General Date

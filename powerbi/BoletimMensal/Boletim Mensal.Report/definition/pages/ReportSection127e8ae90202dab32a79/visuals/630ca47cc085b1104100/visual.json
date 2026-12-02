@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "630ca47cc085b1104100",
   "position": {
     "x": 204.50704225352112,
@@ -1029,8 +1029,7 @@
             "Property": "Crianças<10anos"
           }
         },
-        "type": "Advanced",
-        "howCreated": "User"
+        "type": "Advanced"
       },
       {
         "name": "Filtere3b78ed4c1d4e17a2511",
@@ -1089,6 +1088,110 @@
               }
             },
             "Property": "BF_Bol-Pct"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "6aef3a6bc7a7e1a13240",
+        "field": {
+          "HierarchyLevel": {
+            "Expression": {
+              "Hierarchy": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Organisation Units"
+                  }
+                },
+                "Hierarchy": "Country Hierarchy"
+              }
+            },
+            "Level": "Pais"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "3d5b1f0de798290b0192",
+        "field": {
+          "HierarchyLevel": {
+            "Expression": {
+              "Hierarchy": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Organisation Units"
+                  }
+                },
+                "Hierarchy": "Country Hierarchy"
+              }
+            },
+            "Level": "Província"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "49d479d7ed23d19d408a",
+        "field": {
+          "HierarchyLevel": {
+            "Expression": {
+              "Hierarchy": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Organisation Units"
+                  }
+                },
+                "Hierarchy": "Country Hierarchy"
+              }
+            },
+            "Level": "Distrito"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "6c3df804077d812ceaa1",
+        "field": {
+          "HierarchyLevel": {
+            "Expression": {
+              "Hierarchy": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Organisation Units"
+                  }
+                },
+                "Hierarchy": "Country Hierarchy"
+              }
+            },
+            "Level": "US"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "144fed8880188ae47643",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Data Element Values"
+              }
+            },
+            "Property": "HTS_TST_TOTAL_US_alcance de meta"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "9ccbca1b57da41322c80",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Data Element Values"
+              }
+            },
+            "Property": "Tendência_HTS_TST_TOTAL_US"
           }
         },
         "type": "Advanced"

@@ -1,45 +1,6 @@
 table Date
 	lineageTag: a5be6b89-0fe1-488c-898a-e4ab0739787b
 
-	measure Views = SUM('Data Element Values'[Desempenho Mensal])
-		lineageTag: c23cfc4c-cb53-4d90-ad26-5422bcd6b9a4
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Views (YTD)' =
-			
-			TOTALYTD([Views], 'Date'[Date])
-		lineageTag: 47731eda-24af-463e-9da4-bdcfa652df23
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Views (Previous YTD)' =
-			
-			CALCULATE(
-			    [Views (YTD)],
-			    // DATESYTD(DATEADD('Date Table'[Date],-1,YEAR))
-			    SAMEPERIODLASTYEAR('Date'[Date])
-			)
-		lineageTag: e726d53c-08aa-4f4e-a2d0-cd698f083034
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Views (All Prior Years, YTD)' =
-			
-			VAR YearsBack = YEAR(TODAY()) - SELECTEDVALUE('Date'[Year],2020)
-			RETURN
-			CALCULATE(
-			    [Views (YTD)],
-			    DATEADD('Date'[Date],-YearsBack,YEAR)
-			)
-		lineageTag: 9492ba20-1991-418e-9d5d-eb2230c95a17
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Last Refreshed Date' = UTCNOW()
-		formatString: General Date
-		lineageTag: f86ab86d-b0f6-4e4b-a2c0-b48dc4167308
-
 	measure 'Last refresh Month' = CALCULATE(max('Date'[Date]), all('Date'))
 		formatString: General Date
 		lineageTag: d774c9cf-85dd-4747-a50e-2edc497c9df2

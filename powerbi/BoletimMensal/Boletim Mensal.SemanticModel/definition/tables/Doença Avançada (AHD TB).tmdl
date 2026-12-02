@@ -1,22 +1,6 @@
 table 'Doença Avançada (AHD TB)'
 	lineageTag: fff9cd09-8b32-4f30-9685-a465e8c8ccd5
 
-	measure dddddd =
-			CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),'Data Element Values'[Category Option Combo Id] IN {"Rf0PxknCFQk",
-			"XMcIhMopPmZ",
-			"cuCvJWZn0Y4",
-			"xBhjbVBZmJK",
-			"XxqS6clFCad",
-			"S8dAeAVFTDI",
-			"sDy5kPDrnqB",
-			"As6G2BF5QQk"},'Data Element Values'[Data Element Id] IN {"HlgEkHeUhpd",
-			"kIK9vrSvU6J",
-			"Bo2gNxcHNrZ",
-			"PiDeC0iQuIl"})
-		lineageTag: 2941fb03-9b4c-4910-bba1-906f8992d9f7
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
 	measure 'Pacientes com TB LAM positivo e com GeneXpert Negativo' = ```
 			
 			 VAR positivo = CALCULATE([Doença Avançada (AHD TB)],'Doença Avançada (AHD TB)'[ID do Elemento de Dados]=3803068)

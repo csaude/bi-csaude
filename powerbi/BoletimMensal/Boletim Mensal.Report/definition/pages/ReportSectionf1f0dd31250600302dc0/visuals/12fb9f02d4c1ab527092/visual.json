@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "12fb9f02d4c1ab527092",
   "position": {
     "x": 206.19718309859155,
@@ -508,6 +508,76 @@
         },
         "type": "Advanced",
         "howCreated": "User"
+      },
+      {
+        "name": "b2831f76712b5d5dc668",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Date"
+              }
+            },
+            "Property": "Mês/Ano"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "7775a145014922d305c2",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Data Element Values"
+              }
+            },
+            "Property": "ATIP_ ACT:SAAJ- Tested"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "ba8ff8902d2e0781577d",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Data Element Values"
+              }
+            },
+            "Property": "ATIP_ ACT:SAAJ- P"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "4bb816f02be3746907cd",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Data Element Values"
+              }
+            },
+            "Property": "%Trend: ATIP_ ACT:SAAJ Tested"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "856cea434b08aa0eb3a5",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Data Element Values"
+              }
+            },
+            "Property": "ATIP_ ACT:SAAJ- Positivity"
+          }
+        },
+        "type": "Advanced"
       }
     ],
     "filterSortOrder": "Custom"

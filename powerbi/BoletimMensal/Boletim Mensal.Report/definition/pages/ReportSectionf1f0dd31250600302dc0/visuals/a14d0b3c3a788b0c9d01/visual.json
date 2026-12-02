@@ -304,5 +304,23 @@
       "filterChanges": true
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "295508099b8cae577223",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Filters_COP23"
+              }
+            },
+            "Property": "COP"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
   }
 }

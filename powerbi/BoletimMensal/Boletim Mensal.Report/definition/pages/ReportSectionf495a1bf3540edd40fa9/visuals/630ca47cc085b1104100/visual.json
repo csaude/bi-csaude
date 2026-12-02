@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "630ca47cc085b1104100",
   "position": {
     "x": 204.50704225352112,
@@ -27,6 +27,7 @@
                 }
               },
               "queryRef": "Date.Mês/Ano",
+              "nativeQueryRef": "Mês/Ano",
               "active": true
             },
             {
@@ -46,6 +47,7 @@
                 }
               },
               "queryRef": "Organisation Units.Country Hierarchy.Pais",
+              "nativeQueryRef": "Country Hierarchy Pais",
               "active": false
             },
             {
@@ -65,6 +67,7 @@
                 }
               },
               "queryRef": "Organisation Units.Country Hierarchy.Província",
+              "nativeQueryRef": "Country Hierarchy Província",
               "active": false
             },
             {
@@ -84,6 +87,7 @@
                 }
               },
               "queryRef": "Organisation Units.Country Hierarchy.Distrito",
+              "nativeQueryRef": "Country Hierarchy Distrito",
               "active": false
             },
             {
@@ -103,6 +107,7 @@
                 }
               },
               "queryRef": "Organisation Units.Country Hierarchy.US",
+              "nativeQueryRef": "Country Hierarchy US",
               "active": false
             }
           ]
@@ -121,6 +126,7 @@
                 }
               },
               "queryRef": "Data Element Values.BH_Bol-Pct",
+              "nativeQueryRef": "Percentagem de Homens",
               "displayName": "Percentagem de Homens"
             },
             {
@@ -135,6 +141,7 @@
                 }
               },
               "queryRef": "Data Element Values.BF_Bol-Pct",
+              "nativeQueryRef": "Percentagem de Mulheres",
               "displayName": "Percentagem de Mulheres"
             }
           ]
@@ -153,6 +160,7 @@
                 }
               },
               "queryRef": "Data Element Values.H_Bol HF+Community",
+              "nativeQueryRef": "Homens",
               "displayName": "Homens"
             },
             {
@@ -167,6 +175,7 @@
                 }
               },
               "queryRef": "Data Element Values.F_Bol HF+Community",
+              "nativeQueryRef": "Mulheres",
               "displayName": "Mulheres"
             },
             {
@@ -181,6 +190,7 @@
                 }
               },
               "queryRef": "Data Element Values.Crianças<10anos HF+Community",
+              "nativeQueryRef": "Crianças<10anos",
               "displayName": "Crianças<10anos"
             }
           ]
@@ -199,6 +209,7 @@
                 }
               },
               "queryRef": "Data Element Values.HTS_TST alcance meta",
+              "nativeQueryRef": "Alcance Meta",
               "displayName": "Alcance Meta"
             },
             {
@@ -213,6 +224,7 @@
                 }
               },
               "queryRef": "Data Element Values.Tendência_HTS_TST_Total",
+              "nativeQueryRef": "Tendência Testados",
               "displayName": "Tendência Testados"
             }
           ]
@@ -1008,6 +1020,152 @@
               }
             },
             "Property": "BF_Bol-Pct"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "8da827335d243848fa02",
+        "field": {
+          "HierarchyLevel": {
+            "Expression": {
+              "Hierarchy": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Organisation Units"
+                  }
+                },
+                "Hierarchy": "Country Hierarchy"
+              }
+            },
+            "Level": "Pais"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "13a23713f41757f4ba71",
+        "field": {
+          "HierarchyLevel": {
+            "Expression": {
+              "Hierarchy": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Organisation Units"
+                  }
+                },
+                "Hierarchy": "Country Hierarchy"
+              }
+            },
+            "Level": "Província"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "a3ba3a90a96b2b29e4f0",
+        "field": {
+          "HierarchyLevel": {
+            "Expression": {
+              "Hierarchy": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Organisation Units"
+                  }
+                },
+                "Hierarchy": "Country Hierarchy"
+              }
+            },
+            "Level": "Distrito"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "7156369d98902f3618f9",
+        "field": {
+          "HierarchyLevel": {
+            "Expression": {
+              "Hierarchy": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Organisation Units"
+                  }
+                },
+                "Hierarchy": "Country Hierarchy"
+              }
+            },
+            "Level": "US"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "b354cb8dc0bf1957ed31",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Data Element Values"
+              }
+            },
+            "Property": "H_Bol HF+Community"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "63347c7c6f5e4e0d7c35",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Data Element Values"
+              }
+            },
+            "Property": "F_Bol HF+Community"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "afcbbd74b2dba2ed4b52",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Data Element Values"
+              }
+            },
+            "Property": "Crianças<10anos HF+Community"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "452c9286d6659dd1ecab",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Data Element Values"
+              }
+            },
+            "Property": "HTS_TST alcance meta"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "cb7451d6778771920e70",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Data Element Values"
+              }
+            },
+            "Property": "Tendência_HTS_TST_Total"
           }
         },
         "type": "Advanced"

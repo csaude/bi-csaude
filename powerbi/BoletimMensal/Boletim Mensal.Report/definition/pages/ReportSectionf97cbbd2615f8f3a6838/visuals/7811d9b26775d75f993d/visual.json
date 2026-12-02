@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "7811d9b26775d75f993d",
   "position": {
     "x": 745.35211267605632,
     "y": 72.676056338028161,
-    "z": 3000,
+    "z": 2000,
     "height": 320.28169014084506,
     "width": 529.0140845070423,
-    "tabOrder": 3000
+    "tabOrder": 2000
   },
   "visual": {
     "visualType": "lineClusteredColumnComboChart",
@@ -562,128 +562,6 @@
         },
         "type": "Categorical",
         "howCreated": "User"
-      },
-      {
-        "name": "f98b8c4eef6de061ec6a",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Date"
-              }
-            },
-            "Property": "Mês/Ano"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "04df836f7adb2373235e",
-        "field": {
-          "HierarchyLevel": {
-            "Expression": {
-              "Hierarchy": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "Organisation Units"
-                  }
-                },
-                "Hierarchy": "Country Hierarchy"
-              }
-            },
-            "Level": "Distrito"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "b28d6ddc5b3e67c122e6",
-        "field": {
-          "HierarchyLevel": {
-            "Expression": {
-              "Hierarchy": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "Organisation Units"
-                  }
-                },
-                "Hierarchy": "Country Hierarchy"
-              }
-            },
-            "Level": "US"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "3a1f6ee4cbed48b22bf8",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Data Element Values"
-              }
-            },
-            "Property": "Pacientes_elegiveis_para_visita_de_reintegração"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "ed9bf0efd7519e5369e1",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Data Element Values"
-              }
-            },
-            "Property": "Encaminhados_para_ reintegração_(Buscas)"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "a36bdae9ef7e297593b4",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Data Element Values"
-              }
-            },
-            "Property": "Pacientes_Encontrados_Buscas"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "dec01617c39e64ffcb74",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Data Element Values"
-              }
-            },
-            "Property": "Pacientes_retornados"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "da75d391f1b404c7288e",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Data Element Values"
-              }
-            },
-            "Property": "% Pacientes retornados"
-          }
-        },
-        "type": "Advanced"
       }
     ],
     "filterSortOrder": "Custom"

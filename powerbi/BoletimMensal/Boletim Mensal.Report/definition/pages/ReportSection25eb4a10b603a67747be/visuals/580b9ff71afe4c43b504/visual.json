@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "580b9ff71afe4c43b504",
   "position": {
     "x": 747.0545454545454,
     "y": 81.454545454545453,
-    "z": 3000,
+    "z": 2000,
     "height": 325.81818181818181,
     "width": 262.9818181818182,
-    "tabOrder": 3000
+    "tabOrder": 2000
   },
   "visual": {
     "visualType": "lineClusteredColumnComboChart",

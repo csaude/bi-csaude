@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "23f360653f585fca516b",
   "position": {
     "x": 923.75251765907353,
     "y": 0,
-    "z": 2004,
+    "z": 3000,
     "height": 62.745454029672921,
     "width": 342.77609145839835,
-    "tabOrder": 2016
+    "tabOrder": 2000
   },
   "visual": {
     "visualType": "card",
@@ -133,7 +133,7 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "2ea34793f4fdc43721b2",
+        "name": "edac8879312c637d679b",
         "field": {
           "Measure": {
             "Expression": {

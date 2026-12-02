@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "67e06526732fa9637099",
   "position": {
     "x": 203.66197183098592,
@@ -651,6 +651,184 @@
         },
         "type": "Advanced",
         "howCreated": "User"
+      },
+      {
+        "name": "7260bac434a670e552b9",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Date"
+              }
+            },
+            "Property": "Mês/Ano"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "56314643e97aeead4407",
+        "field": {
+          "HierarchyLevel": {
+            "Expression": {
+              "Hierarchy": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Organisation Units"
+                  }
+                },
+                "Hierarchy": "Country Hierarchy"
+              }
+            },
+            "Level": "Distrito"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "7514080da9ea0a05a870",
+        "field": {
+          "HierarchyLevel": {
+            "Expression": {
+              "Hierarchy": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Organisation Units"
+                  }
+                },
+                "Hierarchy": "Country Hierarchy"
+              }
+            },
+            "Level": "US"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "02bb426920e3c0ae8226",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Data Element Values"
+              }
+            },
+            "Property": "Caso Indice US"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "6d4b5a144299d9d43101",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Data Element Values"
+              }
+            },
+            "Property": "Prev_Caso Indice US"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "e4a6358797c31db1d056",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Data Element Values"
+              }
+            },
+            "Property": "Tendência_Caso Indice US"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "f65e4775cdcc918ac10a",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Data Element Values"
+              }
+            },
+            "Property": "Caso Indice US Pos"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "020c1542d3a24ea55481",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Data Element Values"
+              }
+            },
+            "Property": "Prev_Caso Indice US Pos"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "c9ab6ac8121ce80ec846",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Data Element Values"
+              }
+            },
+            "Property": "Tendência_Caso Indice US Pos"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "5b501d3270015a762aba",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Data Element Values"
+              }
+            },
+            "Property": "HTS_TST: % Caso Indice US Pos"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "307af8395a0426bb8c39",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Data Element Values"
+              }
+            },
+            "Property": "MENSAL_TARGET: HTS_Facility_Index_pos"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "3c50fc76cd5d6e910c0e",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Data Element Values"
+              }
+            },
+            "Property": "Caso Indice US Pos Alcance meta"
+          }
+        },
+        "type": "Advanced"
       }
     ],
     "filterSortOrder": "Custom"

@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "9b591559f80c0b2bd8aa",
   "position": {
     "x": 562.08695652173913,
     "y": 416.69565217391306,
-    "z": 5000,
+    "z": 4000,
     "height": 303.30434782608694,
     "width": 357.56521739130437,
-    "tabOrder": 4000
+    "tabOrder": 3000
   },
   "visual": {
     "visualType": "pivotTable",

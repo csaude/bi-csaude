@@ -29,10 +29,6 @@ table US_Reporte_Preliminar
 	measure 'PreP P' = SUM(US_Reporte_Preliminar[Reporte PreP])
 		lineageTag: 7bbb0d4d-55d5-499b-b0d8-9ce39f5f94cd
 
-	measure 'Vistas P' = SUM(US_Reporte_Preliminar[Reporte Visitas])
-		formatString: 0
-		lineageTag: 7aa55e3f-33a3-42a5-94cc-bb623b8c38b9
-
 	measure 'IM-ER-Report P' = ```
 			SUM(US_Reporte_Preliminar[IM-ER-Report])
 			

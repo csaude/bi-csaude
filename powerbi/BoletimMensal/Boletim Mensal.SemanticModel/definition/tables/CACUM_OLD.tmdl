@@ -21,34 +21,6 @@ table CACUM_OLD
 		formatString: 0
 		lineageTag: 97551616-8eba-4c08-ad6c-f4979e1268ee
 
-	measure '% Desvio  Termoablacao' = DIVIDE([CACUM # MG+ VIA+ fizeram Termoablação_MP]-CACUM_OLD[Termoablacao],CACUM_OLD[Termoablacao],"")
-		formatString: 0%;-0%;0%
-		lineageTag: ab775ffa-4a4e-4d8c-af10-8a23f69dd515
-
-	measure '% Desvio Leep' = DIVIDE([SM_CACUM_M-VIA-POS: Total Leep]-[Total_Leep],[Total_Leep],"")
-		formatString: 0%;-0%;0%
-		lineageTag: 593cfbcd-4048-4a72-a183-dcac226f8bd1
-
-	measure '% Desvio Crioterapia' = DIVIDE([SM_CACUM_M-VIA-POS-Fizeram-Crioterapia]-[VIA-POS_Crioterapia], [VIA-POS_Crioterapia],"")
-		formatString: 0%;-0%;0%
-		lineageTag: d68b855c-011e-4d62-9847-315bcbb1b041
-
-	measure 'Rastreio VIA+_Old' = [VIA-POS]+[VIA-POS<75]
-		formatString: 0
-		lineageTag: 328a8c63-1b9c-4402-bd7b-9011b11d18d7
-
-	measure '% Desvio Rastreio' = DIVIDE([Rastreio VIA+_Current]-[Rastreio VIA+_Old],[Rastreio VIA+_Old],"")
-		formatString: 0%;-0%;0%
-		lineageTag: aaafa31c-0709-4ff2-af00-6b8c9620bc90
-
-	measure '% Desvio_<_75%' = DIVIDE([SM_CACUM: VIA positivo e lesão < 75% S1FY22_MP]-[VIA-POS<75],[VIA-POS<75],"")
-		formatString: 0%;-0%;0%
-		lineageTag: c2c0b5e2-4187-4288-9b02-ce82a03dfa31
-
-	measure '% Desvio via_>_75%' = DIVIDE([CACUM_M-VIA-POS: >=75%+_Lesão_MP]-[VIA-POS],[VIA-POS],"")
-		formatString: 0%;-0%;0%
-		lineageTag: 591b1a18-f795-4322-8823-a12251d00b13
-
 	column 'Org Unit Id'
 		dataType: string
 		lineageTag: 4db6c0b7-7817-4fd6-a404-ca35443e8227

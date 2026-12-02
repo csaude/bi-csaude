@@ -4,10 +4,10 @@
   "position": {
     "x": 249.2722371967655,
     "y": 2.5876010781671157,
-    "z": 23001,
+    "z": 24000,
     "height": 132.83018867924528,
     "width": 111.26684636118598,
-    "tabOrder": 22001
+    "tabOrder": 23000
   },
   "visual": {
     "visualType": "slicer",
@@ -382,28 +382,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "40282e61b23d1703fd03",
-        "field": {
-          "HierarchyLevel": {
-            "Expression": {
-              "Hierarchy": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "Organisation Units"
-                  }
-                },
-                "Hierarchy": "Country Hierarchy"
-              }
-            },
-            "Level": "Província"
-          }
-        },
-        "type": "Categorical"
-      }
-    ]
   }
 }

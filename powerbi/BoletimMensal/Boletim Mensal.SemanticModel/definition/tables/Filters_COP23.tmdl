@@ -1,14 +1,6 @@
 table Filters_COP23
 	lineageTag: 33164b48-f949-4a9e-b8a1-db826936b965
 
-	measure Monthly = SUM(Filters_COP23[Month])
-		formatString: 0
-		lineageTag: f8d4fd5c-b578-40c4-8cf2-65642fe79821
-
-	measure SelectMonth = SELECTEDVALUE(Filters_COP23[Month])
-		formatString: 0
-		lineageTag: aa40ecd7-7618-4324-8c9a-9ba0a09ab46e
-
 	column 'Org Unit Id'
 		dataType: string
 		lineageTag: f4c6b157-21b4-4141-a4da-ac5f2a784c07
