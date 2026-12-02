@@ -9429,42 +9429,42 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// Desagregações de CXCA_SCRN
+	/// Desagregações de CXCA_SCRN 
 	measure CXCA_SCRN_neg_15_19 = CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),'Data Element Values'[Category Option Combo Id] IN {"VaZ7g5wp8a9"},'Data Element Values'[Data Element Id]="V4PzjlBaRqJ")
 		displayFolder: CXCA_SCRN
 		lineageTag: 2d476c9d-8726-4a93-839f-d0a7bc985078
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	/// Desagregações de CXCA_SCRN
+	/// Desagregações de CXCA_SCRN 
 	measure CXCA_SCRN_neg_20_24 = CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),'Data Element Values'[Category Option Combo Id] IN {"yjXU7GC6AxA"},'Data Element Values'[Data Element Id]="V4PzjlBaRqJ")
 		displayFolder: CXCA_SCRN
 		lineageTag: a3a45630-04d5-40d6-ad03-6560898a1c43
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	/// Desagregações de CXCA_SCRN
+	/// Desagregações de CXCA_SCRN 
 	measure CXCA_SCRN_neg_25_29 = CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),'Data Element Values'[Category Option Combo Id] IN {"ZyR6btruMK6"},'Data Element Values'[Data Element Id]="V4PzjlBaRqJ")
 		displayFolder: CXCA_SCRN
 		lineageTag: 0dce7b36-ff41-4303-bd55-f9c7b26fcf51
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	/// Desagregações de CXCA_SCRN
+	/// Desagregações de CXCA_SCRN 
 	measure CXCA_SCRN_neg_30_34 = CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),'Data Element Values'[Category Option Combo Id] IN {"gbY1hUGh0I0"},'Data Element Values'[Data Element Id]="V4PzjlBaRqJ")
 		displayFolder: CXCA_SCRN
 		lineageTag: 40faa9e4-abc9-40af-9d82-dcbe8e648c71
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	/// Desagregações de CXCA_SCRN
+	/// Desagregações de CXCA_SCRN 
 	measure CXCA_SCRN_neg_35_39 = CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),'Data Element Values'[Category Option Combo Id] IN {"pEwkxjwFZ36"},'Data Element Values'[Data Element Id]="V4PzjlBaRqJ")
 		displayFolder: CXCA_SCRN
 		lineageTag: 95ee2e75-d27b-4ad1-b561-ba7e37a76941
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	/// Desagregações de CXCA_SCRN
+	/// Desagregações de CXCA_SCRN 
 	measure CXCA_SCRN_neg_40_44 = CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),'Data Element Values'[Category Option Combo Id] IN {"hw3atYWxTFp"},'Data Element Values'[Data Element Id]="V4PzjlBaRqJ")
 		formatString: 0
 		displayFolder: CXCA_SCRN
@@ -9474,77 +9474,77 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// Desagregações de CXCA_SCRN
+	/// Desagregações de CXCA_SCRN 
 	measure CXCA_SCRN_neg_45_49 = CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),'Data Element Values'[Category Option Combo Id] IN {"KtNFBWsHfy8"},'Data Element Values'[Data Element Id]="V4PzjlBaRqJ")
 		displayFolder: CXCA_SCRN
 		lineageTag: 3a006cfb-3e79-4654-b91f-e13ec1f899be
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	/// Desagregações de CXCA_SCRN
+	/// Desagregações de CXCA_SCRN 
 	measure CXCA_SCRN_neg_50 = CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),'Data Element Values'[Category Option Combo Id] IN {"SY38xZpuE5c"},'Data Element Values'[Data Element Id]="V4PzjlBaRqJ")
 		displayFolder: CXCA_SCRN
 		lineageTag: 5b067d34-c8ab-4a5b-9e2c-f15f862b1873
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	/// Desagregações de CXCA_SCRN
+	/// Desagregações de CXCA_SCRN 
 	measure CXCA_SCRN_pos_15_19 = CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),'Data Element Values'[Category Option Combo Id] IN {"VaZ7g5wp8a9"},'Data Element Values'[Data Element Id]="wR7UHDA0Xf2")
 		displayFolder: CXCA_SCRN
 		lineageTag: dbc9d068-d97c-4329-bd72-35a2056d017e
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	/// Desagregações de CXCA_SCRN
+	/// Desagregações de CXCA_SCRN 
 	measure CXCA_SCRN_pos_20_24 = CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),'Data Element Values'[Category Option Combo Id] IN {"yjXU7GC6AxA"},'Data Element Values'[Data Element Id]="wR7UHDA0Xf2")
 		displayFolder: CXCA_SCRN
 		lineageTag: 765c69b2-988d-4f13-b2c5-4f2504b5bd9c
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	/// Desagregações de CXCA_SCRN
+	/// Desagregações de CXCA_SCRN 
 	measure CXCA_SCRN_pos_25_29 = CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),'Data Element Values'[Category Option Combo Id] IN {"ZyR6btruMK6"},'Data Element Values'[Data Element Id]="wR7UHDA0Xf2")
 		displayFolder: CXCA_SCRN
 		lineageTag: c1eb828e-ae95-4809-842f-6744a60c68aa
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	/// Desagregações de CXCA_SCRN
+	/// Desagregações de CXCA_SCRN 
 	measure CXCA_SCRN_pos_30_34 = CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),'Data Element Values'[Category Option Combo Id] IN {"gbY1hUGh0I0"},'Data Element Values'[Data Element Id]="wR7UHDA0Xf2")
 		displayFolder: CXCA_SCRN
 		lineageTag: f3ac7594-833e-4930-befe-7f1c8cf28700
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	/// Desagregações de CXCA_SCRN
+	/// Desagregações de CXCA_SCRN 
 	measure CXCA_SCRN_pos_35_39 = CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),'Data Element Values'[Category Option Combo Id] IN {"pEwkxjwFZ36"},'Data Element Values'[Data Element Id]="wR7UHDA0Xf2")
 		displayFolder: CXCA_SCRN
 		lineageTag: 5369cd2e-6b67-43d7-8657-c347ac2d994a
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	/// Desagregações de CXCA_SCRN
+	/// Desagregações de CXCA_SCRN 
 	measure CXCA_SCRN_pos_40_44 = CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),'Data Element Values'[Category Option Combo Id] IN {"hw3atYWxTFp"},'Data Element Values'[Data Element Id]="wR7UHDA0Xf2")
 		displayFolder: CXCA_SCRN
 		lineageTag: 50c6c5a1-40cb-4fa9-9ebf-93aaeb02180f
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	/// Desagregações de CXCA_SCRN
+	/// Desagregações de CXCA_SCRN 
 	measure CXCA_SCRN_pos_45_49 = CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),'Data Element Values'[Category Option Combo Id] IN {"KtNFBWsHfy8"},'Data Element Values'[Data Element Id]="wR7UHDA0Xf2")
 		displayFolder: CXCA_SCRN
 		lineageTag: badaafed-95e4-44f3-8aae-50e99b11c8cb
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	/// Desagregações de CXCA_SCRN
+	/// Desagregações de CXCA_SCRN 
 	measure CXCA_SCRN_pos_50 = CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),'Data Element Values'[Category Option Combo Id] IN {"SY38xZpuE5c"},'Data Element Values'[Data Element Id]="wR7UHDA0Xf2")
 		displayFolder: CXCA_SCRN
 		lineageTag: 4cb0addc-2a58-4351-8478-34e37f9d1cc9
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	/// Desagregações de CXCA_SCRN
+	/// Desagregações de CXCA_SCRN 
 	measure 'CXCA_SCRN Pos' = [CXCA_SCRN_pos_15_19]+[CXCA_SCRN_pos_20_24]+[CXCA_SCRN_pos_25_29]+[CXCA_SCRN_pos_30_34]+[CXCA_SCRN_pos_35_39]+[CXCA_SCRN_pos_40_44]+[CXCA_SCRN_pos_45_49]+[CXCA_SCRN_pos_50]
 		formatString: 0
 		displayFolder: CXCA_SCRN
@@ -9554,14 +9554,14 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// Desagregações de CXCA_SCRN
+	/// Desagregações de CXCA_SCRN 
 	measure 'CXCA_SCRN Neg' = [CXCA_SCRN_neg_15_19]+[CXCA_SCRN_neg_20_24]+[CXCA_SCRN_neg_25_29]+[CXCA_SCRN_neg_30_34]+[CXCA_SCRN_neg_35_39]+[CXCA_SCRN_neg_40_44]+[CXCA_SCRN_neg_45_49]+[CXCA_SCRN_neg_50]
 		displayFolder: CXCA_SCRN
 		lineageTag: c8d84be4-47df-457d-a8fa-cbce9179ebd3
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	/// Desagregações de CXCA_SCRN
+	/// Desagregações de CXCA_SCRN 
 	measure 'CXCA_SCRN Numerator' = ```
 			IF(
 			    [Date_Month] < 202204, 
@@ -9957,7 +9957,7 @@ table 'Data Element Values'
 		displayFolder: Titles
 		lineageTag: 8677ca04-c205-4857-9908-a477c09d480b
 
-	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice"
+	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice" 
 	measure 'DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": <1_F_neg' = CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),'Data Element Values'[Category Option Combo Id]="on3XnNqEi7H",'Data Element Values'[Data Element Id]="yT6tzRYE5YF", 'Data Element Values'[Attribute Option Combo Id]="ooc9gHUHJWn")
 		formatString: 0
 		displayFolder: DQ_ATSC-ACT: Comunidade "Caso_Indice"
@@ -9965,7 +9965,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice"
+	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice" 
 	measure 'DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": <1_F_pos' = CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),'Data Element Values'[Category Option Combo Id]="UxQhOPbafvP",'Data Element Values'[Data Element Id]="yT6tzRYE5YF", 'Data Element Values'[Attribute Option Combo Id]="ooc9gHUHJWn")
 		formatString: 0
 		displayFolder: DQ_ATSC-ACT: Comunidade "Caso_Indice"
@@ -9973,7 +9973,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice"
+	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice" 
 	measure 'DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": <1_M_neg' = CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),'Data Element Values'[Category Option Combo Id]="iGkGbCJHUy8",'Data Element Values'[Data Element Id]="yT6tzRYE5YF", 'Data Element Values'[Attribute Option Combo Id]="ooc9gHUHJWn")
 		formatString: 0
 		displayFolder: DQ_ATSC-ACT: Comunidade "Caso_Indice"
@@ -9981,7 +9981,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice"
+	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice" 
 	measure 'DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": <1_M_pos' = CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),'Data Element Values'[Category Option Combo Id]="wUy9ld77nzL",'Data Element Values'[Data Element Id]="yT6tzRYE5YF", 'Data Element Values'[Attribute Option Combo Id]="ooc9gHUHJWn")
 		formatString: 0
 		displayFolder: DQ_ATSC-ACT: Comunidade "Caso_Indice"
@@ -9989,7 +9989,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice"
+	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice" 
 	measure 'DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 0-8m_F_neg' = CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),'Data Element Values'[Category Option Combo Id]="i60YyxofjFo",'Data Element Values'[Data Element Id]="yT6tzRYE5YF", 'Data Element Values'[Attribute Option Combo Id]="ooc9gHUHJWn")
 		formatString: 0
 		displayFolder: DQ_ATSC-ACT: Comunidade "Caso_Indice"
@@ -9997,7 +9997,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice"
+	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice" 
 	measure 'DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 0-8m_F_pos' = CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),'Data Element Values'[Category Option Combo Id]="uGpa2Ax9eLT",'Data Element Values'[Data Element Id]="yT6tzRYE5YF", 'Data Element Values'[Attribute Option Combo Id]="ooc9gHUHJWn")
 		formatString: 0
 		displayFolder: DQ_ATSC-ACT: Comunidade "Caso_Indice"
@@ -10005,7 +10005,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice"
+	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice" 
 	measure 'DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 0-8m_M_neg' = CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),'Data Element Values'[Category Option Combo Id]="x3ID6iwi1uJ",'Data Element Values'[Data Element Id]="yT6tzRYE5YF", 'Data Element Values'[Attribute Option Combo Id]="ooc9gHUHJWn")
 		formatString: 0
 		displayFolder: DQ_ATSC-ACT: Comunidade "Caso_Indice"
@@ -10013,7 +10013,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice"
+	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice" 
 	measure 'DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 0-8m_M_pos' = CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),'Data Element Values'[Category Option Combo Id]="YM8saxDWzU8",'Data Element Values'[Data Element Id]="yT6tzRYE5YF", 'Data Element Values'[Attribute Option Combo Id]="ooc9gHUHJWn")
 		formatString: 0
 		displayFolder: DQ_ATSC-ACT: Comunidade "Caso_Indice"
@@ -10021,7 +10021,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice"
+	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice" 
 	measure 'DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 1-4_F_neg' = CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),'Data Element Values'[Category Option Combo Id]="j11bQNkbwM1",'Data Element Values'[Data Element Id]="yT6tzRYE5YF", 'Data Element Values'[Attribute Option Combo Id]="ooc9gHUHJWn")
 		formatString: 0
 		displayFolder: DQ_ATSC-ACT: Comunidade "Caso_Indice"
@@ -10029,7 +10029,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice"
+	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice" 
 	measure 'DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 1-4_F_pos' = CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),'Data Element Values'[Category Option Combo Id]="l0yUy5lcCLd",'Data Element Values'[Data Element Id]="yT6tzRYE5YF", 'Data Element Values'[Attribute Option Combo Id]="ooc9gHUHJWn")
 		formatString: 0
 		displayFolder: DQ_ATSC-ACT: Comunidade "Caso_Indice"
@@ -10037,7 +10037,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice"
+	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice" 
 	measure 'DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 1-4_M_neg' = CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),'Data Element Values'[Category Option Combo Id]="QVoy0lv4iay",'Data Element Values'[Data Element Id]="yT6tzRYE5YF", 'Data Element Values'[Attribute Option Combo Id]="ooc9gHUHJWn")
 		formatString: 0
 		displayFolder: DQ_ATSC-ACT: Comunidade "Caso_Indice"
@@ -10045,7 +10045,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice"
+	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice" 
 	measure 'DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 1-4_M_pos' = CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),'Data Element Values'[Category Option Combo Id]="DFl1FQYV11Z",'Data Element Values'[Data Element Id]="yT6tzRYE5YF", 'Data Element Values'[Attribute Option Combo Id]="ooc9gHUHJWn")
 		formatString: 0
 		displayFolder: DQ_ATSC-ACT: Comunidade "Caso_Indice"
@@ -10053,7 +10053,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice"
+	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice" 
 	measure 'DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 10-14_F_neg' = CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),'Data Element Values'[Category Option Combo Id]="pjq99sLwzfi",'Data Element Values'[Data Element Id]="yT6tzRYE5YF", 'Data Element Values'[Attribute Option Combo Id]="ooc9gHUHJWn")
 		formatString: 0
 		displayFolder: DQ_ATSC-ACT: Comunidade "Caso_Indice"
@@ -10061,7 +10061,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice"
+	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice" 
 	measure 'DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 10-14_F_pos' = CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),'Data Element Values'[Category Option Combo Id]="A4Ddy3Sabpy",'Data Element Values'[Data Element Id]="yT6tzRYE5YF", 'Data Element Values'[Attribute Option Combo Id]="ooc9gHUHJWn")
 		formatString: 0
 		displayFolder: DQ_ATSC-ACT: Comunidade "Caso_Indice"
@@ -10069,7 +10069,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice"
+	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice" 
 	measure 'DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 10-14_M_neg' = CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),'Data Element Values'[Category Option Combo Id]="fAHgMcLbLog",'Data Element Values'[Data Element Id]="yT6tzRYE5YF", 'Data Element Values'[Attribute Option Combo Id]="ooc9gHUHJWn")
 		formatString: 0
 		displayFolder: DQ_ATSC-ACT: Comunidade "Caso_Indice"
@@ -10077,7 +10077,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice"
+	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice" 
 	measure 'DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 10-14_M_pos' = CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),'Data Element Values'[Category Option Combo Id]="VQ0dicg4zMm",'Data Element Values'[Data Element Id]="yT6tzRYE5YF", 'Data Element Values'[Attribute Option Combo Id]="ooc9gHUHJWn")
 		formatString: 0
 		displayFolder: DQ_ATSC-ACT: Comunidade "Caso_Indice"
@@ -10085,7 +10085,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice"
+	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice" 
 	measure 'DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 15-19_F_neg' = CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),'Data Element Values'[Category Option Combo Id]="c4W00vYyMeo",'Data Element Values'[Data Element Id]="yT6tzRYE5YF", 'Data Element Values'[Attribute Option Combo Id]="ooc9gHUHJWn")
 		formatString: 0
 		displayFolder: DQ_ATSC-ACT: Comunidade "Caso_Indice"
@@ -10093,7 +10093,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice"
+	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice" 
 	measure 'DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 15-19_F_pos' = CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),'Data Element Values'[Category Option Combo Id]="TeFLjHY2fMz",'Data Element Values'[Data Element Id]="yT6tzRYE5YF", 'Data Element Values'[Attribute Option Combo Id]="ooc9gHUHJWn")
 		formatString: 0
 		displayFolder: DQ_ATSC-ACT: Comunidade "Caso_Indice"
@@ -10101,7 +10101,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice"
+	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice" 
 	measure 'DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 15-19_M_neg' = CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),'Data Element Values'[Category Option Combo Id]="mqRnMQ7qpSa",'Data Element Values'[Data Element Id]="yT6tzRYE5YF", 'Data Element Values'[Attribute Option Combo Id] ="ooc9gHUHJWn")
 		formatString: 0
 		displayFolder: DQ_ATSC-ACT: Comunidade "Caso_Indice"
@@ -10109,7 +10109,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice"
+	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice" 
 	measure 'DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 15-19_M_pos' = CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),'Data Element Values'[Category Option Combo Id]="dL0MTz0Stvt",'Data Element Values'[Data Element Id]="yT6tzRYE5YF", 'Data Element Values'[Attribute Option Combo Id]="ooc9gHUHJWn")
 		formatString: 0
 		displayFolder: DQ_ATSC-ACT: Comunidade "Caso_Indice"
@@ -10117,7 +10117,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice"
+	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice" 
 	measure 'DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 19m_F_neg' = CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),'Data Element Values'[Category Option Combo Id]="t6XbNzMKJxE",'Data Element Values'[Data Element Id]="yT6tzRYE5YF", 'Data Element Values'[Attribute Option Combo Id]="ooc9gHUHJWn")
 		formatString: 0
 		displayFolder: DQ_ATSC-ACT: Comunidade "Caso_Indice"
@@ -10125,7 +10125,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice"
+	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice" 
 	measure 'DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 19m_F_pos' = CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),'Data Element Values'[Category Option Combo Id]="TSCLBRmmBew",'Data Element Values'[Data Element Id]="yT6tzRYE5YF", 'Data Element Values'[Attribute Option Combo Id]="ooc9gHUHJWn")
 		formatString: 0
 		displayFolder: DQ_ATSC-ACT: Comunidade "Caso_Indice"
@@ -10133,7 +10133,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice"
+	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice" 
 	measure 'DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 19m_M_neg' = CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),'Data Element Values'[Category Option Combo Id]="TtWMKYWwNkI",'Data Element Values'[Data Element Id]="yT6tzRYE5YF", 'Data Element Values'[Attribute Option Combo Id]="ooc9gHUHJWn")
 		formatString: 0
 		displayFolder: DQ_ATSC-ACT: Comunidade "Caso_Indice"
@@ -10141,7 +10141,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice"
+	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice" 
 	measure 'DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 19m_M_pos' = CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),'Data Element Values'[Category Option Combo Id]="qrnk5Bo2qTL",'Data Element Values'[Data Element Id]="yT6tzRYE5YF", 'Data Element Values'[Attribute Option Combo Id]="ooc9gHUHJWn")
 		formatString: 0
 		displayFolder: DQ_ATSC-ACT: Comunidade "Caso_Indice"
@@ -10149,7 +10149,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice"
+	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice" 
 	measure 'DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 20-24_F_neg' = CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),'Data Element Values'[Category Option Combo Id]="aQGJKV86Xnv",'Data Element Values'[Data Element Id]="yT6tzRYE5YF", 'Data Element Values'[Attribute Option Combo Id]="ooc9gHUHJWn")
 		formatString: 0
 		displayFolder: DQ_ATSC-ACT: Comunidade "Caso_Indice"
@@ -10157,7 +10157,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice"
+	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice" 
 	measure 'DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 20-24_F_pos' = CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),'Data Element Values'[Category Option Combo Id]="oO1gdkh359i",'Data Element Values'[Data Element Id]="yT6tzRYE5YF", 'Data Element Values'[Attribute Option Combo Id]="ooc9gHUHJWn")
 		formatString: 0
 		displayFolder: DQ_ATSC-ACT: Comunidade "Caso_Indice"
@@ -10165,7 +10165,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice"
+	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice" 
 	measure 'DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 20-24_M_neg' = CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),'Data Element Values'[Category Option Combo Id]="s7eDUNHOSik",'Data Element Values'[Data Element Id]="yT6tzRYE5YF", 'Data Element Values'[Attribute Option Combo Id]="ooc9gHUHJWn")
 		formatString: 0
 		displayFolder: DQ_ATSC-ACT: Comunidade "Caso_Indice"
@@ -10173,7 +10173,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice"
+	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice" 
 	measure 'DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 20-24_M_pos' = CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),'Data Element Values'[Category Option Combo Id]="VBzTRW32W7C",'Data Element Values'[Data Element Id]="yT6tzRYE5YF", 'Data Element Values'[Attribute Option Combo Id]="ooc9gHUHJWn")
 		formatString: 0
 		displayFolder: DQ_ATSC-ACT: Comunidade "Caso_Indice"
@@ -10181,7 +10181,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice"
+	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice" 
 	measure 'DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 25-29_F_neg' = CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),'Data Element Values'[Category Option Combo Id]="IzYlb8b8GDI",'Data Element Values'[Data Element Id]="yT6tzRYE5YF", 'Data Element Values'[Attribute Option Combo Id]="ooc9gHUHJWn")
 		formatString: 0
 		displayFolder: DQ_ATSC-ACT: Comunidade "Caso_Indice"
@@ -10189,7 +10189,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice"
+	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice" 
 	measure 'DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 25-29_F_pos' = CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),'Data Element Values'[Category Option Combo Id]="SnlYbHVQFZe",'Data Element Values'[Data Element Id]="yT6tzRYE5YF", 'Data Element Values'[Attribute Option Combo Id]="ooc9gHUHJWn")
 		formatString: 0
 		displayFolder: DQ_ATSC-ACT: Comunidade "Caso_Indice"
@@ -10197,7 +10197,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice"
+	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice" 
 	measure 'DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 25-29_M_neg' = CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),'Data Element Values'[Category Option Combo Id]="SmFSBeMJQDq",'Data Element Values'[Data Element Id]="yT6tzRYE5YF", 'Data Element Values'[Attribute Option Combo Id]="ooc9gHUHJWn")
 		formatString: 0
 		displayFolder: DQ_ATSC-ACT: Comunidade "Caso_Indice"
@@ -10205,7 +10205,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice"
+	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice" 
 	measure 'DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 25-29_M_pos' = CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),'Data Element Values'[Category Option Combo Id]="tb8PdCEpUke",'Data Element Values'[Data Element Id]="yT6tzRYE5YF", 'Data Element Values'[Attribute Option Combo Id]="ooc9gHUHJWn")
 		formatString: 0
 		displayFolder: DQ_ATSC-ACT: Comunidade "Caso_Indice"
@@ -10213,7 +10213,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice"
+	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice" 
 	measure 'DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 30-34_F_neg' = CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),'Data Element Values'[Category Option Combo Id]="BdfaR6CxZXO",'Data Element Values'[Data Element Id]="yT6tzRYE5YF", 'Data Element Values'[Attribute Option Combo Id]="ooc9gHUHJWn")
 		formatString: 0
 		displayFolder: DQ_ATSC-ACT: Comunidade "Caso_Indice"
@@ -10221,7 +10221,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice"
+	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice" 
 	measure 'DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 30-34_F_pos' = CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),'Data Element Values'[Category Option Combo Id]="SH2CzNRaYO8",'Data Element Values'[Data Element Id]="yT6tzRYE5YF", 'Data Element Values'[Attribute Option Combo Id]="ooc9gHUHJWn")
 		formatString: 0
 		displayFolder: DQ_ATSC-ACT: Comunidade "Caso_Indice"
@@ -10229,7 +10229,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice"
+	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice" 
 	measure 'DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 30-34_M_neg' = CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),'Data Element Values'[Category Option Combo Id]="fcuI0rqEhvr",'Data Element Values'[Data Element Id]="yT6tzRYE5YF", 'Data Element Values'[Attribute Option Combo Id]="ooc9gHUHJWn")
 		formatString: 0
 		displayFolder: DQ_ATSC-ACT: Comunidade "Caso_Indice"
@@ -10237,7 +10237,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice"
+	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice" 
 	measure 'DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 30-34_M_pos' = CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),'Data Element Values'[Category Option Combo Id]="rC3pbl5ECFG",'Data Element Values'[Data Element Id]="yT6tzRYE5YF", 'Data Element Values'[Attribute Option Combo Id]="ooc9gHUHJWn")
 		formatString: 0
 		displayFolder: DQ_ATSC-ACT: Comunidade "Caso_Indice"
@@ -10245,7 +10245,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice"
+	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice" 
 	measure 'DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 30-49_F_neg' = CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),'Data Element Values'[Category Option Combo Id]="A0GKR9lBPDN",'Data Element Values'[Data Element Id]="yT6tzRYE5YF", 'Data Element Values'[Attribute Option Combo Id]="ooc9gHUHJWn")
 		formatString: 0
 		displayFolder: DQ_ATSC-ACT: Comunidade "Caso_Indice"
@@ -10253,7 +10253,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice"
+	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice" 
 	measure 'DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 30-49_M_neg' = CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),'Data Element Values'[Category Option Combo Id]="LPvuojJL6Y6",'Data Element Values'[Data Element Id]="yT6tzRYE5YF", 'Data Element Values'[Attribute Option Combo Id]="ooc9gHUHJWn")
 		formatString: 0
 		displayFolder: DQ_ATSC-ACT: Comunidade "Caso_Indice"
@@ -10261,7 +10261,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice"
+	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice" 
 	measure 'DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 30-49_M_pos' = CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),'Data Element Values'[Category Option Combo Id]="FH4j7eOmHYc",'Data Element Values'[Data Element Id]="yT6tzRYE5YF", 'Data Element Values'[Attribute Option Combo Id]="ooc9gHUHJWn")
 		formatString: 0
 		displayFolder: DQ_ATSC-ACT: Comunidade "Caso_Indice"
@@ -10269,7 +10269,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice"
+	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice" 
 	measure 'DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 35-39_F_neg' = CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),'Data Element Values'[Category Option Combo Id]="onoynygNSZm",'Data Element Values'[Data Element Id]="yT6tzRYE5YF", 'Data Element Values'[Attribute Option Combo Id]="ooc9gHUHJWn")
 		formatString: 0
 		displayFolder: DQ_ATSC-ACT: Comunidade "Caso_Indice"
@@ -10277,7 +10277,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice"
+	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice" 
 	measure 'DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 35-39_F_pos' = CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),'Data Element Values'[Category Option Combo Id]="M44AXCG9BQD",'Data Element Values'[Data Element Id]="yT6tzRYE5YF", 'Data Element Values'[Attribute Option Combo Id]="ooc9gHUHJWn")
 		formatString: 0
 		displayFolder: DQ_ATSC-ACT: Comunidade "Caso_Indice"
@@ -10285,7 +10285,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice"
+	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice" 
 	measure 'DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 35-39_M_neg' = CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),'Data Element Values'[Category Option Combo Id]="adzGYbt2Tes",'Data Element Values'[Data Element Id]="yT6tzRYE5YF", 'Data Element Values'[Attribute Option Combo Id]="ooc9gHUHJWn")
 		formatString: 0
 		displayFolder: DQ_ATSC-ACT: Comunidade "Caso_Indice"
@@ -10293,7 +10293,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice"
+	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice" 
 	measure 'DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 35-39_M_pos' = CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),'Data Element Values'[Category Option Combo Id]="pPkgT66sHCv",'Data Element Values'[Data Element Id]="yT6tzRYE5YF", 'Data Element Values'[Attribute Option Combo Id]="ooc9gHUHJWn")
 		formatString: 0
 		displayFolder: DQ_ATSC-ACT: Comunidade "Caso_Indice"
@@ -10301,7 +10301,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice"
+	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice" 
 	measure 'DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 40-44_F_neg' = CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),'Data Element Values'[Category Option Combo Id]="KUL4whEML3n",'Data Element Values'[Data Element Id]="yT6tzRYE5YF", 'Data Element Values'[Attribute Option Combo Id]="ooc9gHUHJWn")
 		formatString: 0
 		displayFolder: DQ_ATSC-ACT: Comunidade "Caso_Indice"
@@ -10309,7 +10309,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice"
+	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice" 
 	measure 'DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 40-44_F_pos' = CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),'Data Element Values'[Category Option Combo Id]="PajkVxORwqu",'Data Element Values'[Data Element Id]="yT6tzRYE5YF", 'Data Element Values'[Attribute Option Combo Id]="ooc9gHUHJWn")
 		formatString: 0
 		displayFolder: DQ_ATSC-ACT: Comunidade "Caso_Indice"
@@ -10317,7 +10317,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice"
+	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice" 
 	measure 'DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 40-44_M_neg' = CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),'Data Element Values'[Category Option Combo Id]="cJK2TcL6fK3",'Data Element Values'[Data Element Id]="yT6tzRYE5YF", 'Data Element Values'[Attribute Option Combo Id]="ooc9gHUHJWn")
 		formatString: 0
 		displayFolder: DQ_ATSC-ACT: Comunidade "Caso_Indice"
@@ -10325,7 +10325,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice"
+	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice" 
 	measure 'DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 40-44_M_pos' = CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),'Data Element Values'[Category Option Combo Id]="l3pPLWgR7rk",'Data Element Values'[Data Element Id]="yT6tzRYE5YF", 'Data Element Values'[Attribute Option Combo Id]="ooc9gHUHJWn")
 		formatString: 0
 		displayFolder: DQ_ATSC-ACT: Comunidade "Caso_Indice"
@@ -10333,7 +10333,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice"
+	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice" 
 	measure 'DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 40-49_F_neg' = CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),'Data Element Values'[Category Option Combo Id]="Ct132140zkO",'Data Element Values'[Data Element Id]="yT6tzRYE5YF", 'Data Element Values'[Attribute Option Combo Id]="ooc9gHUHJWn")
 		formatString: 0
 		displayFolder: DQ_ATSC-ACT: Comunidade "Caso_Indice"
@@ -10341,7 +10341,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice"
+	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice" 
 	measure 'DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 40-49_F_pos' = CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),'Data Element Values'[Category Option Combo Id]="KkF15N6Tq71",'Data Element Values'[Data Element Id]="yT6tzRYE5YF", 'Data Element Values'[Attribute Option Combo Id]="ooc9gHUHJWn")
 		formatString: 0
 		displayFolder: DQ_ATSC-ACT: Comunidade "Caso_Indice"
@@ -10349,7 +10349,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice"
+	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice" 
 	measure 'DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 40-49_M_neg' = CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),'Data Element Values'[Category Option Combo Id]="w2Ay3NSnBXY",'Data Element Values'[Data Element Id]="yT6tzRYE5YF", 'Data Element Values'[Attribute Option Combo Id]="ooc9gHUHJWn")
 		formatString: 0
 		displayFolder: DQ_ATSC-ACT: Comunidade "Caso_Indice"
@@ -10357,7 +10357,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice"
+	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice" 
 	measure 'DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 40-49_M_pos' = CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),'Data Element Values'[Category Option Combo Id]="rTe447YxYok",'Data Element Values'[Data Element Id]="yT6tzRYE5YF", 'Data Element Values'[Attribute Option Combo Id]="ooc9gHUHJWn")
 		formatString: 0
 		displayFolder: DQ_ATSC-ACT: Comunidade "Caso_Indice"
@@ -10365,7 +10365,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice"
+	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice" 
 	measure 'DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 45-49_F_neg' = CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),'Data Element Values'[Category Option Combo Id]="qpS2EFkT38k",'Data Element Values'[Data Element Id]="yT6tzRYE5YF", 'Data Element Values'[Attribute Option Combo Id]="ooc9gHUHJWn")
 		formatString: 0
 		displayFolder: DQ_ATSC-ACT: Comunidade "Caso_Indice"
@@ -10373,7 +10373,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice"
+	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice" 
 	measure 'DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 45-49_F_pos' = CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),'Data Element Values'[Category Option Combo Id]="z0R4DmDXBJG",'Data Element Values'[Data Element Id]="yT6tzRYE5YF", 'Data Element Values'[Attribute Option Combo Id]="ooc9gHUHJWn")
 		formatString: 0
 		displayFolder: DQ_ATSC-ACT: Comunidade "Caso_Indice"
@@ -10381,7 +10381,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice"
+	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice" 
 	measure 'DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 45-49_M_neg' = CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),'Data Element Values'[Category Option Combo Id]="jTfNdu3sPR7",'Data Element Values'[Data Element Id]="yT6tzRYE5YF", 'Data Element Values'[Attribute Option Combo Id]="ooc9gHUHJWn")
 		formatString: 0
 		displayFolder: DQ_ATSC-ACT: Comunidade "Caso_Indice"
@@ -10389,7 +10389,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice"
+	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice" 
 	measure 'DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 45-49_M_pos' = CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),'Data Element Values'[Category Option Combo Id]="quzzXxx80Yr",'Data Element Values'[Data Element Id]="yT6tzRYE5YF", 'Data Element Values'[Attribute Option Combo Id]="ooc9gHUHJWn")
 		formatString: 0
 		displayFolder: DQ_ATSC-ACT: Comunidade "Caso_Indice"
@@ -10397,7 +10397,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice"
+	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice" 
 	measure 'DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 5-9_F_neg' = CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),'Data Element Values'[Category Option Combo Id]="Gq25omW5xHt",'Data Element Values'[Data Element Id]="yT6tzRYE5YF", 'Data Element Values'[Attribute Option Combo Id]="ooc9gHUHJWn")
 		formatString: 0
 		displayFolder: DQ_ATSC-ACT: Comunidade "Caso_Indice"
@@ -10405,7 +10405,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice"
+	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice" 
 	measure 'DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 5-9_F_pos' = CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),'Data Element Values'[Category Option Combo Id]="SBsfVuQsIGQ",'Data Element Values'[Data Element Id]="yT6tzRYE5YF", 'Data Element Values'[Attribute Option Combo Id]="ooc9gHUHJWn")
 		formatString: 0
 		displayFolder: DQ_ATSC-ACT: Comunidade "Caso_Indice"
@@ -10413,7 +10413,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice"
+	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice" 
 	measure 'DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 5-9_M_neg' = CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),'Data Element Values'[Category Option Combo Id]="Q3kwiqn8zfE",'Data Element Values'[Data Element Id]="yT6tzRYE5YF", 'Data Element Values'[Attribute Option Combo Id]="ooc9gHUHJWn")
 		formatString: 0
 		displayFolder: DQ_ATSC-ACT: Comunidade "Caso_Indice"
@@ -10421,7 +10421,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice"
+	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice" 
 	measure 'DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 5-9_M_pos' = CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),'Data Element Values'[Category Option Combo Id]="gCcPY76Z4gL",'Data Element Values'[Data Element Id]="yT6tzRYE5YF", 'Data Element Values'[Attribute Option Combo Id]="ooc9gHUHJWn")
 		formatString: 0
 		displayFolder: DQ_ATSC-ACT: Comunidade "Caso_Indice"
@@ -10429,7 +10429,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice"
+	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice" 
 	measure 'DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 50+_F_neg' = CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),'Data Element Values'[Category Option Combo Id]="G7Cb7fZsp09",'Data Element Values'[Data Element Id]="yT6tzRYE5YF",'Data Element Values'[Attribute Option Combo Id]="ooc9gHUHJWn")
 		formatString: 0
 		displayFolder: DQ_ATSC-ACT: Comunidade "Caso_Indice"
@@ -10437,7 +10437,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice"
+	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice" 
 	measure 'DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 50+_F_pos' = CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),'Data Element Values'[Category Option Combo Id]="XANmXB1vd2O",'Data Element Values'[Data Element Id]="yT6tzRYE5YF", 'Data Element Values'[Attribute Option Combo Id]="ooc9gHUHJWn")
 		formatString: 0
 		displayFolder: DQ_ATSC-ACT: Comunidade "Caso_Indice"
@@ -10445,7 +10445,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice"
+	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice" 
 	measure 'DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 50+_M_neg' = CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),'Data Element Values'[Category Option Combo Id]="gAkZXprVz7p",'Data Element Values'[Data Element Id]="yT6tzRYE5YF", 'Data Element Values'[Attribute Option Combo Id]="ooc9gHUHJWn")
 		formatString: 0
 		displayFolder: DQ_ATSC-ACT: Comunidade "Caso_Indice"
@@ -10453,7 +10453,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice"
+	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice" 
 	measure 'DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 50+_M_pos' = CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),'Data Element Values'[Category Option Combo Id]="N3VRUj9pUpQ",'Data Element Values'[Data Element Id]="yT6tzRYE5YF", 'Data Element Values'[Attribute Option Combo Id]="ooc9gHUHJWn")
 		formatString: 0
 		displayFolder: DQ_ATSC-ACT: Comunidade "Caso_Indice"
@@ -10461,7 +10461,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice"
+	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice" 
 	measure 'DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 9-18m_F_neg' = CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),'Data Element Values'[Category Option Combo Id]="zwCOrcNPXVL",'Data Element Values'[Data Element Id]="yT6tzRYE5YF", 'Data Element Values'[Attribute Option Combo Id]="ooc9gHUHJWn")
 		formatString: 0
 		displayFolder: DQ_ATSC-ACT: Comunidade "Caso_Indice"
@@ -10469,7 +10469,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice"
+	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice" 
 	measure 'DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 9-18m_F_pos' = CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),'Data Element Values'[Category Option Combo Id]="X7QGvFRsw6A",'Data Element Values'[Data Element Id]="yT6tzRYE5YF", 'Data Element Values'[Attribute Option Combo Id]="ooc9gHUHJWn")
 		formatString: 0
 		displayFolder: DQ_ATSC-ACT: Comunidade "Caso_Indice"
@@ -10477,7 +10477,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice"
+	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice" 
 	measure 'DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 9-18m_M_neg' = CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),'Data Element Values'[Category Option Combo Id]="txHcMgcckCm",'Data Element Values'[Data Element Id]="yT6tzRYE5YF", 'Data Element Values'[Attribute Option Combo Id]="ooc9gHUHJWn")
 		formatString: 0
 		displayFolder: DQ_ATSC-ACT: Comunidade "Caso_Indice"
@@ -10485,7 +10485,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice"
+	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice" 
 	measure 'DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 9-18m_M_pos' = CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),'Data Element Values'[Category Option Combo Id]="mexgudFqiWQ",'Data Element Values'[Data Element Id]="yT6tzRYE5YF", 'Data Element Values'[Attribute Option Combo Id]="ooc9gHUHJWn")
 		formatString: 0
 		displayFolder: DQ_ATSC-ACT: Comunidade "Caso_Indice"
@@ -11037,7 +11037,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice"
+	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice" 
 	measure 'DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": > = 15 Anos_F_Testados' = [DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 15-19_F_neg]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 15-19_F_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 19m_F_neg]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 19m_F_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 20-24_F_neg]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 20-24_F_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 25-29_F_neg]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 25-29_F_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 30-34_F_neg]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 30-34_F_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 35-39_F_neg]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 35-39_F_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 40-44_F_neg]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 40-44_F_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 40-49_F_neg]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 40-49_F_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 45-49_F_neg]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 45-49_F_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 50+_F_neg]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 50+_F_pos]
 		formatString: 0
 		displayFolder: DQ_ATSC-ACT: Comunidade "Caso_Indice"
@@ -11045,7 +11045,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice"
+	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice" 
 	measure 'DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": > = 15 Anos_M_Testados' = [DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 15-19_M_neg]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 15-19_M_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 19m_M_neg]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 19m_M_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 20-24_M_neg]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 20-24_M_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 25-29_M_neg]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 25-29_M_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 30-34_M_neg]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 30-34_M_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 35-39_M_neg]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 35-39_M_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 40-44_M_neg]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 40-44_M_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 40-49_M_neg]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 40-49_M_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 45-49_M_neg]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 45-49_M_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 50+_M_neg]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 50+_M_pos]
 		formatString: 0
 		displayFolder: DQ_ATSC-ACT: Comunidade "Caso_Indice"
@@ -11077,7 +11077,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice"
+	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice" 
 	measure 'DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": > = 15 Anos_M_Positivo' = [DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 15-19_M_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 19m_M_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 20-24_M_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 25-29_M_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 30-34_M_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 35-39_M_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 40-44_M_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 40-49_M_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 45-49_M_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 50+_M_pos]
 		formatString: 0
 		displayFolder: DQ_ATSC-ACT: Comunidade "Caso_Indice"
@@ -11085,7 +11085,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice"
+	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice" 
 	measure 'DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": > = 15 Anos_F_Positivo' = [DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 15-19_F_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 19m_F_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 20-24_F_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 25-29_F_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 30-34_F_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 35-39_F_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 40-44_F_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 40-49_F_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 45-49_F_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 50+_F_pos]
 		formatString: 0
 		displayFolder: DQ_ATSC-ACT: Comunidade "Caso_Indice"
@@ -11093,7 +11093,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice"
+	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice" 
 	measure 'DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": < 15 Anos_Testado' = [DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 0-8m_F_neg]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 0-8m_F_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 0-8m_M_neg]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 0-8m_M_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 1-4_F_neg]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 1-4_F_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 1-4_M_neg]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 1-4_M_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 10-14_F_neg]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 10-14_F_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 10-14_M_neg]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 10-14_M_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": <1_F_neg]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": <1_F_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": <1_M_neg]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": <1_M_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 9-18m_F_neg]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 9-18m_F_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 9-18m_M_neg]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 9-18m_M_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 5-9_F_neg]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 5-9_F_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 5-9_M_neg]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 5-9_M_pos]
 		formatString: 0
 		displayFolder: DQ_ATSC-ACT: Comunidade "Caso_Indice"
@@ -11109,7 +11109,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice"
+	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice" 
 	measure 'DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 30-49_F_pos' = CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),'Data Element Values'[Category Option Combo Id]="D3eJZ92kMJe",'Data Element Values'[Data Element Id]="yT6tzRYE5YF", 'Data Element Values'[Attribute Option Combo Id]="ooc9gHUHJWn")
 		formatString: 0
 		displayFolder: DQ_ATSC-ACT: Comunidade "Caso_Indice"
@@ -11125,7 +11125,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice"
+	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice" 
 	measure 'DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM" Tested' = [DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": <1_F_neg]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": <1_F_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": <1_M_neg]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": <1_M_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 1-4_F_neg]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 1-4_F_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 1-4_M_neg]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 1-4_M_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 10-14_F_neg]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 10-14_F_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 10-14_M_neg]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 10-14_M_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 15-19_F_neg]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 15-19_F_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 15-19_M_neg]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 15-19_M_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 19m_F_neg]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 19m_F_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 19m_M_neg]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 19m_M_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 20-24_F_neg]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 20-24_F_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 20-24_M_neg]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 20-24_M_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 25-29_F_neg]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 25-29_F_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 25-29_M_neg]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 25-29_M_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 30-34_F_neg]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 30-34_F_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 30-34_M_neg]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 30-34_M_pos]++[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 30-49_F_neg]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 30-49_F_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 30-49_M_neg]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 30-49_M_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 35-39_F_neg]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 35-39_F_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 35-39_M_neg]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 35-39_M_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 40-44_F_neg]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 40-44_F_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 40-44_M_neg]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 40-44_M_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 40-49_F_neg]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 40-49_F_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 40-49_M_neg]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 40-49_M_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 45-49_F_neg]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 45-49_F_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 45-49_M_neg]++[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 45-49_M_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 5-9_F_neg]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 5-9_F_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 5-9_M_neg]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 5-9_M_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 50+_F_neg]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 50+_F_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 50+_M_neg]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 50+_M_pos]
 		formatString: 0
 		displayFolder: DQ_ATSC-ACT: Comunidade "Caso_Indice"
@@ -11141,7 +11141,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice"
+	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice" 
 	measure 'DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM" Positive' = [DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 1-4_F_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 1-4_M_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 10-14_F_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 10-14_M_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 15-19_F_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 15-19_M_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 19m_F_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 19m_M_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 20-24_F_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 20-24_M_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 25-29_F_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 25-29_M_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 30-34_F_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 30-34_M_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 30-49_F_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 30-49_M_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 35-39_F_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 35-39_M_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 40-44_F_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 40-44_M_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 40-49_F_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 40-49_M_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 45-49_F_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 45-49_M_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 5-9_F_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 5-9_M_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 50+_F_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 50+_M_pos]
 		formatString: 0
 		displayFolder: DQ_ATSC-ACT: Comunidade "Caso_Indice"
@@ -11175,7 +11175,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice"
+	/// Desagregações do DQ_ATSC-ACT: Comunidade "Caso_Indice" 
 	measure 'DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": < 15 Anos_Positivo' = [DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 0-8m_F_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 0-8m_M_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 1-4_F_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 1-4_M_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 10-14_F_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 10-14_M_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": <1_F_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": <1_M_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 9-18m_F_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 9-18m_M_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 5-9_F_pos]+[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM": 5-9_M_pos]
 		formatString: 0
 		displayFolder: DQ_ATSC-ACT: Comunidade "Caso_Indice"
@@ -24101,7 +24101,7 @@ table 'Data Element Values'
 		displayFolder: DQ_PMTCT_EID
 		lineageTag: 95a03d72-697d-416a-a599-264edb75083c
 
-	/// Desagregações de CXCA_SCRN
+	/// Desagregações de CXCA_SCRN 
 	measure 'CXCA_SCRN Numerator S1FY22' =
 			/*[CXCA_SCRN Neg S1FY22]+[CXCA_SCRN Pos S1FY22]*/     CALCULATE (
 			        SUM ( 'Data Element Values'[Desempenho Mensal] ),
@@ -24125,7 +24125,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	/// Desagregações de CXCA_SCRN
+	/// Desagregações de CXCA_SCRN 
 	measure 'CXCA_SCRN Pos S1FY22' =
 			IF(
 			        [Date_Month] < 202412, CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),
@@ -24161,7 +24161,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	/// Desagregações de CXCA_SCRN
+	/// Desagregações de CXCA_SCRN 
 	measure 'SM_CACUM_M-VIA-POS-Fizeram-Crioterapia S1FY22' =
 			IF([Date_Month]<202312,CALCULATE (IF ([Date_key] < 202204, CALCULATE (
 			        SUM ( 'Data Element Values'[Desempenho Mensal] ),
@@ -24210,7 +24210,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	/// Desagregações de CXCA_SCRN
+	/// Desagregações de CXCA_SCRN 
 	measure 'SM_CACUM_M-VIA-POS: Total Leep S1FY22' =
 			IF([Date_Month]<202312,CALCULATE (
 			    SUM ( 'Data Element Values'[Desempenho Mensal] ),
@@ -24247,7 +24247,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	/// Desagregações de CXCA_SCRN
+	/// Desagregações de CXCA_SCRN 
 	measure 'CACUM # MG+ VIA+ fizeram Termoablação S1FY22' =
 			IF([Date_Month]<202312,CALCULATE (CALCULATE (
 			    SUM ( 'Data Element Values'[Desempenho Mensal] ),
@@ -24711,7 +24711,7 @@ table 'Data Element Values'
 
 		changedProperty = FormatString
 
-	/// DQ_PrEP _NEW Indicators
+	/// DQ_PrEP _NEW Indicators  
 	measure 'DQ_PrEP_NEW: 15-19_F_' =
 			CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),
 			'Data Element Values'[Category Option Combo Id]="XDJPJVCLjjL",
@@ -24722,7 +24722,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// DQ_PrEP _NEW Indicators
+	/// DQ_PrEP _NEW Indicators  
 	measure 'DQ_PrEP_NEW: 20-24_F_' =
 			CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),
 			'Data Element Values'[Category Option Combo Id]="ZLgpYuaVmMr",
@@ -24733,7 +24733,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// DQ_PrEP _NEW Indicators
+	/// DQ_PrEP _NEW Indicators  
 	measure 'DQ_PrEP_NEW: 25-29_F_' =
 			CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),
 			'Data Element Values'[Category Option Combo Id]="Na106KtX3fc",
@@ -24744,7 +24744,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// DQ_PrEP _NEW Indicators
+	/// DQ_PrEP _NEW Indicators  
 	measure 'DQ_PrEP_NEW: 30-34_F_' =
 			CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),
 			'Data Element Values'[Category Option Combo Id]="Rjgj6V1mZ7N",
@@ -24755,7 +24755,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// DQ_PrEP _NEW Indicators
+	/// DQ_PrEP _NEW Indicators  
 	measure 'DQ_PrEP_NEW: 35-39_F_' =
 			CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),
 			'Data Element Values'[Category Option Combo Id]="B3wEUe9Gb3R",
@@ -24766,7 +24766,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// DQ_PrEP _NEW Indicators
+	/// DQ_PrEP _NEW Indicators  
 	measure 'DQ_PrEP_NEW: 40-44_F_' =
 			CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),
 			'Data Element Values'[Category Option Combo Id]="yy8bZBSQNKj",
@@ -24777,7 +24777,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// DQ_PrEP _NEW Indicators
+	/// DQ_PrEP _NEW Indicators  
 	measure 'DQ_PrEP_NEW: 45-49_F_' =
 			CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),
 			'Data Element Values'[Category Option Combo Id]="O4IwIYnHiTc",
@@ -24788,7 +24788,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// DQ_PrEP _NEW Indicators
+	/// DQ_PrEP _NEW Indicators  
 	measure 'DQ_PrEP_NEW: 50+_F_' =
 			CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),
 			'Data Element Values'[Category Option Combo Id]="vxIly2uLO0I",
@@ -24799,7 +24799,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// DQ_PrEP _NEW Indicators
+	/// DQ_PrEP _NEW Indicators  
 	measure 'DQ_PrEP_NEW: 15-19_M_' =
 			CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),
 			'Data Element Values'[Category Option Combo Id]="Ah1BZc3Jqyl",
@@ -24810,7 +24810,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// DQ_PrEP _NEW Indicators
+	/// DQ_PrEP _NEW Indicators  
 	measure 'DQ_PrEP_NEW: 20-24_M_' =
 			CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),
 			'Data Element Values'[Category Option Combo Id]="EcXpbOLc39l",
@@ -24821,7 +24821,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// DQ_PrEP _NEW Indicators
+	/// DQ_PrEP _NEW Indicators  
 	measure 'DQ_PrEP_NEW: 25-29_M_' =
 			CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),
 			'Data Element Values'[Category Option Combo Id]="hel5N8KiBMQ",
@@ -24832,7 +24832,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// DQ_PrEP _NEW Indicators
+	/// DQ_PrEP _NEW Indicators  
 	measure 'DQ_PrEP_NEW: 30-34_M_' =
 			CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),
 			'Data Element Values'[Category Option Combo Id]="JYwySgbJlci",
@@ -24843,7 +24843,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// DQ_PrEP _NEW Indicators
+	/// DQ_PrEP _NEW Indicators  
 	measure 'DQ_PrEP_NEW: 35-39_M_' =
 			CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),
 			'Data Element Values'[Category Option Combo Id]="ZWjBUwNEnRY",
@@ -24854,7 +24854,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// DQ_PrEP _NEW Indicators
+	/// DQ_PrEP _NEW Indicators  
 	measure 'DQ_PrEP_NEW: 40-44_M_' =
 			CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),
 			'Data Element Values'[Category Option Combo Id]="JL3SnD9XgSP",
@@ -24865,7 +24865,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// DQ_PrEP _NEW Indicators
+	/// DQ_PrEP _NEW Indicators  
 	measure 'DQ_PrEP_NEW: 45-49_M_' =
 			CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),
 			'Data Element Values'[Category Option Combo Id]="y2U6qQoV37A",
@@ -24876,7 +24876,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// DQ_PrEP _NEW Indicators
+	/// DQ_PrEP _NEW Indicators  
 	measure 'DQ_PrEP_NEW: 50+_M_' =
 			CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),
 			'Data Element Values'[Category Option Combo Id]="vcW91AKSHzz",
@@ -31578,7 +31578,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	/// DQ_PrEP _NEW Indicators
+	/// DQ_PrEP _NEW Indicators  
 	measure 'DQ_PrEP_NEW: 10-14_F_' =
 			CALCULATE (
 			    SUM ( 'Data Element Values'[Desempenho Mensal] ),
@@ -31591,7 +31591,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// DQ_PrEP _NEW Indicators
+	/// DQ_PrEP _NEW Indicators  
 	measure 'DQ_PrEP_NEW: 10-14_M_' =
 			CALCULATE (
 			    SUM ( 'Data Element Values'[Desempenho Mensal] ),
@@ -33524,7 +33524,7 @@ table 'Data Element Values'
 		displayFolder: TB4\TX_TB
 		lineageTag: fc746ae3-d51b-4c1f-a7da-77f6d3df983a
 
-	/// DQ_PrEP _NEW Indicators
+	/// DQ_PrEP _NEW Indicators  
 	measure 'PREP_NEW Oral' =
 			CALCULATE (
 			    SUM ( 'Data Element Values'[Desempenho Mensal] ),
@@ -33537,7 +33537,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// DQ_PrEP _NEW Indicators
+	/// DQ_PrEP _NEW Indicators  
 	measure 'PREP_NEW Injectavel' =
 			CALCULATE (
 			    SUM ( 'Data Element Values'[Desempenho Mensal] ),
@@ -33550,7 +33550,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// DQ_PrEP _NEW Indicators
+	/// DQ_PrEP _NEW Indicators  
 	measure 'PREP_NEW Outros' =
 			CALCULATE (
 			    SUM ( 'Data Element Values'[Desempenho Mensal] ),
@@ -33563,7 +33563,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// DQ_PrEP _NEW Indicators
+	/// DQ_PrEP _NEW Indicators  
 	measure 'PrEP_CT Oral' =
 			CALCULATE (
 			    SUM ( 'Data Element Values'[Desempenho Mensal] ),
@@ -33576,7 +33576,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// DQ_PrEP _NEW Indicators
+	/// DQ_PrEP _NEW Indicators  
 	measure 'PrEP_CT Injectavel' =
 			CALCULATE (
 			    SUM ( 'Data Element Values'[Desempenho Mensal] ),
@@ -33589,7 +33589,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// DQ_PrEP _NEW Indicators
+	/// DQ_PrEP _NEW Indicators  
 	measure 'PrEP_CT Outros' =
 			CALCULATE (
 			    SUM ( 'Data Element Values'[Desempenho Mensal] ),
@@ -33641,7 +33641,7 @@ table 'Data Element Values'
 
 		changedProperty = FormatString
 
-	/// DQ_PrEP _NEW Indicators
+	/// DQ_PrEP _NEW Indicators  
 	measure PREP_NEW_Injectavel = [PREP_NEW Oral]+[PREP_NEW Injectavel]+[PREP_NEW Outros]
 		formatString: 0
 		displayFolder: DQ_PrEP _NEW
@@ -33649,7 +33649,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// DQ_PrEP _NEW Indicators
+	/// DQ_PrEP _NEW Indicators  
 	measure PREP_CT_Injectavel = [PrEP_CT Oral]+[PrEP_CT Injectavel]+[PrEP_CT Outros]
 		formatString: 0
 		displayFolder: PrEP_CT
@@ -33657,7 +33657,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// DQ_PrEP _NEW Indicators
+	/// DQ_PrEP _NEW Indicators  
 	measure 'PREP_MEN_NEW:Número de indivíduos' =
 			CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),
 			'Data Element Values'[Category Option Combo Id] IN {"Ah1BZc3Jqyl",
@@ -33706,7 +33706,7 @@ table 'Data Element Values'
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	/// DQ_PrEP _NEW Indicators
+	/// DQ_PrEP _NEW Indicators  
 	measure 'PREP_MEN_CT:Número de indivíduos' =
 			CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),
 			'Data Element Values'[Category Option Combo Id] IN {"Ah1BZc3Jqyl",
