@@ -1,0 +1,355 @@
+table Date_Table
+	lineageTag: 76262b14-6f52-478d-ba90-b0072a240d3f
+
+	measure 'Last Refreshed Date_Table' = UTCNOW()
+		formatString: General Date
+		lineageTag: a696b7dc-20d1-48c9-8d70-3a3a48d46287
+
+	measure YearQuarterNumber = SELECTEDVALUE('Date_Table'[Year Quarter Number])
+		lineageTag: f5ac14b4-fd5f-4719-b11a-10b531b189c8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure MaxYearQuarterNumber = MAX('Date_Table'[Year Month Key])
+		formatString: 0
+		lineageTag: 331eff20-b0e8-4543-9ef5-61ad7cc06902
+
+	measure YearMonthKey = SUM(Date_Table[Year Month Key])
+		formatString: 0
+		lineageTag: 8cb88ef9-2e60-42c1-b68d-93d4569485e6
+
+	column Date
+		formatString: General Date
+		lineageTag: 940959c5-38de-4794-92ca-bec26c5ea19a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Year Month Number'
+		formatString: 0
+		lineageTag: 692e1fc9-2619-48bc-b828-9251bed1c55f
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Year Month Number]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Year Month Key'
+		formatString: 0
+		lineageTag: b278ef56-9f47-4fe6-a9dd-a6e84de42f17
+		summarizeBy: count
+		isNameInferred
+		sourceColumn: [Year Month Key]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		formatString: 0
+		lineageTag: b050ad85-7f59-480b-adf9-4add0100ad41
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Year]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Trimestre
+		lineageTag: f46a12ef-a18f-44c3-a6ee-c6cd48e2a9a1
+		summarizeBy: none
+		sourceColumn: [Year Quarter]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Year Quarter Number'
+		lineageTag: c0e2a7e9-f995-4732-9c05-bf1778512220
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Year Quarter Number]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Quarter
+		lineageTag: 6cd019d2-6fe3-43ee-a24a-63292a272a05
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Quarter]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mês / Ano'
+		lineageTag: 98baf01c-f04a-4576-a765-589c5ca1d6dd
+		summarizeBy: none
+		sourceColumn: [Year Month]
+		sortByColumn: 'Year Month Number'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		lineageTag: fc3b5b61-30ef-4f76-9352-8b1cd93ba095
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month]
+		sortByColumn: 'Month Number'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Number'
+		formatString: 0
+		lineageTag: e550fb7c-4204-46f9-bc4a-3db55cb829b7
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Month Number]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month In Quarter Number'
+		formatString: 0
+		lineageTag: 15ca81ab-ecd8-4182-9d8d-ffb1a213a177
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Month In Quarter Number]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ano Fiscal'
+		lineageTag: 0b2ab753-31fa-4aca-8291-6380689cf493
+		summarizeBy: none
+		sourceColumn: [Fiscal Year]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fiscal Year Number'
+		formatString: 0
+		lineageTag: 99db3c34-e533-4570-9180-655d90673dfb
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Fiscal Year Number]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Trimestre/Ano
+		lineageTag: 14a3369d-0e04-401d-b9ed-ab781b1e3aa3
+		summarizeBy: none
+		sourceColumn: [Fiscal Year Quarter]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fiscal Year Quarter Number'
+		lineageTag: a35d056d-9105-46d5-b143-66c3dbb9f615
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Fiscal Year Quarter Number]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Fiscal Quarter'
+		lineageTag: 27ab6eb9-b05f-4a37-b752-8da6af0f97ce
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Fiscal Quarter]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fiscal Month'
+		lineageTag: 8411d2a3-b5e5-405c-937e-fa88fe4c683d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Fiscal Month]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fiscal Month Number'
+		formatString: 0
+		lineageTag: 590d7cc2-badf-48e8-a3c9-9f00d279a283
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Fiscal Month Number]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fiscal Month In Quarter Number'
+		formatString: 0
+		lineageTag: a5c9d8d7-bb65-4ba0-b80d-d62590c72739
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Fiscal Month In Quarter Number]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Semester S'
+		lineageTag: 8699cce0-5d52-4d19-b2a8-c5d8dad130ab
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Semester S]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Year Semester'
+		lineageTag: 3f09b50f-886d-43f4-b4a1-681815df33bf
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year Semester]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fiscal Year Semester'
+		lineageTag: 55f91ef7-34be-4aa8-a49f-08a5c8120718
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Fiscal Year Semester]
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalYearSemester
+		lineageTag: a7b508dc-88ad-4be7-9c24-1974edba93e8
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [FiscalYearSemester]
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalYearQuarter
+		lineageTag: 407f24cb-bec3-4cb6-b6d0-a3dd2105a48c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [FiscalYearQuarter]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Date_Table-cbb7176a-2cf5-4245-9ff6-a47d99947b57 = calculated
+		mode: import
+		source = ```
+				
+				VAR FirstFiscalMonth = 10   -- First month of the fiscal year
+				VAR MonthsInYear = 12      -- Must be 12 for GranularityByDate
+				                           -- can be different for GranularityByMonth
+				VAR CalendarFirstDate = MIN ( 'Date'[Date] )
+				VAR CalendarLastDate = MAX ( 'Date'[Date] )
+				VAR CalendarFirstYear = YEAR ( CalendarFirstDate )
+				VAR CalendarFirstMonth = MONTH ( CalendarFirstDate )
+				VAR CalendarLastYear = YEAR ( CalendarLastDate )
+				VAR CalendarLastMonth = MONTH ( CalendarLastDate )
+				 
+				-------------------------
+				-- Internal calculations
+				-------------------------
+				VAR GranularityByDate =
+				    ADDCOLUMNS (
+				        CALENDAR (
+				            DATE ( CalendarFirstYear, CalendarFirstMonth, 1 ),
+				            EOMONTH (
+				                DATE ( CalendarLastYear, CalendarLastMonth, 1 ),
+				                0
+				            )
+				        ),
+				        "Year Month Number", YEAR ( [Date] ) * MonthsInYear
+				            + MONTH ( [Date] ) - 1
+				    )
+				VAR GranularityByMonth =
+				    SELECTCOLUMNS (
+				        GENERATESERIES (
+				            CalendarFirstYear * MonthsInYear + CalendarFirstMonth - 1
+				                - (MonthsInYear - 12) * (CalendarFirstMonth < FirstFiscalMonth),
+				            CalendarLastYear * MonthsInYear + CalendarLastMonth - 1
+				                - (MonthsInYear - 12) * (CalendarLastMonth < FirstFiscalMonth),
+				            1
+				        ),
+				        "Year Month Number", [Value]
+				    )
+				RETURN GENERATE (
+				    GranularityByDate,        -- Use GranularityByMonth to get one row for each month
+				    VAR YearMonthNumber = [Year Month Number]
+				    VAR FiscalMonthNumber =
+				        MOD (
+				            YearMonthNumber + 1
+				                * (FirstFiscalMonth > 1)
+				                * (MonthsInYear + 1 - FirstFiscalMonth),
+				            MonthsInYear
+				        ) + 1
+				    VAR FiscalYearNumber =
+				        QUOTIENT (
+				            YearMonthNumber + 1
+				                * (FirstFiscalMonth > 1)
+				                * (MonthsInYear + 1 - FirstFiscalMonth),
+				            MonthsInYear
+				        )
+				    VAR OffsetFiscalMonthNumber = MonthsInYear + 1 - (MonthsInYear - 12)
+				    VAR MonthNumber =
+				        IF (
+				            FiscalMonthNumber <= 12 && FirstFiscalMonth > 1,
+				            FiscalMonthNumber + FirstFiscalMonth
+				                - IF (
+				                    FiscalMonthNumber > (OffsetFiscalMonthNumber - FirstFiscalMonth),
+				                    OffsetFiscalMonthNumber,
+				                    1
+				                ),
+				            FiscalMonthNumber
+				        )
+				    VAR YearNumber = FiscalYearNumber - 1 * (MonthNumber > FiscalMonthNumber)
+				    VAR YearMonthKey = YearNumber * 100 + MonthNumber
+				     
+				    VAR MonthDate = DATE ( YearNumber, MonthNumber, 1 )
+				    VAR FiscalQuarterNumber = MIN ( ROUNDUP ( FiscalMonthNumber / 3, 0 ), 4 )
+				    VAR FiscalSemesterNumber = MIN ( ROUNDUP ( FiscalMonthNumber / 6, 0 ), 2 )
+				    VAR FiscalYearSemesterNumber = FiscalYearNumber * 2 + FiscalQuarterNumber - 1
+				    VAR FiscalYearQuarterNumber = FiscalYearNumber * 4 + FiscalQuarterNumber - 1
+				    VAR FiscalMonthInQuarterNumber =
+				        MOD ( FiscalMonthNumber - 1, 3 ) + 1 + 3 * (MonthNumber > 12)
+				    VAR MonthInQuarterNumber = MOD ( MonthNumber - 1, 3 ) + 1 + 3 * (MonthNumber > 12)
+				    VAR SemesterNumber = MIN ( ROUNDUP ( MonthNumber / 6, 0 ), 2 )
+				    VAR QuarterNumber = MIN ( ROUNDUP ( MonthNumber / 3, 0 ), 4 )
+				    VAR YearQuarterNumber = YearNumber * 4 + QuarterNumber - 1
+				    RETURN ROW (
+				        "Year Month Key", YearMonthKey,
+				        "Year", YearNumber,
+				        "Semester S", FORMAT ( SemesterNumber, "\S0" ),
+				        "Year Semester", FORMAT ( SemesterNumber, "\S0" )
+				            & "-" & FORMAT ( YearNumber, "0000" ),
+				        "Year Quarter", FORMAT ( QuarterNumber, "\Q0" )
+				            & "-" & FORMAT ( YearNumber, "0000" ),
+				        "Year Quarter Number", YearQuarterNumber,
+				        "Quarter", FORMAT ( QuarterNumber, "\Q0" ),
+				        "Year Month", IF (
+				            MonthNumber > 12,
+				            FORMAT ( MonthNumber, "\M00" ) & FORMAT ( YearNumber, " 0000" ),
+				            FORMAT ( MonthDate, "mmm yyyy" )
+				        ),
+				        "Month", IF (
+				            MonthNumber > 12,
+				            FORMAT ( MonthNumber, "\M00" ),
+				            FORMAT ( MonthDate, "mmm" )
+				        ),
+				        "Month Number", MonthNumber,
+				        "Month In Quarter Number", MonthInQuarterNumber,
+				        "Fiscal Year", FORMAT ( FiscalYearNumber, "\F\Y 0000" ),
+				        "Fiscal Year Number", FiscalYearNumber,
+				        "Fiscal Year Semester", FORMAT ( FiscalSemesterNumber, "\F\Y\S0" ) & "-"
+				            & FORMAT ( FiscalYearNumber, "0000" ),
+				        "FiscalYearSemester", FORMAT ( FiscalYearNumber, "\F\Y00" ) & "-"
+				            & FORMAT ( FiscalSemesterNumber, "\S0" ),
+				        "Fiscal Year Quarter", FORMAT ( FiscalYearNumber, "\F\Y00" ) & "-"
+				            & FORMAT ( FiscalQuarterNumber, "\Q0" ),
+				        "FiscalYearQuarter", FORMAT ( FiscalYearNumber, "\F\Y" ) & "-"
+				            & FORMAT ( FiscalQuarterNumber, "\Q0" ),
+				        "Fiscal Year Quarter Number", FiscalYearQuarterNumber,
+				        "Fiscal Quarter", FORMAT ( FiscalQuarterNumber, "\F\Q0" ),
+				        "Fiscal Month", IF (
+				            MonthNumber > 12,
+				            FORMAT ( MonthNumber, "\M00" ),
+				            FORMAT ( MonthDate, "mmm" )
+				        ),
+				        "Fiscal Month Number", FiscalMonthNumber,
+				        "Fiscal Month In Quarter Number", FiscalMonthInQuarterNumber
+				    )
+				)
+				```
+
+	annotation PBI_Id = 9d1791b4530c4e58bc06c03f339280cd
+

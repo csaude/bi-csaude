@@ -1,0 +1,83 @@
+table CXCA_FY2024Y2
+	lineageTag: e26a2e30-8028-4e7f-a3d2-1ef68eea93fb
+
+	column 'Nome do Elemento de Dados'
+		dataType: string
+		lineageTag: f658e218-349b-4501-9933-d857a36e6765
+		summarizeBy: none
+		sourceColumn: Nome do Elemento de Dados
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Category Option Combo Name'
+		dataType: string
+		lineageTag: 2b72aaa1-142d-40ee-ae00-f986cd64154c
+		summarizeBy: none
+		sourceColumn: Category Option Combo Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Category Option Combo Name_1'
+		dataType: string
+		lineageTag: 49ba0554-8ff4-469a-b2ca-5cdb77dd8053
+		summarizeBy: none
+		sourceColumn: Category Option Combo Name_1
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: a3eb646b-f945-449c-ac14-c130f64c0882
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID
+		dataType: string
+		lineageTag: afc34481-995d-4ec0-a166-b287fa5ce3b9
+		summarizeBy: none
+		sourceColumn: ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Desagregacao
+		dataType: string
+		lineageTag: 2dbed6b9-9151-4446-9ae3-0595266e93b9
+		summarizeBy: none
+		sourceColumn: Desagregacao
+
+		annotation SummarizationSetBy = Automatic
+
+	column Periodo
+		dataType: string
+		lineageTag: c1cdb73e-5427-4fa4-ae58-ec0c656f9fd1
+		summarizeBy: none
+		sourceColumn: Periodo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition CXCA_FY2024Y2 = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(Web.Contents("https://fghmz-my.sharepoint.com/personal/elcidio_tembe_fgh_org_mz/Documents/Power%20BI/DATASET%20OVERVIEW%20-%20PEPFAR%20MER%20MENSAL%20SEMI%20Annual.xls"), null, true),
+				    #"DATASET OVERVIEW - PEPFAR MER M" = Source{[Name="DATASET OVERVIEW - PEPFAR MER M"]}[Data],
+				    #"Removed Top Rows" = Table.Skip(#"DATASET OVERVIEW - PEPFAR MER M",2),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Removed Top Rows", [PromoteAllScalars=true]),
+				    #"Removed Columns" = Table.RemoveColumns(#"Promoted Headers",{"Nome da Ficha", "ID da Ficha", "UID da Ficha", "ID do Elemento de Dados", "Category Option Combo ID", "UID do Elemento de Dados", "Category Option Combo UID"}),
+				    #"Inserted Text After Delimiter" = Table.AddColumn(#"Removed Columns", "Text After Delimiter", each Text.AfterDelimiter([Nome do Elemento de Dados], "_", {0, RelativePosition.FromEnd}), type text),
+				    #"Filtered Rows" = Table.SelectRows(#"Inserted Text After Delimiter", each ([Category Option Combo Name_1] <> "Subtotal ")),
+				    #"Renamed Columns" = Table.RenameColumns(#"Filtered Rows",{{"Text After Delimiter", "Desagregacao"}}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Renamed Columns","1st time screened","Primeiro rastreio",Replacer.ReplaceText,{"Desagregacao"}),
+				    #"Replaced Value1" = Table.ReplaceValue(#"Replaced Value","Rescreened after previous negative","Rastreio depois do VIA negativo",Replacer.ReplaceText,{"Desagregacao"}),
+				    #"Replaced Value2" = Table.ReplaceValue(#"Replaced Value1","Post-treatment follow-up","Seguimento depois do tratamento",Replacer.ReplaceText,{"Desagregacao"}),
+				    #"Replaced Value3" = Table.ReplaceValue(#"Replaced Value2"," Cryotherapy","Crioterapia",Replacer.ReplaceText,{"Status"}),
+				    #"Replaced Value4" = Table.ReplaceValue(#"Replaced Value3","Thermocoagulation","Termoablação",Replacer.ReplaceText,{"Status"})
+				in
+				    #"Replaced Value4"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

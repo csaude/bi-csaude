@@ -1,0 +1,48 @@
+table 'PTV-CCR: 0_2m'
+	lineageTag: 4ba327e1-c212-468d-8449-8f159228707a
+
+	column 'PTV-CCR: 0_2m'
+		lineageTag: 8c2bc8c7-7223-45c0-907b-73389b6a647e
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'PTV-CCR: 0_2m Order'
+
+		relatedColumnDetails
+			groupByColumn: 'PTV-CCR: 0_2m Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PTV-CCR: 0_2m Fields'
+		isHidden
+		lineageTag: 4c008f83-a7e0-4f7b-9ecc-bb21100efd34
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'PTV-CCR: 0_2m Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PTV-CCR: 0_2m Order'
+		isHidden
+		formatString: 0
+		lineageTag: 27615dfb-46a3-47b5-b208-19f126ae29ed
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'PTV-CCR: 0_2m' = calculated
+		mode: import
+		source =
+				{
+				    ("PMTCT_HEI_POS-Infante_Age-0-2 months: pmtct_eid_0_2_pos", NAMEOF('Data Element Values'[PMTCT_HEI_POS-Infante_Age-0-2 months: pmtct_eid_0_2_pos]), 0),
+				    ("B2_Crianças PCR Neg <2m", NAMEOF('Data Element Values'[B2_Crianças PCR Neg <2m]), 1)
+				}
+
+	annotation PBI_Id = 916532e82fca421c843b2603f594c262
+

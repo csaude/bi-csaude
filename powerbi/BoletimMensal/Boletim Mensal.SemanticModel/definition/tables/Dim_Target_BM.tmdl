@@ -1,0 +1,97 @@
+table Dim_Target_BM
+	lineageTag: 2e6ac656-7681-41fa-9806-41c0d246f5be
+
+	column 'Data Element Id'
+		dataType: string
+		lineageTag: 2509dc5f-0c43-461f-ac31-0f60eabc2186
+		summarizeBy: none
+		sourceColumn: Data Element Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Category Option Combo Id'
+		dataType: string
+		lineageTag: 34d29a29-e78f-4f55-bb59-fc890791bf31
+		summarizeBy: none
+		sourceColumn: Category Option Combo Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Attribute Option Combo Id'
+		dataType: string
+		lineageTag: 0eea8b1e-1017-48be-af8f-31680c9c125c
+		summarizeBy: none
+		sourceColumn: Attribute Option Combo Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Period
+		dataType: string
+		lineageTag: f2d3a0a3-c85a-493e-acfd-6a73f4e24f03
+		summarizeBy: none
+		sourceColumn: Period
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Org Unit Id'
+		dataType: string
+		lineageTag: 2f1ee7d1-e5a3-4d6d-99df-7a56567f2fe7
+		summarizeBy: none
+		sourceColumn: Org Unit Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column EleCatAtt
+		dataType: string
+		lineageTag: 6a7495e2-ab9b-499f-8f80-a95fd7fd9fb7
+		summarizeBy: none
+		sourceColumn: EleCatAtt
+
+		annotation SummarizationSetBy = Automatic
+
+	column EleCat
+		dataType: string
+		lineageTag: 1c1b58d9-0d05-412f-8606-5ddc050cdb54
+		summarizeBy: none
+		sourceColumn: EleCat
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Desempenho Mensal'
+		dataType: double
+		lineageTag: 10e811aa-24d3-4d4d-8f89-55a68f93e9b3
+		summarizeBy: sum
+		sourceColumn: Desempenho Mensal
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Dim_Target_BM = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("45.79.248.96:5499", "dhis"),
+				    public__periodstructure = Source{[Schema="public",Item="_view_targetbm"]}[Data],
+				    #"Renamed Columns" = Table.RenameColumns(public__periodstructure,{{"value", "Desempenho Mensal"}}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Renamed Columns",{{"Desempenho Mensal", type number}}),
+				    #"Duplicated Column" = Table.DuplicateColumn(#"Renamed Columns", "Data Element Id", "Data Element Id - Copy"),
+				    #"Duplicated Column1" = Table.DuplicateColumn(#"Duplicated Column", "Category Option Combo Id", "Category Option Combo Id - Copy"),
+				    #"Duplicated Column2" = Table.DuplicateColumn(#"Duplicated Column1", "Attribute Option Combo Id", "Attribute Option Combo Id - Copy"),
+				    #"Merged Columns" = Table.CombineColumns(#"Duplicated Column2",{"Data Element Id - Copy", "Category Option Combo Id - Copy", "Attribute Option Combo Id - Copy"},Combiner.CombineTextByDelimiter("-", QuoteStyle.None),"EleCatAtt"),
+				    #"Duplicated Column3" = Table.DuplicateColumn(#"Merged Columns", "Data Element Id", "Data Element Id - Copy"),
+				    #"Duplicated Column4" = Table.DuplicateColumn(#"Duplicated Column3", "Category Option Combo Id", "Category Option Combo Id - Copy"),
+				    #"Merged Columns1" = Table.CombineColumns(#"Duplicated Column4",{"Data Element Id - Copy", "Category Option Combo Id - Copy"},Combiner.CombineTextByDelimiter("-", QuoteStyle.None),"EleCat"),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Merged Columns1",{{"Desempenho Mensal", type number}}),
+				    #"Added Custom" = Table.AddColumn(#"Changed Type1", "Semestral para anual", each [Desempenho Mensal]),
+				    #"Changed Type2" = Table.TransformColumnTypes(#"Added Custom",{{"Semestral para anual", type number}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type2",{"Desempenho Mensal"}),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Removed Columns",{{"Semestral para anual", "Desempenho Mensal"}}),
+				    #"Filtered Rows" = Table.SelectRows(#"Renamed Columns1", each ([Period] = "2025Oct"))
+				in
+				    #"Filtered Rows"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

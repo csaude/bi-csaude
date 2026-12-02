@@ -1,0 +1,131 @@
+table Dim_(PTV-CCR)
+	lineageTag: 2f009b65-3c70-47fb-8c95-881c7d30177c
+
+	column 'Nome da Ficha'
+		dataType: string
+		lineageTag: 0d3ef66e-534c-4342-a8fd-9e022a64eb08
+		summarizeBy: none
+		sourceColumn: Nome da Ficha
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ID da Ficha'
+		dataType: string
+		lineageTag: 7c0c1cb9-6066-47b8-af1d-da58c01ab00d
+		summarizeBy: none
+		sourceColumn: ID da Ficha
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'UID da Ficha'
+		dataType: string
+		lineageTag: a238ef0d-015f-454e-a766-f6ee880b7020
+		summarizeBy: none
+		sourceColumn: UID da Ficha
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nome do Elemento de Dados'
+		dataType: string
+		lineageTag: a715b58d-65ce-43c9-94d3-2a811b13ef19
+		summarizeBy: none
+		sourceColumn: Nome do Elemento de Dados
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ID do Elemento de Dados'
+		dataType: string
+		lineageTag: 0c4339e3-a412-4b69-a8f8-e00a7bf96ed2
+		summarizeBy: none
+		sourceColumn: ID do Elemento de Dados
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'UID do Elemento de Dados'
+		dataType: string
+		lineageTag: b0b54675-189d-497e-bf4d-791428caad89
+		summarizeBy: none
+		sourceColumn: UID do Elemento de Dados
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Category Option Combo Name'
+		dataType: string
+		lineageTag: f1711262-7760-4b3c-9646-07e0d4ecb924
+		summarizeBy: none
+		sourceColumn: Category Option Combo Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Category Option Combo ID'
+		dataType: string
+		lineageTag: 86ce4827-cec7-4221-9a9d-e5dc6fb4dad4
+		summarizeBy: none
+		sourceColumn: Category Option Combo ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Category Option Combo UID'
+		dataType: string
+		lineageTag: e5e3243c-c7fb-4251-bcfe-2b942bce2347
+		summarizeBy: none
+		sourceColumn: Category Option Combo UID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Faixas
+		dataType: string
+		lineageTag: a0368843-a0c9-4b85-a49b-53292dceda37
+		summarizeBy: none
+		sourceColumn: Faixas
+
+		annotation SummarizationSetBy = Automatic
+
+	column EleCat
+		dataType: string
+		lineageTag: bf02af85-cc07-4bd0-8db4-96416f56d937
+		summarizeBy: none
+		sourceColumn: EleCat
+
+		annotation SummarizationSetBy = Automatic
+
+	column Indicador
+		dataType: string
+		lineageTag: b695efd9-c9cd-4048-9980-98e5e1d059a3
+		summarizeBy: none
+		sourceColumn: Indicador
+
+		annotation SummarizationSetBy = Automatic
+
+	column Resultado
+		dataType: string
+		lineageTag: 13305133-0b19-4bf3-8116-08eb997daf28
+		summarizeBy: none
+		sourceColumn: Resultado
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_(PTV-CCR) = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(Web.Contents("https://fghmz-my.sharepoint.com/personal/elcidio_tembe_fgh_org_mz/Documents/PTV-CCR.xls"), null, true),
+				    #"Dataset Overview (PTV-CCR)1" = Source{[Name="Dataset Overview (PTV-CCR)"]}[Data],
+				    #"Removed Top Rows" = Table.Skip(#"Dataset Overview (PTV-CCR)1",2),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Removed Top Rows", [PromoteAllScalars=true]),
+				    #"Duplicated Column" = Table.DuplicateColumn(#"Promoted Headers", "UID do Elemento de Dados", "UID do Elemento de Dados - Copy"),
+				    #"Duplicated Column1" = Table.DuplicateColumn(#"Duplicated Column", "Category Option Combo UID", "Category Option Combo UID - Copy"),
+				    #"Merged Columns" = Table.CombineColumns(#"Duplicated Column1",{"UID do Elemento de Dados - Copy", "Category Option Combo UID - Copy"},Combiner.CombineTextByDelimiter("-", QuoteStyle.None),"EleCat"),
+				    #"Filtered Rows" = Table.SelectRows(#"Merged Columns", each ([UID do Elemento de Dados] = "CXw8g30Juxj" or [UID do Elemento de Dados] = "eSgiyizqkvk" or [UID do Elemento de Dados] = "uw69Ls8Rl6m" or [UID do Elemento de Dados] = "ySuIQSAe3Ck") and ([Faixas] <> null)),
+				    #"Duplicated Column2" = Table.DuplicateColumn(#"Filtered Rows", "Category Option Combo Name", "Category Option Combo Name - Copy"),
+				    #"Split Column by Position" = Table.SplitColumn(#"Duplicated Column2", "Category Option Combo Name - Copy", Splitter.SplitTextByPositions({0, 12}, false), {"Category Option Combo Name - Copy.1", "Category Option Combo Name - Copy.2"}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Split Column by Position","+","Pos",Replacer.ReplaceText,{"Category Option Combo Name - Copy.2"}),
+				    #"Replaced Value1" = Table.ReplaceValue(#"Replaced Value","-","Neg",Replacer.ReplaceText,{"Category Option Combo Name - Copy.2"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Replaced Value1",{{"Category Option Combo Name - Copy.2", "Resultado"}, {"Category Option Combo Name - Copy.1", "Indicador"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

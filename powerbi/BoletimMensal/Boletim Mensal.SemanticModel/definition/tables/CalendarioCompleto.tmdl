@@ -1,0 +1,189 @@
+table CalendarioCompleto
+	lineageTag: 8632e804-3f39-4b3d-b10c-251930c88377
+
+	column Ano
+		formatString: 0
+		lineageTag: 065db895-dd0f-4a5c-a0dc-293f2e4390eb
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Ano]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dia
+		formatString: 0
+		lineageTag: f2c130f8-9821-441d-a065-092c14fe7c94
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Dia]
+
+		annotation SummarizationSetBy = Automatic
+
+	column DiaDaSemana
+		formatString: 0
+		lineageTag: ee90b44c-7bf1-4bc8-9501-934d7b1dbd30
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [DiaDaSemana]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Trimestre
+		formatString: 0
+		lineageTag: c096e11e-0548-4ff3-b09f-dd897e0a4656
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Trimestre]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Semestre
+		formatString: 0
+		lineageTag: 2f0e2814-836e-4bb6-8d84-3b783712f68d
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Semestre]
+
+		annotation SummarizationSetBy = Automatic
+
+	column NumeroDoMês
+		formatString: 0
+		lineageTag: 9b415afa-c18c-4209-ae62-2ad4f525f6ba
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [NumeroDoMês]
+
+		annotation SummarizationSetBy = Automatic
+
+	column NomeDoMês
+		lineageTag: a35e4672-2556-4ae9-999d-a89a55096386
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [NomeDoMês]
+
+		annotation SummarizationSetBy = Automatic
+
+	column NúmeroDaSemana
+		formatString: 0
+		lineageTag: 8fc601ca-8955-4b8a-9058-3dd7e8f7593c
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [NúmeroDaSemana]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Trimestre_Qtr
+		formatString: 0
+		lineageTag: ed28eaa5-6b8b-4307-a241-5b991e3439d6
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Trimestre_Qtr]
+
+		annotation SummarizationSetBy = Automatic
+
+	column AnoMes_Numero
+		formatString: 0
+		lineageTag: 0a5d9afb-aab3-4c7e-9627-fe037f020e67
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [AnoMes_Numero]
+
+		annotation SummarizationSetBy = Automatic
+
+	column AnoTrimestre
+		lineageTag: 2908d38c-1b45-4eeb-91e4-10b66bf597eb
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [AnoTrimestre]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		formatString: General Date
+		lineageTag: 2b4a9cf3-3a13-4d9b-996c-8f7760531a11
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column UltimoDiaMes
+		formatString: General Date
+		lineageTag: e40c3976-068d-44cc-b905-a634fb50d2f7
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [UltimoDiaMes]
+
+		annotation SummarizationSetBy = Automatic
+
+	column AnoMes
+		formatString: 0
+		lineageTag: 6032058d-6e19-4312-b947-d7447af6e2c6
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [AnoMes]
+
+		annotation SummarizationSetBy = Automatic
+
+	column MesNumero
+		formatString: 0
+		lineageTag: dfbaf91a-9897-4f61-bc01-36e31274ef94
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [MesNumero]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mês
+		lineageTag: 4175dd6d-587e-4b94-9d87-8e06710f3ed9
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Mês]
+
+		annotation SummarizationSetBy = Automatic
+
+	column AnoFiscal
+		formatString: 0
+		lineageTag: be6c85f7-c179-451a-8bd6-da60e0f9654b
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [AnoFiscal]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ano_Mes
+		lineageTag: a5c61446-8e0d-4225-8e73-a4c19d8eed6a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Ano_Mes]
+		sortByColumn: AnoMes
+
+		annotation SummarizationSetBy = Automatic
+
+	partition CalendarioCompleto = calculated
+		mode: import
+		source = ```
+				ADDCOLUMNS(
+				    CALENDAR(DATE(2010, 1, 1), DATE(2023, 12, 31)),
+				    "AnoFiscal", IF(MONTH([Date]) >= 10, YEAR([Date]) + 1, YEAR([Date])),
+				    "Ano", YEAR([Date]),
+				    "MesNumero", MONTH([Date]),
+				    "Dia", DAY([Date]),
+				    "DiaDaSemana", WEEKDAY([Date]),
+				    "NumeroDoMês", MONTH([Date]),
+				    "AnoMes", YEAR([Date]) * 100 + MONTH([Date]),
+				    "NomeDoMês", FORMAT([Date],"MMMM"),
+				    "NúmeroDaSemana", WEEKNUM([Date]),
+				    "Trimestre_Qtr", QUARTER([Date]),
+				    "Trimestre", SWITCH([Mes], 1, 1, 2, 1, 3, 1, 4),
+				    "Mês", SWITCH(MONTH([Date]), 1, "Janeiro", 2, "Fevereiro", 3, "Março", 4, "Abril", 5, "Maio", 6, "Junho", 7, "Julho", 8, "Agosto", 9, "Setembro", 10, "Outubro", 11, "Novembro", 12, "Dezembro"),    
+				    "Ano_Mes", YEAR([Date]) & " " & SWITCH(MONTH([Date]), 1, "Jan", 2, "Fev", 3, "Mar", 4, "Abr", 5, "Mai", 6, "Jun", 7, "Jul", 8, "Ago", 9, "Set", 10, "Out", 11, "Nov", 12, "Dez"), 
+				    "Semestre", IF([Mes] <= 6, 1, 2),
+				    "UltimoDiaMes", EOMONTH([Date], 0),
+				    "AnoMes_Numero", YEAR([Date]*12 + MONTH([Date]) - 1),
+				    "AnoTrimestre", YEAR([Date]) & "T" & QUARTER([Date])
+				)
+				```
+
+	annotation PBI_Id = 72e5b6ca9ffd4ccea92891b210a76466
+

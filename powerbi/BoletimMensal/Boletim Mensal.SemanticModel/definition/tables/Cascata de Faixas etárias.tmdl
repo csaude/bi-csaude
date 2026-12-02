@@ -1,0 +1,52 @@
+table 'Cascata de Faixas etárias'
+	lineageTag: 9e651410-02f4-4920-9d32-451d14ab821d
+
+	column 'Cascata de Faixas etárias'
+		dataType: string
+		lineageTag: ce61ab54-29de-4c63-90d3-13f6665553b8
+		summarizeBy: none
+		sourceColumn: Cascata de Faixas etárias
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Category Option Combo Id'
+		dataType: string
+		lineageTag: df975e3b-ff00-4231-9d11-b576f062e1f2
+		summarizeBy: none
+		sourceColumn: Category Option Combo Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Idades
+		dataType: string
+		lineageTag: 2287020c-9afe-46e3-8a2e-45fd9025b177
+		summarizeBy: none
+		sourceColumn: Idades
+
+		annotation SummarizationSetBy = Automatic
+
+	column GroupAge
+		dataType: string
+		lineageTag: b98900c2-8df8-4b59-bfe9-edbbe60bf0d5
+		summarizeBy: none
+		sourceColumn: GroupAge
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Cascata de Faixas etárias-7c1096b8-48ab-4f33-92bd-d9dc4b373303' = m
+		mode: import
+		source =
+				let
+				    Source = DHIS2.Contents("https://dhis2.csaude.org.mz/", null, null, null),
+				    Dimensions = Source{[Name="Dimensions"]}[Data],
+				    #"Cascata de Faixas etárias1" = Dimensions{[Name="Cascata de Faixas etárias"]}[Data],
+				    #"Inserted Text Before Delimiter" = Table.AddColumn(#"Cascata de Faixas etárias1", "Text Before Delimiter", each Text.BeforeDelimiter([Cascata de Faixas etárias], "("), type text),
+				    #"Renamed Columns" = Table.RenameColumns(#"Inserted Text Before Delimiter",{{"Text Before Delimiter", "Idades"}}),
+				    #"Added Conditional Column" = Table.AddColumn(#"Renamed Columns", "GroupAge", each if [Cascata de Faixas etárias] = "<15 (Específica)" then "<15" else if [Cascata de Faixas etárias] = "<1 (Inclusiva)" then "<15" else if [Cascata de Faixas etárias] = "10-14 (Específica)" then "<15" else if [Cascata de Faixas etárias] = "<10 (Específica)" then "<15" else if [Cascata de Faixas etárias] = "1-4 (Inclusiva)" then "<15" else if [Cascata de Faixas etárias] = "1-9 (Específica)" then "<15" else if [Cascata de Faixas etárias] = "5-9 (Específica)" then "<15" else ">=15", type text)
+				in
+				    #"Added Conditional Column"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

@@ -1,0 +1,76 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "f333afed32e544f018d0",
+  "position": {
+    "x": 529.903536977492,
+    "y": 232.28295819935693,
+    "z": 7000,
+    "height": 487.71704180064307,
+    "width": 663.66559485530547,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Columns": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Cascata de Sexo"
+                    }
+                  },
+                  "Property": "Cascata de Sexo"
+                }
+              },
+              "queryRef": "Cascata de Sexo.Cascata de Sexo",
+              "nativeQueryRef": "Cascata de Sexo",
+              "active": true
+            }
+          ]
+        },
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Cascata de Faixas etárias"
+                    }
+                  },
+                  "Property": "Idades"
+                }
+              },
+              "queryRef": "Cascata de Faixas etárias.Idades",
+              "nativeQueryRef": "Idades",
+              "active": true
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Data Element Values"
+                    }
+                  },
+                  "Property": "TX_RTT Unknown CD4"
+                }
+              },
+              "queryRef": "Data Element Values.TX_RTT Unknown CD4",
+              "nativeQueryRef": "TX_RTT Unknown CD4"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

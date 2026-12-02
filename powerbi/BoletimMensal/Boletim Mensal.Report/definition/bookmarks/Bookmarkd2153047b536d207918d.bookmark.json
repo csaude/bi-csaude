@@ -1,0 +1,349 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
+  "displayName": "Ligação aos Serviços TARV",
+  "name": "Bookmarkd2153047b536d207918d",
+  "options": {
+    "targetVisualNames": []
+  },
+  "explorationState": {
+    "version": "1.3",
+    "activeSection": "ReportSectionb14984687d588a4d0b66",
+    "filters": {
+      "byExpr": [
+        {
+          "name": "Filter9b54b805e32e5ceda8bc",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "Date_Table"
+                }
+              },
+              "Property": "Ano Fiscal"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "Filtera9a52f7da6ac252e6cd3",
+          "type": "Categorical",
+          "filter": {
+            "Version": 2,
+            "From": [
+              {
+                "Name": "d",
+                "Entity": "Date",
+                "Type": 0
+              }
+            ],
+            "Where": [
+              {
+                "Condition": {
+                  "In": {
+                    "Expressions": [
+                      {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Source": "d"
+                            }
+                          },
+                          "Property": "Mês/Ano"
+                        }
+                      }
+                    ],
+                    "Values": [
+                      [
+                        {
+                          "Literal": {
+                            "Value": "'2020 Aug'"
+                          }
+                        }
+                      ],
+                      [
+                        {
+                          "Literal": {
+                            "Value": "'2020 Sep'"
+                          }
+                        }
+                      ],
+                      [
+                        {
+                          "Literal": {
+                            "Value": "'2020 Oct'"
+                          }
+                        }
+                      ],
+                      [
+                        {
+                          "Literal": {
+                            "Value": "'2020 Jul'"
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "Date"
+                }
+              },
+              "Property": "Mês/Ano"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "Filter7e610741c39031231d86",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "Date_Table"
+                }
+              },
+              "Property": "Trimestre"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "Filter701094783dde67038097",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "Organisation Units"
+                }
+              },
+              "Property": "Distrito"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "Filter882652b6c086d67b8ed1",
+          "type": "Categorical",
+          "expression": {
+            "HierarchyLevel": {
+              "Expression": {
+                "Hierarchy": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Organisation Units"
+                    }
+                  },
+                  "Hierarchy": "Country Hierarchy"
+                }
+              },
+              "Level": "US"
+            }
+          },
+          "howCreated": 1
+        }
+      ]
+    },
+    "sections": {
+      "ReportSectionb14984687d588a4d0b66": {
+        "visualContainers": {
+          "4ac260e5635612c90b09": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "Filterb5b7591e0001e4dc2261",
+                  "type": "Categorical",
+                  "filter": {
+                    "Version": 2,
+                    "From": [
+                      {
+                        "Name": "o",
+                        "Entity": "Organisation Units",
+                        "Type": 0
+                      }
+                    ],
+                    "Where": [
+                      {
+                        "Condition": {
+                          "In": {
+                            "Expressions": [
+                              {
+                                "Column": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Source": "o"
+                                    }
+                                  },
+                                  "Property": "Província"
+                                }
+                              }
+                            ],
+                            "Values": [
+                              [
+                                {
+                                  "Literal": {
+                                    "Value": "'Zambézia'"
+                                  }
+                                }
+                              ]
+                            ]
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "expression": {
+                    "HierarchyLevel": {
+                      "Expression": {
+                        "Hierarchy": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Organisation Units"
+                            }
+                          },
+                          "Hierarchy": "Country Hierarchy"
+                        }
+                      },
+                      "Level": "Província"
+                    }
+                  },
+                  "howCreated": 1,
+                  "cachedDisplayNames": [
+                    {
+                      "id": {
+                        "scopeId": {
+                          "Comparison": {
+                            "ComparisonKind": 0,
+                            "Left": {
+                              "Column": {
+                                "Expression": {
+                                  "SourceRef": {
+                                    "Entity": "Organisation Units"
+                                  }
+                                },
+                                "Property": "Província"
+                              }
+                            },
+                            "Right": {
+                              "Literal": {
+                                "Value": "'Zambézia'"
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "displayName": "Zambézia"
+                    }
+                  ]
+                },
+                {
+                  "name": "Filtereecbc5e9a4056089d240",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "Tx_New"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "Filter1d8d1e289c5a8071619b",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Date_Table"
+                        }
+                      },
+                      "Property": "Mês / Ano"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                {
+                  "name": "efec7929c3b38003be1e",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "Hst_Tst_Pos"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "229ec1bff94edef31179",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Date"
+                        }
+                      },
+                      "Property": "Mês/Ano"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "lineClusteredColumnComboChart",
+              "objects": {},
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Date"
+                        }
+                      },
+                      "Property": "Mês/Ano"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "objects": {
+      "merge": {
+        "outspacePane": [
+          {
+            "properties": {
+              "expanded": {
+                "expr": {
+                  "Literal": {
+                    "Value": "true"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,42 @@
+table DNT_Sort
+	lineageTag: fd452c3d-010e-4198-a6df-f4d10ec12c71
+
+	column Legenda_1
+		dataType: string
+		lineageTag: 82b21794-21b6-40db-bc39-4ae634d7214a
+		summarizeBy: none
+		sourceColumn: Legenda_1
+		sortByColumn: Sort
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sort
+		dataType: int64
+		formatString: 0
+		lineageTag: 31b924bc-a392-44fd-bf1e-f002821b45b0
+		summarizeBy: none
+		sourceColumn: Sort
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DNT_Sort = m
+		mode: import
+		source =
+				let
+				    Source = Dim_DNT,
+				    #"Removed Other Columns" = Table.SelectColumns(Source,{"Ordem", "Legenda_1"}),
+				    #"Removed Duplicates" = Table.Distinct(#"Removed Other Columns", {"Legenda_1"}),
+				    #"Added Conditional Column" = Table.AddColumn(#"Removed Duplicates", "Sort", each if [Legenda_1] = "DM" then 3 else if [Legenda_1] = "HTA" then 2 else if [Legenda_1] = "DM e HTA" then 1 else if [Legenda_1] = "MG" then 4 else if [Legenda_1] = "DNT" then 0 else if [Legenda_1] = "1º Rastreio DNT (período)" then 6 else if [Legenda_1] = "Casos DM + HTA + TB + HIV no período." then 7 else null, type number),
+				    #"Removed Columns" = Table.RemoveColumns(#"Added Conditional Column",{"Ordem"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Removed Columns",{{"Sort", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

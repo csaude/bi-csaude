@@ -1,0 +1,456 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "8ef26d5593e121ee0562",
+  "position": {
+    "x": 215.82089552238804,
+    "y": 424.47761194029852,
+    "z": 8000,
+    "height": 289.25373134328356,
+    "width": 1059.4029850746269,
+    "tabOrder": 9000
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Columns": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Date"
+                    }
+                  },
+                  "Property": "Mês/Ano"
+                }
+              },
+              "queryRef": "Date.Mês/Ano",
+              "nativeQueryRef": "Mês/Ano",
+              "active": true
+            }
+          ]
+        },
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Organisation Units"
+                        }
+                      },
+                      "Hierarchy": "Country Hierarchy"
+                    }
+                  },
+                  "Level": "Distrito"
+                }
+              },
+              "queryRef": "Organisation Units.Country Hierarchy.Distrito",
+              "nativeQueryRef": "Country Hierarchy Distrito",
+              "active": true
+            },
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Organisation Units"
+                        }
+                      },
+                      "Hierarchy": "Country Hierarchy"
+                    }
+                  },
+                  "Level": "US"
+                }
+              },
+              "queryRef": "Organisation Units.Country Hierarchy.US",
+              "nativeQueryRef": "Country Hierarchy US",
+              "active": false
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Data Element Values"
+                    }
+                  },
+                  "Property": "3.aTX_TB denominator: Number of patients on ART who were screened for TB in the last 6 months"
+                }
+              },
+              "queryRef": "Data Element Values.3.aTX_TB denominator: Number of patients on ART who were screened for TB in the last 6 months",
+              "nativeQueryRef": "Rastreados",
+              "displayName": "Rastreados"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Data Element Values"
+                    }
+                  },
+                  "Property": "4a.Positive TB screening or specimen sent or notified with TB: Number of ART patients who were screened positive for TB in the last six months"
+                }
+              },
+              "queryRef": "Data Element Values.4a.Positive TB screening or specimen sent or notified with TB: Number of ART patients who were screened positive for TB in the last six months",
+              "nativeQueryRef": "Rastreados POS1",
+              "displayName": "Rastreados POS"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Data Element Values"
+                    }
+                  },
+                  "Property": "% Rastreados Positivos"
+                }
+              },
+              "queryRef": "Data Element Values.% Rastreados Positivos",
+              "nativeQueryRef": "% Rastreados Positivos"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Data Element Values"
+                    }
+                  },
+                  "Property": "5.Screened patients with specimen sent: Number of ART patients screened for TB in last 6 months who underwent diagnostic testing for TB (specimen sent)"
+                }
+              },
+              "queryRef": "Data Element Values.5.Screened patients with specimen sent: Number of ART patients screened for TB in last 6 months who underwent diagnostic testing for TB (specimen sent)",
+              "nativeQueryRef": "Amostras Enviadas",
+              "displayName": "Amostras Enviadas"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Data Element Values"
+                    }
+                  },
+                  "Property": "% Amostras Enviadas"
+                }
+              },
+              "queryRef": "Data Element Values.% Amostras Enviadas",
+              "nativeQueryRef": "% Amostras Enviadas"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Data Element Values"
+                    }
+                  },
+                  "Property": "Total de Retornados"
+                }
+              },
+              "queryRef": "Data Element Values.Total de Retornados",
+              "nativeQueryRef": "Retornados",
+              "displayName": "Retornados"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Data Element Values"
+                    }
+                  },
+                  "Property": "% Total Retornados"
+                }
+              },
+              "queryRef": "Data Element Values.% Total Retornados",
+              "nativeQueryRef": "% Retornados",
+              "displayName": "% Retornados"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Data Element Values"
+                    }
+                  },
+                  "Property": "6a.Screened patients with positive TB testing result: Number of ART patients who had positive result returned"
+                }
+              },
+              "queryRef": "Data Element Values.6a.Screened patients with positive TB testing result: Number of ART patients who had positive result returned",
+              "nativeQueryRef": "Retornados Positivos",
+              "displayName": "Retornados Positivos"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Data Element Values"
+                    }
+                  },
+                  "Property": "% Retornados Positvos"
+                }
+              },
+              "queryRef": "Data Element Values.% Retornados Positvos",
+              "nativeQueryRef": "% Retornados Positvos"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Data Element Values"
+                    }
+                  },
+                  "Property": "7.Screened patients with pos TB testing result who initiated treatment: Number of ART patients screened for TB in the last 6 months who had POSITIVE result received (POS specimen returned) who initiated TB treatment"
+                }
+              },
+              "queryRef": "Data Element Values.7.Screened patients with pos TB testing result who initiated treatment: Number of ART patients screened for TB in the last 6 months who had POSITIVE result received (POS specimen returned) who initiated TB treatment",
+              "nativeQueryRef": "Retornados Positivos Iniciaram tratamento",
+              "displayName": "Retornados Positivos Iniciaram tratamento"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Data Element Values"
+                    }
+                  },
+                  "Property": "% Retornados que iniciaram tratamento"
+                }
+              },
+              "queryRef": "Data Element Values.% Retornados que iniciaram tratamento",
+              "nativeQueryRef": "% Retornados que iniciaram tratamento"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Data Element Values"
+                    }
+                  },
+                  "Property": "8a.TX_TB numerator (screened patients who initiated TB treatment): Number of ART patients screened for TB in the last 6 months who initiated TB treatment (TX_TB numerator)"
+                }
+              },
+              "queryRef": "Data Element Values.8a.TX_TB numerator (screened patients who initiated TB treatment): Number of ART patients screened for TB in the last 6 months who initiated TB treatment (TX_TB numerator)",
+              "nativeQueryRef": "Ínicios TB1",
+              "displayName": "Ínicios TB"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Data Element Values"
+                    }
+                  },
+                  "Property": "Tx_TB_Already  On ART"
+                }
+              },
+              "queryRef": "Data Element Values.Tx_TB_Already  On ART",
+              "nativeQueryRef": "Em Tratamento ART",
+              "displayName": "Em Tratamento ART"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Data Element Values"
+                    }
+                  },
+                  "Property": "Tx_TB_New On ART"
+                }
+              },
+              "queryRef": "Data Element Values.Tx_TB_New On ART",
+              "nativeQueryRef": "Novo em ART",
+              "displayName": "Novo em ART"
+            }
+          ]
+        }
+      }
+    },
+    "expansionStates": [
+      {
+        "roles": [
+          "Rows"
+        ],
+        "levels": [
+          {
+            "queryRefs": [
+              "Organisation Units.Country Hierarchy.Distrito"
+            ],
+            "isCollapsed": true,
+            "identityKeys": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Organisation Units"
+                    }
+                  },
+                  "Property": "Distrito"
+                }
+              }
+            ],
+            "isPinned": true
+          },
+          {
+            "queryRefs": [
+              "Organisation Units.Country Hierarchy.US"
+            ],
+            "isCollapsed": true,
+            "isPinned": true
+          }
+        ],
+        "root": {}
+      }
+    ],
+    "objects": {
+      "rowHeaders": [
+        {
+          "properties": {
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": -0.5
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTotals": [
+        {
+          "properties": {
+            "columnSubtotals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'center'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'''Segoe UI Semibold'', wf_segoe-ui_semibold, helvetica, arial, sans-serif'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

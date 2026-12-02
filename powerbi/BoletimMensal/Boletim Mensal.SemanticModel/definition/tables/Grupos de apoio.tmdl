@@ -1,0 +1,31 @@
+table 'Grupos de apoio'
+	lineageTag: 1c9d48a1-5290-4ed0-8d80-f7e22da49d92
+
+	column 'Grupos de apoio'
+		dataType: string
+		lineageTag: 8a198920-1bbf-47fb-9ca7-b7fae6ef3949
+		summarizeBy: none
+		sourceColumn: Grupos de apoio
+
+		annotation SummarizationSetBy = Automatic
+
+	column UID
+		dataType: string
+		lineageTag: 625d932f-52b5-4d56-832f-699e42ca1683
+		summarizeBy: none
+		sourceColumn: UID
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Grupos de apoio' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WcvTyVdJRKnbMzUwODw4JivBRitWJVvJwBgp6OPoEl1uUhRVWVCnFxgIA", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Grupos de apoio" = _t, UID = _t])
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

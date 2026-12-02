@@ -1,0 +1,28 @@
+table 'PTV-CCR: 2_9m copy'
+	lineageTag: f71b248d-9f3b-41f1-8504-5f5e63f87c73
+
+	calculationGroup
+		precedence: 2
+
+		calculationItem 'PCR Neg <2m' = [B2_Crianças PCR Neg <2m 2º,3º Test]
+
+		calculationItem 'PCR Pos <2m' = [PMTCT_HEI_POS-Infante_Age-0-2 months: pmtct_eid_0_2_pos]
+
+	column 'PTV-CCR: <2m'
+		dataType: string
+		lineageTag: f10ba661-788b-42e5-a15f-2854b8d17f38
+		summarizeBy: none
+		sourceColumn: Name
+		sortByColumn: Ordinal
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ordinal
+		dataType: int64
+		isHidden
+		lineageTag: 67abdadc-f924-41ce-9d4a-255e4bbcf1ca
+		summarizeBy: sum
+		sourceColumn: Ordinal
+
+		annotation SummarizationSetBy = Automatic
+

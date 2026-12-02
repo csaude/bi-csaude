@@ -1,0 +1,112 @@
+table Dim_DataSet
+	lineageTag: 2b934b56-7597-4bd6-bfb7-69b939056834
+
+	column periodid
+		dataType: int64
+		formatString: 0
+		lineageTag: ec270a03-8791-4c77-83be-be9072714dc1
+		summarizeBy: none
+		sourceColumn: periodid
+
+		annotation SummarizationSetBy = Automatic
+
+	column periodname
+		dataType: string
+		lineageTag: 5bd1fabe-55d6-49b9-8a52-6351ab531cc2
+		summarizeBy: none
+		sourceColumn: periodname
+
+		annotation SummarizationSetBy = Automatic
+
+	column orgunitlevel1
+		dataType: string
+		lineageTag: 81efb203-0eed-4af7-991f-cb4bdd7eae96
+		summarizeBy: none
+		sourceColumn: orgunitlevel1
+
+		annotation SummarizationSetBy = Automatic
+
+	column orgunitlevel2
+		dataType: string
+		lineageTag: dbe73d1c-5ed2-470b-a204-15b0cb63cc77
+		summarizeBy: none
+		sourceColumn: orgunitlevel2
+
+		annotation SummarizationSetBy = Automatic
+
+	column orgunitlevel3
+		dataType: string
+		lineageTag: 2f943dd8-37f5-4994-831e-208494c9053e
+		summarizeBy: none
+		sourceColumn: orgunitlevel3
+
+		annotation SummarizationSetBy = Automatic
+
+	column orgunitlevel4
+		dataType: string
+		lineageTag: e6a03b49-d5e5-415c-a09f-bf49e89d1392
+		summarizeBy: none
+		sourceColumn: orgunitlevel4
+
+		annotation SummarizationSetBy = Automatic
+
+	column organisationunitid
+		dataType: string
+		lineageTag: 86cbf8b6-1c65-4da4-98c9-e6b5de6a89c6
+		summarizeBy: none
+		sourceColumn: organisationunitid
+
+		annotation SummarizationSetBy = Automatic
+
+	column organisationunitname
+		dataType: string
+		lineageTag: db7aef1a-9adc-48ad-8c09-66386410fef9
+		summarizeBy: none
+		sourceColumn: organisationunitname
+
+		annotation SummarizationSetBy = Automatic
+
+	column organisationunitcode
+		dataType: string
+		lineageTag: ea9f9088-3110-4eb2-b6e4-5441fe7125f8
+		summarizeBy: none
+		sourceColumn: organisationunitcode
+
+		annotation SummarizationSetBy = Automatic
+
+	column Section
+		dataType: string
+		lineageTag: c78d2337-8aed-4528-bc57-30ce979d7bc6
+		summarizeBy: none
+		sourceColumn: Section
+
+		annotation SummarizationSetBy = Automatic
+
+	column Value
+		dataType: int64
+		formatString: 0
+		lineageTag: f269e982-3707-4dc6-815f-ac378e0ce771
+		summarizeBy: sum
+		sourceColumn: Value
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_DataSet = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\elcidio.tembe\Documents\Dev\MER Launchs\2026Q2\V3\dataSet.csv"),[Delimiter=",", Columns=20, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Removed Columns" = Table.RemoveColumns(#"Promoted Headers",{"", "_1", "_2", "_3"}),
+				    #"Unpivoted Columns" = Table.UnpivotOtherColumns(#"Removed Columns", {"periodid", "periodname", "periodcode", "orgunitlevel1", "orgunitlevel2", "orgunitlevel3", "orgunitlevel4", "organisationunitid", "organisationunitname", "organisationunitcode"}, "Attribute", "Value"),
+				    #"Renamed Columns" = Table.RenameColumns(#"Unpivoted Columns",{{"Attribute", "Section"}}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Renamed Columns",{{"Value", Int64.Type}, {"periodid", Int64.Type}}),
+				    #"Removed Columns1" = Table.RemoveColumns(#"Changed Type",{"periodcode"}),
+				    #"Filtered Rows" = Table.SelectRows(#"Removed Columns1", each ([Value] <> null))
+				in
+				    #"Filtered Rows"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Exception
+

@@ -1,0 +1,347 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.0.0/schema.json",
+  "displayName": "Carga Viral",
+  "name": "Bookmark5b8ab3db26c3d871e4dd",
+  "options": {
+    "targetVisualNames": []
+  },
+  "explorationState": {
+    "version": "1.3",
+    "activeSection": "ReportSection42c1dbf4d356014a4ca8",
+    "filters": {
+      "byExpr": [
+        {
+          "name": "Filter9b54b805e32e5ceda8bc",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "Date_Table"
+                }
+              },
+              "Property": "Ano Fiscal"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "Filtera9a52f7da6ac252e6cd3",
+          "type": "Categorical",
+          "filter": {
+            "Version": 2,
+            "From": [
+              {
+                "Name": "d",
+                "Entity": "Date",
+                "Type": 0
+              }
+            ],
+            "Where": [
+              {
+                "Condition": {
+                  "In": {
+                    "Expressions": [
+                      {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Source": "d"
+                            }
+                          },
+                          "Property": "Mês/Ano"
+                        }
+                      }
+                    ],
+                    "Values": [
+                      [
+                        {
+                          "Literal": {
+                            "Value": "'2020 Aug'"
+                          }
+                        }
+                      ],
+                      [
+                        {
+                          "Literal": {
+                            "Value": "'2020 Sep'"
+                          }
+                        }
+                      ],
+                      [
+                        {
+                          "Literal": {
+                            "Value": "'2020 Oct'"
+                          }
+                        }
+                      ],
+                      [
+                        {
+                          "Literal": {
+                            "Value": "'2020 Jul'"
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "Date"
+                }
+              },
+              "Property": "Mês/Ano"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "Filter7e610741c39031231d86",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "Date_Table"
+                }
+              },
+              "Property": "Trimestre"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "Filter701094783dde67038097",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "Organisation Units"
+                }
+              },
+              "Property": "Distrito"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "Filter882652b6c086d67b8ed1",
+          "type": "Categorical",
+          "expression": {
+            "HierarchyLevel": {
+              "Expression": {
+                "Hierarchy": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Organisation Units"
+                    }
+                  },
+                  "Hierarchy": "Country Hierarchy"
+                }
+              },
+              "Level": "US"
+            }
+          },
+          "howCreated": 1
+        }
+      ]
+    },
+    "sections": {
+      "ReportSection42c1dbf4d356014a4ca8": {
+        "visualContainers": {
+          "4ac260e5635612c90b09": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "fb7a3ca5845060c95380",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "Crianças(0-14 anos_)"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "d723aae12162dbed5723",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "Adultos(>= 15 anos) não MGL_"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "313d52a44d05ba84cd2f",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "GrávidasLactantes_"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "a2f06df70d3b6394d36a",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Date"
+                        }
+                      },
+                      "Property": "Mês/Ano"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "lineChart",
+              "objects": {},
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Date"
+                        }
+                      },
+                      "Property": "Mês/Ano"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "630ca47cc085b1104100": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "c567e0bc21d97557d651",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "Adultos(> = 15anos)não MGL"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "19e8f9eadab7906fb424",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "PGrávidaselactantes"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "669ebafb4561f4891611",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "Crianças(0-14anos)"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "df5cbe16e68624144ed7",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Date"
+                        }
+                      },
+                      "Property": "Mês/Ano"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "columnChart",
+              "objects": {},
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Date"
+                        }
+                      },
+                      "Property": "Mês/Ano"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "objects": {
+      "merge": {
+        "outspacePane": [
+          {
+            "properties": {
+              "expanded": {
+                "expr": {
+                  "Literal": {
+                    "Value": "true"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

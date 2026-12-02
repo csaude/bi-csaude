@@ -1,0 +1,182 @@
+table 'Organisation Units'
+	lineageTag: 51dda3bc-f20e-49ce-8f8a-ebe896ca572f
+
+	column 'Org Unit Code'
+		dataType: string
+		lineageTag: b3e07a07-7187-4cbe-a584-8e24f45e9864
+		summarizeBy: none
+		sourceColumn: Org Unit Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Org Unit'
+		dataType: string
+		lineageTag: 830124b6-53d6-4edc-aea9-3eb0f4098ac7
+		summarizeBy: none
+		sourceColumn: Org Unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Org Unit Id'
+		dataType: string
+		lineageTag: a01d82c2-090c-4c61-87fa-f2c32031ee9a
+		summarizeBy: none
+		sourceColumn: Org Unit Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'OU Short Name'
+		dataType: string
+		lineageTag: fb3de743-48e5-4033-9429-6e06e5c02e80
+		summarizeBy: none
+		sourceColumn: OU Short Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Path
+		dataType: string
+		lineageTag: 3b28e7e9-44a7-42be-ac8b-43071ec864b6
+		summarizeBy: none
+		sourceColumn: Path
+
+		annotation SummarizationSetBy = Automatic
+
+	column Level
+		dataType: int64
+		formatString: 0
+		lineageTag: 9ede6f8f-5fb9-4b0c-a235-8f167d1c7b2b
+		summarizeBy: none
+		sourceColumn: Level
+
+		annotation SummarizationSetBy = User
+
+	column 'Parent Id'
+		dataType: string
+		lineageTag: 9e56ef2f-3148-4ed7-a025-987f1ec7efcc
+		summarizeBy: none
+		sourceColumn: Parent Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Longitude
+		dataType: double
+		lineageTag: 66543d2c-926b-41f0-92b8-0cb22a00bf8b
+		dataCategory: Longitude
+		summarizeBy: none
+		sourceColumn: Longitude
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Latitude
+		dataType: double
+		lineageTag: 0c6790b3-894d-4d9e-94e8-2256aacc51dc
+		dataCategory: Latitude
+		summarizeBy: none
+		sourceColumn: Latitude
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Country =
+			LOOKUPVALUE(
+			'Organisation Units'[Org Unit],
+			'Organisation Units'[Org Unit Id],
+			PATHITEM('Organisation Units'[Path],1)
+			)
+		lineageTag: f5ab870d-be9e-4b90-a27d-6601699a6a39
+		dataCategory: Country
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Província =
+			LOOKUPVALUE(
+			'Organisation Units'[Org Unit],
+			'Organisation Units'[Org Unit Id],
+			PATHITEM('Organisation Units'[Path],2)
+			)
+		lineageTag: 32807c7d-078a-42d4-9f6d-45216b379ca4
+		dataCategory: Country
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Distrito =
+			LOOKUPVALUE(
+			'Organisation Units'[Org Unit],
+			'Organisation Units'[Org Unit Id],
+			PATHITEM('Organisation Units'[Path],3)
+			)
+		lineageTag: 0a1d20b1-3e19-4bfa-a770-0cb4a2190b4d
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column US =
+			LOOKUPVALUE(
+			'Organisation Units'[Org Unit],
+			'Organisation Units'[Org Unit Id],
+			PATHITEM('Organisation Units'[Path],4)
+			)
+		lineageTag: 674580b1-bab9-4296-97b5-5320d4d7885e
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ajuda_Site
+		dataType: string
+		lineageTag: 3cdedefd-1d5c-4aa8-8a6f-57b8c6e37224
+		summarizeBy: none
+		sourceColumn: Ajuda_Site
+
+		annotation SummarizationSetBy = Automatic
+
+	column AjudaSite
+		dataType: string
+		lineageTag: 18335a5e-73cc-4107-830f-512cd130429d
+		summarizeBy: none
+		sourceColumn: AjudaSite
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy 'Country Hierarchy'
+		lineageTag: 46a78613-8fb8-4108-a9dc-7e951382f9a3
+
+		level Pais
+			lineageTag: c900d2f5-7249-40ff-80d2-12f3b4201fc8
+			column: Country
+
+		level Província
+			lineageTag: b6a89ad6-5824-4a46-b214-fbc857d4bcbb
+			column: Província
+
+		level Distrito
+			lineageTag: 577e3767-4fc2-4ecc-8ba8-e9f822b55339
+			column: Distrito
+
+		level US
+			lineageTag: 6521c34d-3d84-467b-9d06-d1605ae4bbc5
+			column: US
+
+	partition 'Organisation Units-3a2d777b-5c66-4e3d-adb7-dab5d14a2277' = m
+		mode: import
+		source =
+				let
+				    Source = DHIS2.Contents("https://dhis2.csaude.org.mz/", null, null, null),
+				    #"Organisation Units1" = Source{[Name="Organisation Units"]}[Data],
+				    #"Duplicated Column" = Table.DuplicateColumn(#"Organisation Units1", "OU Short Name", "OU Short Name - Copy"),
+				    #"Renamed Columns" = Table.RenameColumns(#"Duplicated Column",{{"OU Short Name - Copy", "AjudaSite"}}),
+				    #"Split Column by Position" = Table.SplitColumn(#"Renamed Columns", "AjudaSite", Splitter.SplitTextByRepeatedLengths(9), {"AjudaSite.1", "AjudaSite.2", "AjudaSite.3", "AjudaSite.4", "AjudaSite.5", "AjudaSite.6"}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Split Column by Position",{"AjudaSite.2", "AjudaSite.3", "AjudaSite.4", "AjudaSite.5", "AjudaSite.6"}),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Removed Columns",{{"AjudaSite.1", "Ajuda_Site"}}),
+				    #"Added Conditional Column" = Table.AddColumn(#"Renamed Columns1", "AjudaSite", each if [Ajuda_Site] = "AjudaSite" then "AjudaSite" else "Not_AjudaSite")
+				in
+				    #"Added Conditional Column"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

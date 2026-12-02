@@ -1,0 +1,240 @@
+table US_Reporte_Preliminar
+	lineageTag: 1af8b0dd-6043-4ade-af0d-fba054018f56
+
+	measure 'Buscas P' = SUM(US_Reporte_Preliminar[Reporte Buscas])
+		formatString: 0
+		lineageTag: a880f7b1-0415-4239-a311-5bc457a0102c
+
+	measure 'CACUM P' = SUM(US_Reporte_Preliminar[Reporte CACUM])
+		lineageTag: 16af7be3-81e9-48e2-a2c1-7ab28fc28896
+
+	measure 'CPN P' = SUM(US_Reporte_Preliminar[Reporte CPN])
+		lineageTag: 9e72db05-a19b-4540-b38d-8fe157b0abc1
+
+	measure 'PTV_CCR P' = SUM(US_Reporte_Preliminar[Reporte PTV_CCR])
+		lineageTag: 60cd01cd-c0de-46c2-8419-8261ee495db2
+
+	measure 'VGB P' = SUM(US_Reporte_Preliminar[Reporte VGB])
+		lineageTag: 3d8372bd-2342-41a4-8823-3b62875fbf20
+
+	measure 'Visitas P' = SUM(US_Reporte_Preliminar[Reporte Visitas])
+		lineageTag: ca027419-93c2-4c78-b790-e83c519a88a2
+
+	measure 'AutoTeste P' = SUM(US_Reporte_Preliminar[Reporte HTS_SELF])
+		lineageTag: 19c27a19-a364-4428-80f7-48cb2a4306f1
+
+	measure 'Caso_Index P' = SUM(US_Reporte_Preliminar[Reporte Caso_Index])
+		lineageTag: 721e9b6c-6f34-4b0b-9e54-2d9d62ab7523
+
+	measure 'PreP P' = SUM(US_Reporte_Preliminar[Reporte PreP])
+		lineageTag: 7bbb0d4d-55d5-499b-b0d8-9ce39f5f94cd
+
+	measure 'Vistas P' = SUM(US_Reporte_Preliminar[Reporte Visitas])
+		formatString: 0
+		lineageTag: 7aa55e3f-33a3-42a5-94cc-bb623b8c38b9
+
+	measure 'IM-ER-Report P' = ```
+			SUM(US_Reporte_Preliminar[IM-ER-Report])
+			
+			```
+		lineageTag: 4149050e-afc7-4ef3-b387-11dfc8af195d
+
+	measure 'Relatório MDS P' = SUM(US_Reporte_Preliminar[Relatório MDS])
+		lineageTag: aaa64f0e-a365-4ae3-b92d-56480a63412f
+
+	measure 'TPT Completion P' = SUM(US_Reporte_Preliminar[TPT Completion])
+		lineageTag: 849a2090-9549-4251-9212-36ce2f00a829
+
+	measure 'Boletim Mensal P' = SUM(US_Reporte_Preliminar[Boletim Mensal])
+		lineageTag: 0a60a758-f3da-4ce4-a070-ca9fc6b7d625
+
+	measure 'PEPFAR MER(M) P' = SUM(US_Reporte_Preliminar[PEPFAR MER(M)])
+		formatString: 0
+		lineageTag: c4cbaf73-19b7-4f76-925b-12ec3719d4c7
+
+	measure 'C Rev. Diagnostico P' = SUM(US_Reporte_Preliminar[Crianças R Diagnóstico])
+		lineageTag: bf634e79-f8b5-4150-b216-5eb89d7f8e54
+
+	column Distrito
+		dataType: string
+		lineageTag: 4f5b9e6d-82a2-4eed-99ac-deff1057c4c8
+		summarizeBy: none
+		sourceColumn: Distrito
+
+		annotation SummarizationSetBy = Automatic
+
+	column US
+		dataType: string
+		lineageTag: 21f30abc-bd44-483b-9da7-f75a5dcd7561
+		summarizeBy: none
+		sourceColumn: US
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Reporte CACUM'
+		dataType: int64
+		formatString: 0
+		lineageTag: 5a504015-a0c0-47b6-a3cb-0dcb06864888
+		summarizeBy: sum
+		sourceColumn: Reporte CACUM
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Reporte CPN'
+		dataType: int64
+		formatString: 0
+		lineageTag: 74a74af2-310e-4c45-a728-5f7d20976506
+		summarizeBy: sum
+		sourceColumn: Reporte CPN
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Reporte VGB'
+		dataType: int64
+		formatString: 0
+		lineageTag: 2732e71e-8481-4dab-8945-939b71d30242
+		summarizeBy: sum
+		sourceColumn: Reporte VGB
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Reporte Caso_Index'
+		dataType: int64
+		formatString: 0
+		lineageTag: 66df9e0d-2a07-43ad-ad1f-8444527bffce
+		summarizeBy: sum
+		sourceColumn: Reporte Caso_Index
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Reporte HTS_SELF'
+		dataType: int64
+		formatString: 0
+		lineageTag: 05bbdc27-2df7-41f4-b3c5-09b899550a23
+		summarizeBy: sum
+		sourceColumn: Reporte HTS_SELF
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Reporte Buscas'
+		dataType: int64
+		formatString: 0
+		lineageTag: 34165474-9591-4d62-8e46-291ae5d72ae2
+		summarizeBy: sum
+		sourceColumn: Reporte Buscas
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Reporte Visitas'
+		dataType: int64
+		formatString: 0
+		lineageTag: 515a3395-6fe2-43cb-84ee-70e3f3c0e608
+		summarizeBy: sum
+		sourceColumn: Reporte Visitas
+
+		annotation SummarizationSetBy = Automatic
+
+	column IM-ER-Report
+		dataType: int64
+		formatString: 0
+		lineageTag: 6680d119-4912-4a9f-8a86-5776b90556d7
+		summarizeBy: sum
+		sourceColumn: IM-ER-Report
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Relatório MDS'
+		dataType: int64
+		formatString: 0
+		lineageTag: e8aafc26-192d-4085-b808-d755392e65e3
+		summarizeBy: sum
+		sourceColumn: Relatório MDS
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'TPT Completion'
+		dataType: int64
+		formatString: 0
+		lineageTag: cc871bc9-23eb-4e26-86ed-57c9b087cc8a
+		summarizeBy: sum
+		sourceColumn: TPT Completion
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Boletim Mensal'
+		dataType: int64
+		formatString: 0
+		lineageTag: 6142d5ee-6df3-4616-9a5b-cef07027c6ec
+		summarizeBy: sum
+		sourceColumn: Boletim Mensal
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PEPFAR MER(M)'
+		dataType: int64
+		formatString: 0
+		lineageTag: 18c9520c-d92e-4754-ba73-8ea530d83917
+		summarizeBy: sum
+		sourceColumn: PEPFAR MER(M)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Crianças R Diagnóstico'
+		dataType: int64
+		formatString: 0
+		lineageTag: 14f4b34d-e675-4ec6-aa97-f823a42c9243
+		summarizeBy: sum
+		sourceColumn: Crianças R Diagnóstico
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Reporte PreP'
+		dataType: int64
+		formatString: 0
+		lineageTag: 5cd2d225-20c1-40ea-ba55-56677a0f5c59
+		summarizeBy: sum
+		sourceColumn: Reporte PreP
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Reporte BS_Triagem'
+		dataType: int64
+		formatString: 0
+		lineageTag: e6f930e6-fbec-4b06-8bee-aee4c9aafed7
+		summarizeBy: sum
+		sourceColumn: Reporte BS_Triagem
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Reporte PTV_CCR'
+		dataType: int64
+		formatString: 0
+		lineageTag: cee6a69c-966a-47b9-95e8-56b4e641569e
+		summarizeBy: sum
+		sourceColumn: Reporte PTV_CCR
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Org Unit Id'
+		dataType: string
+		lineageTag: f67bd3d6-aec0-4732-8134-cb8b9a2890dc
+		summarizeBy: none
+		sourceColumn: Org Unit Id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition US_Reporte_Preliminar-ebc04717-8e92-4f17-b3f8-d681ea30dfb1 = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\edilfe.mula\Documents\Controle de versões\Preliminar\US_Reporte_Preliminar.csv"),[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Removed Columns" = Table.RemoveColumns(#"Promoted Headers",{"US_Apoiadas: ST"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Removed Columns",{{"IM-ER-Report", Int64.Type}, {"Relatório MDS", Int64.Type}, {"TPT Completion", Int64.Type}, {"Boletim Mensal", Int64.Type}, {"PEPFAR MER(M)", Int64.Type}, {"Crianças R Diagnóstico", Int64.Type}, {"Reporte CACUM", Int64.Type}, {"Reporte HTS_SELF", Int64.Type}, {"Reporte CPN", Int64.Type}, {"Reporte Caso_Index", Int64.Type}, {"Reporte PreP", Int64.Type}, {"Reporte VGB", Int64.Type}, {"Reporte Visitas", Int64.Type}, {"Reporte BS_Triagem", Int64.Type}, {"Reporte Buscas", Int64.Type}, {"Reporte PTV_CCR", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

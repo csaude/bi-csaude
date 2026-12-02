@@ -1,0 +1,48 @@
+table 'Data Elements'
+	lineageTag: 92f04a4d-8048-4b5b-a00c-d6e345217240
+
+	column 'Data Element Code'
+		dataType: string
+		lineageTag: 66e686e4-fcc4-46e1-8b4e-bd973c77f405
+		summarizeBy: none
+		sourceColumn: Data Element Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data Element'
+		dataType: string
+		lineageTag: 1cbefc96-93c8-4797-9a1b-7bc34189df1e
+		summarizeBy: none
+		sourceColumn: Data Element
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data Element Id'
+		dataType: string
+		lineageTag: c2a4700d-ff4f-4f0e-9c51-d6cfb8e68004
+		summarizeBy: none
+		sourceColumn: Data Element Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data Element Short Name'
+		dataType: string
+		lineageTag: ce3bc3eb-e18f-4980-81e9-976ef2a395ec
+		summarizeBy: none
+		sourceColumn: Data Element Short Name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Data Elements-becef13c-acb8-4909-b22f-e28a4a458ec2' = m
+		mode: import
+		source =
+				let
+				    Source = DHIS2.Contents("https://dhis2.csaude.org.mz/", null, null, null),
+				    #"Data Elements1" = Source{[Name="Data Elements"]}[Data]
+				in
+				    #"Data Elements1"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

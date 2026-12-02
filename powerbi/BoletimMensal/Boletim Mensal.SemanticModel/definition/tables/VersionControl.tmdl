@@ -1,0 +1,767 @@
+table VersionControl
+	lineageTag: 67d18164-86fd-4131-b10c-05acb1fd792e
+
+	measure Indicator_ID = MAX(VersionControl[ID])
+		formatString: 0
+		lineageTag: 89b1b796-fdbc-40dc-a96c-5f77e81501e4
+
+	measure 'HTS_TST Numerador (US+Comunidade)' = [H_Bol HF+Community]+[F_Bol HF+Community]+[Crianças<10anos HF+Community]
+		lineageTag: 11236c58-f3db-470a-85c3-b92b2cff8286
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'HTS_TST HIV+ Identificados (US+Comunidade)' = [H_Pos HF+Community]+[F_Pos HF+Community]+[Crianças<10anos HF+Community POS]
+		lineageTag: a76ba858-ed06-4f1d-bb9c-bcb9ef455c7b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'HTS_TST Numerador (US)' = [H_Bol]+[F_Bol]+[Crianças<10anos]
+		lineageTag: 4b481351-0d0e-452f-a8d8-e603453aa32f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'HTS_TST Numerador Comunidade' = [HTS_TST Numerador (US+Comunidade)] - [HTS_TST Numerador (US)]
+		lineageTag: 2cb12a3d-dfb2-4655-a436-6073c5b4dd30
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'HTS_TST HIV+ identificados Comunidade' = [HTS_TST HIV+ Identificados (US+Comunidade)] - [HTS_TST HIV+ identificados (US)]
+		lineageTag: 4a763f14-ecc2-4b62-a63a-85e2f1ea450d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'HTS_TST HIV+ identificados (US)' = [H_Pos]+[F_Pos]+[Crianças<10anos POS]
+		formatString: 0
+		lineageTag: 0c071181-cc4a-4714-9a25-58e6e01fe622
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure Meta = ```
+			SWITCH([Indicator_ID],
+			
+			2,[MENSAL_TARGET: HTS_Tested_HF+Community],
+			3,[MENSAL_TARGET: HTS_Tested_HF_Community_Pos],
+			4,[MENSAL_TARGET: HTS_Tested_HF],
+			5,[MENSAL_TARGET: HTS_Tested_HF_Pos],
+			6, [Mensal_TARGET: HTS_Community],
+			7,[Mensal_TARGET: HTS_Community_pos],
+			
+			9,DIVIDE([ANUAL_TARGET: HTS_Facility_Index],12),
+			10,DIVIDE([ANUAL_TARGET: HTS_Facility_Emergency],12),
+			11,DIVIDE([ANUAL_TARGET: HTS_Facility_TB_Clinic],12),
+			12,DIVIDE([ANUAL_TARGET: HTS_Facility_Inpatient],12),
+			13,DIVIDE([ANUAL_TARGET: HTS_Facility_VCT],12),
+			14,DIVIDE([ANUAL_TARGET: HTS_Facility_PMTCT_ANC1_Only],12),
+			15,DIVIDE([ANUAL_TARGET: HTS_Facility_PMTCT_Post_ANC1],12),
+			16,DIVIDE([ANUAL_TARGET: HTS_Facility_Pediatric],12),
+			17,DIVIDE([ANUAL_TARGET: HTS_Facility_Other],12),
+			18,DIVIDE([ANUAL_TARGET: HTS_Community_other],12),
+			19,DIVIDE([ANUAL_TARGET: HTS_Community_index],12),
+			
+			21,DIVIDE([ANUAL_TARGET: HTS_Facility_Index_pos],12),
+			22,DIVIDE([ANUAL_TARGET: HTS_Facility_Emergency_pos],12), 
+			23,DIVIDE([ANUAL_TARGET: HTS_Facility_TB_Clinic_pos],12),
+			24,DIVIDE([ANUAL_TARGET: HTS_Facility_Inpatient_pos],12),
+			25,DIVIDE([ANUAL_TARGET: HTS_Facility_VCT_pos],12),
+			26,DIVIDE([ANUAL_TARGET: HTS_Facility_PMTCT_ANC1_Only_pos],12),
+			27,DIVIDE([ANUAL_TARGET: HTS_Facility_PMTCT_Post_ANC1_pos],12),
+			28,DIVIDE([ANUAL_TARGET: HTS_Facility_Pediatric_pos],12),
+			29,DIVIDE([ANUAL_TARGET: HTS_Facility_Other_pos],12),
+			30,DIVIDE([ANUAL_TARGET: HTS_Community_index_pos],12),
+			31,DIVIDE([ANUAL_TARGET: HTS_Community_other_pos],12),
+			
+			33,[TARGET:  PrEP_NEW],
+			34,DIVIDE([TARGET:  PrEP_CURR],12),
+			
+			36,[MENSAL_TARGET: HTS_Tested_HF_Community_Pos],//DIVIDE([ANUAL_TARGET: TX_CURR],12),
+			37,DIVIDE([ANUAL_TARGET: TX_NEW],12),
+			
+			39,[Meta Mensal:  PMTCT_STAT_D],
+			40,[Meta_mensal:  PMTCT_STAT_N],
+			42,[Meta_mensal: 1ª PCR],
+			43,[Meta_mensal:  MG_HIV+],
+			44,[Meta_mensal: MG_HIV+_TARV],
+			
+			
+			
+			69,DIVIDE([ANUAL_TARGET: TX_NEW],12),//[ANUAL_TARGET: TX_NEW_Adult RoundUp],	
+			70,[ANUAL_TARGET: TX_NEW_Children RoundUp],	
+			71,DIVIDE([ANUAL_TARGET: TX_NEW_Males_Adult]+[ANUAL_TARGET: TX_NEW_Males_Children],12),	
+			72,DIVIDE([ANUAL_TARGET: TX_NEW_Females_Adult]+[ANUAL_TARGET: TX_NEW_Females_Children],12),
+			//73,[Tx_new 15-24],
+			
+			75,DIVIDE([ANUAL_TARGET: TX_CURR],12),	
+				
+			77,DIVIDE([ANUAL_TARGET: TX_CURR_Children RoundUp],12),	
+			
+			//79,[Tx_Curr_Adolescentes],
+			
+				
+			108,DIVIDE([ANUAL_TARGET: TX_PVLS_D],12),
+			112,DIVIDE([ANNUAL_TARGET: TX_PVLS_D_KP],12),
+			117,DIVIDE([ANUAL_TARGET: TX_PVLS_N],12),
+			
+			124,[Meta TPT_Mensal],
+			
+			
+			134,DIVIDE([ANUAL_TARGET: TX_TB],12),
+			136,DIVIDE([ANUAL_TARGET: TX_TB_POS],12),
+			139,[DATIM TARGET: TB_STAT_D],
+			
+			
+			144,[MENSAL_TARGET: GBV],
+			145,[GBV_Sexual Violence],
+			
+			
+			
+			
+			181,DIVIDE([ANUAL_TARGET: CXCA_SCRN_N],12)
+			
+			)
+			```
+		formatString: 0
+		lineageTag: de2dc49e-ab94-42b6-9285-ea293e6e054f
+
+	measure Proporcao = ```
+			SWITCH([Indicator_ID],
+			
+			2,FORMAT(1,"0.0%"),//[HTS_TST Numerador (US+Comunidade)],
+			3,FORMAT(DIVIDE([HTS_TST HIV+ Identificados (US+Comunidade)],[HTS_TST Numerador (US+Comunidade)]),"0.0%"),
+			4,FORMAT(DIVIDE([HTS_TST Numerador (US)],[HTS_TST Numerador (US+Comunidade)]),"0.0%"),
+			5,FORMAT(DIVIDE([HTS_TST HIV+ identificados (US)],[HTS_TST Numerador (US+Comunidade)]),"0.0%"),
+			6,FORMAT(DIVIDE([HTS_TST Numerador Comunidade],[HTS_TST Numerador (US+Comunidade)]),"0.0%"),
+			7,FORMAT(DIVIDE([HTS_TST HIV+ identificados Comunidade],[HTS_TST Numerador (US+Comunidade)]),"0.0%"),
+			
+			9,FORMAT(DIVIDE([Caso Indice US],[HTS_TST Numerador (US+Comunidade)]),"0.0%"),
+			10,FORMAT(DIVIDE([BS e Triagem],[HTS_TST Numerador (US+Comunidade)]),"0.0%"),
+			11,FORMAT(DIVIDE([Clinica TB],[HTS_TST Numerador (US+Comunidade)]),"0.0%"),
+			12,FORMAT(DIVIDE([Enfermearia],[HTS_TST Numerador (US+Comunidade)]),"0.0%"),
+			13,FORMAT(DIVIDE([UATS],[HTS_TST Numerador (US+Comunidade)]),"0.0%"),
+			14,FORMAT(DIVIDE([PTV (1ª CPN)],[HTS_TST Numerador (US+Comunidade)]),"0.0%"),
+			15,FORMAT(DIVIDE([Post ANC1],[HTS_TST Numerador (US+Comunidade)]),"0.0%"),
+			16,FORMAT(DIVIDE([Pediatria],[HTS_TST Numerador (US+Comunidade)]),"0.0%"),
+			17,FORMAT(DIVIDE([Outros pontos de atip],[HTS_TST Numerador (US+Comunidade)]),"0.0%"),
+			18,FORMAT(DIVIDE([DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM" Tested],[HTS_TST Numerador (US+Comunidade)]),"0.0%"),
+			19,FORMAT(DIVIDE([DQ_ATSC-ACT:Resultado_Teste_HIV-"OSM" Tested],[HTS_TST Numerador (US+Comunidade)]),"0.0%"),
+			
+			21,FORMAT(DIVIDE([Caso Indice US Pos],[HTS_TST HIV+ Identificados (US+Comunidade)]),"0.0%"),
+			22,FORMAT(DIVIDE([BS e Triagem Pos],[HTS_TST HIV+ Identificados (US+Comunidade)]),"0.0%"),
+			23,FORMAT(DIVIDE([Clinica TB Pos],[HTS_TST HIV+ Identificados (US+Comunidade)]),"0.0%"),
+			24,FORMAT(DIVIDE([Enfermearia Pos],[HTS_TST HIV+ Identificados (US+Comunidade)]),"0.0%"),
+			25,FORMAT(DIVIDE([UATS Pos],[HTS_TST HIV+ Identificados (US+Comunidade)]),"0.0%"),
+			26,FORMAT(DIVIDE([PTV (1ª CPN) Post],[HTS_TST HIV+ Identificados (US+Comunidade)]),"0.0%"),
+			27,FORMAT(DIVIDE([Post ANC1 Post],[HTS_TST HIV+ Identificados (US+Comunidade)]),"0.0%"),
+			28,FORMAT(DIVIDE([Pediatria Pos],[HTS_TST HIV+ Identificados (US+Comunidade)]),"0.0%"),
+			29,FORMAT(DIVIDE([Outros pontos de atip Pos],[HTS_TST HIV+ Identificados (US+Comunidade)]),"0.0%"),
+			30,FORMAT(DIVIDE([DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM" Positive],[HTS_TST HIV+ Identificados (US+Comunidade)]),"0.0%"),
+			31,FORMAT(DIVIDE([DQ_ATSC-ACT:Resultado_Teste_HIV-"OSM" Positive],[HTS_TST HIV+ Identificados (US+Comunidade)]),"0.0%"),
+			33,"N/A",
+			34,"N/A",
+			36,FORMAT(DIVIDE([HTS_TST HIV+ Identificados (US+Comunidade)],[HTS_TST Numerador (US+Comunidade)]),"0.0%"), 
+			37,FORMAT(DIVIDE([Tx_New],[HTS_TST HIV+ Identificados (US+Comunidade)]),"0.0%"),
+			39,FORMAT(1,"0.0%"),
+			40,FORMAT(DIVIDE([PMTCT_STAT(Numerator): pmtct_stat_num],[PMTCT_STAT (Denominator): pmtct_stat_den]),"0.0%"),
+			42,FORMAT(DIVIDE([PMTCT_STAT (Denominator): pmtct_stat_den],[PMTCT_STAT(Numerator): pmtct_stat_num]),"0.0%"),
+			43,FORMAT(DIVIDE([PMTCT_STAT(Numerator): PMTCT_STAT_POS],[PMTCT_STAT(Numerator): pmtct_stat_num]),"0.0%"),
+			44,FORMAT(DIVIDE([PMTCT_ART: pmtct_art_num],[PMTCT_STAT(Numerator): PMTCT_STAT_POS]),"0.0%"),
+			45,FORMAT(DIVIDE([PMTCT_EID-0-2 months: pmtct_eid_0_2_test]+[PMTCT_EID-2-9 months: pmtct_eid_2_9_test]+[PMTCT_EID-9_12 months: pmtct_eid_9_12_test],[PMTCT_STAT(Numerator): PMTCT_STAT_POS]),"0.0%"),
+			46,FORMAT(DIVIDE([PMTCT_EID-0-2 months: pmtct_eid_0_2_test],[PMTCT_EID-0-2 months: pmtct_eid_0_2_test]+[PMTCT_EID-2-9 months: pmtct_eid_2_9_test]+[PMTCT_EID-9_12 months: pmtct_eid_9_12_test]),"0.0%"),
+			47,FORMAT(DIVIDE([PMTCT_EID-2-9 months: pmtct_eid_2_9_test],[PMTCT_EID-0-2 months: pmtct_eid_0_2_test]+[PMTCT_EID-2-9 months: pmtct_eid_2_9_test]+[PMTCT_EID-9_12 months: pmtct_eid_9_12_test]),"0.0%"),
+			48,FORMAT(DIVIDE([PMTCT_EID-9_12 months: pmtct_eid_9_12_test],[PMTCT_EID-0-2 months: pmtct_eid_0_2_test]+[PMTCT_EID-2-9 months: pmtct_eid_2_9_test]+[PMTCT_EID-9_12 months: pmtct_eid_9_12_test]),"0.0%"),
+			52,FORMAT(DIVIDE([CPN: parceiros presentes],[PMTCT_STAT (Denominator): pmtct_stat_den]),"0.0%"),
+			53,FORMAT(DIVIDE([CPN: Parceiros Testados],[CPN: parceiros presentes]),"0.0%"),
+			54,FORMAT(DIVIDE([CPN: Resultados de teste de parceiros HIV+ de mulheres grávidas],[CPN: Parceiros Testados]),"0.0%"),
+			56,FORMAT(DIVIDE([CPN: Parceiros novos inícios (seroconcordantes)],[CPN: Parceiros Testados]),"0.0%"),
+			57,FORMAT(DIVIDE([CPN: Parceiros de mulheres grávidas prévias HIV+ na CPN],[CPN: Parceiros Testados]),"0.0%"),
+			59,FORMAT(DIVIDE([ML Seroestado desconhecido],[ML Seroestado desconhecido]),"0.0%"),
+			60,FORMAT(DIVIDE([Total de ML testadas],[ML Seroestado desconhecido]),"0.0%"),
+			61,FORMAT(DIVIDE([ML testadas HIV+],[Total de ML testadas]),"0.0%"),
+			64,FORMAT(DIVIDE([PMTCT_FO_hivinfected],[ANUAL_PMTCT_FO: PMTCT_FO_den]),"0.0%"),
+			65,FORMAT(DIVIDE([PMTCT_FO_hivuninfected],[ANUAL_PMTCT_FO: PMTCT_FO_den]),"0.0%"),
+			66,FORMAT(DIVIDE([PMTCT_FO_hivfsu],[ANUAL_PMTCT_FO: PMTCT_FO_den]),"0.0%"),
+			67,FORMAT(DIVIDE([ANUAL_PMTCT_FO: PMTCT_FO_died],[ANUAL_PMTCT_FO: PMTCT_FO_den]),"0.0%"),
+			69,FORMAT(DIVIDE([Tx_New],[HTS_TST HIV+ Identificados (US+Comunidade)]),"0.0%"),//[THomens]+[TMulheres]+[TCriancas],
+			70,FORMAT(DIVIDE([TCriancas],[THomens]+[TMulheres]+[TCriancas]),"0.0%"),
+			71,FORMAT(DIVIDE([THomens],[THomens]+[TMulheres]+[TCriancas]),"0.0%"),
+			72,FORMAT(DIVIDE([TMulheres],[THomens]+[TMulheres]+[TCriancas]),"0.0%"),
+			73,FORMAT(DIVIDE([Tx_new 15-24],[THomens]+[TMulheres]+[TCriancas]),"0.0%"),
+			77,FORMAT(DIVIDE([Tx_Curr_Crianças],[TX_CURR]),"0.0%"),
+			79,FORMAT(DIVIDE([Tx_Curr_Adolescentes],[TX_CURR]),"0.0%"),
+			76,FORMAT(DIVIDE([NET_NEW (US)],[Prev_TX_CURR]),"0.0%"),
+			77,FORMAT(DIVIDE([Tx_Curr_Crianças],[TX_CURR]),"0.0%"),
+			78,FORMAT(DIVIDE([NET_NEW (US) Ped],[Prev_Tx_Curr_Crianças]),"0.0%"),
+			79,FORMAT(DIVIDE([Tx_Curr_Adolescentes],[TX_CURR]),"0.0%"),
+			80,FORMAT(DIVIDE([NET_NEW (US) Adolescentes],[Prev_Tx_Curr_Adolescentes]),"0.0%"),
+			82,FORMAT([% Grávidas e Lactantes1],"0.0%"),
+			83,FORMAT([% Adultos(>= 15 anos) não MGL1_],"0.0%"),
+			84,FORMAT([% Crianças(0-14 anos1)],"0.0%"),
+			85,FORMAT([% Grávidas e Lactantes-4meses],"0.0%"),
+			86,FORMAT([% Adultos(>= 15 anos) não MGL-4meses],"0.0%"),
+			87,FORMAT([% Crianças(0-14 anos)-4meses],"0.0%"),
+			88,FORMAT([% retencao12],"0.0%"),
+			89,FORMAT([% retencao14],"0.0%"),
+			90,FORMAT([% retencao13],"0.0%"),
+			92,FORMAT(DIVIDE([DSD_Total],[MDS_D1: Elegíveis a MDS para Pacientes]),"0.0%"),
+			93,FORMAT(DIVIDE([GAACs],[MDS_D1: Elegíveis a MDS para Pacientes]),"0.0%"),
+			94,FORMAT(DIVIDE([FR],[MDS_D1: Elegíveis a MDS para Pacientes]),"0.0%"),
+			95,FORMAT(DIVIDE([Dispensa Trimestral],[MDS_D1: Elegíveis a MDS para Pacientes]),"0.0%"),
+			96,FORMAT(DIVIDE([Dispensa Semestral: Total],[MDS_D1: Elegíveis a MDS para Pacientes]),"0.0%"),
+			97,FORMAT(DIVIDE([Extensão de Horario: Total],[MDS_D1: Elegíveis a MDS para Pacientes]),"0.0%"),
+			98,FORMAT(DIVIDE([Dispensa Comunitaria pelo Provedor: Total],[MDS_D1: Elegíveis a MDS para Pacientes]),"0.0%"),
+			99,FORMAT(DIVIDE([Dispensa Comunitaria Pelo APE: Total],[MDS_D1: Elegíveis a MDS para Pacientes]),"0.0%"),
+			100,FORMAT(DIVIDE([Clinica Movel: Total],[MDS_D1: Elegíveis a MDS para Pacientes]),"0.0%"),
+			101,FORMAT(DIVIDE([Brigadas Moveis: Total],[MDS_D1: Elegíveis a MDS para Pacientes]),"0.0%"),
+			102,FORMAT(DIVIDE([Farmacia Privada: Total],[MDS_D1: Elegíveis a MDS para Pacientes]),"0.0%"),
+			104,FORMAT(DIVIDE([TX_ML],[Prev_TX_CURR]),"0.0%"),
+			105,FORMAT(DIVIDE([TX_ML_15-24],[Prev_TX_CURR]),"0.0%"),
+			106,FORMAT(DIVIDE([TX_ML_ND_Crianças],[Prev_TX_CURR]),"0.0%"),
+			109,FORMAT(DIVIDE([Adultos(> = 15anos)não MGL],[Adultos(> = 15anos)não MGL]+[PGrávidaselactantes]+[Crianças(0-14anos)]),"0.0%"),
+			110,FORMAT(DIVIDE([PGrávidaselactantes],[Adultos(> = 15anos)não MGL]+[PGrávidaselactantes]+[Crianças(0-14anos)]),"0.0%"),
+			111,FORMAT(DIVIDE([Crianças(0-14anos)],[Adultos(> = 15anos)não MGL]+[PGrávidaselactantes]+[Crianças(0-14anos)]),"0.0%"),
+			113,FORMAT([TX_PVLS: Cobertura Viral],"0.0%"),
+			114,FORMAT([TX_PVLS: Cobertura Viral Adultos],"0.0%"),
+			115,FORMAT([TX_PVLS_N: Cobertura de carga de MG],"0.0%"),
+			116,FORMAT([TX_PVLS: Cobertura Viral Crianças],"0.0%"),
+			117,FORMAT([TX_PVLS: Supressão Viral],"0.0%"),
+			118,FORMAT([TX_PVLS: Supressão Viral Adoslescentes (15-24)],"0.0%"),
+			119,FORMAT([TX_PVLS: Supressão Viral Adultos],"0.0%"),
+			120,FORMAT([TX_PVLS: Supressão Viral Homens],"0.0%"),
+			121,FORMAT([TX_PVLS: Supressão Viral Crianças],"0.0%"),
+			122,FORMAT([TX_PVLS: Supressão Viral Mulheres Grávidas],"0.0%"),
+			124,"N/A",
+			125,"N/A",
+			126,FORMAT([TX_CURR: % Candidate TPT],"0.0%"),
+			127,FORMAT([TX_CURR with % TPT Completion],"0.0%"),
+			128,FORMAT([TX_CURR with % TPT in last 7 month],"0.0%"),
+			129,"N/A",
+			130,"N/A",
+			131,"N/A",
+			132,"N/A",
+			134,"N/A",
+			135,FORMAT(DIVIDE([TX_TB (Denominator): Number],[TX_CURR]),"0.0%"),
+			136,FORMAT(DIVIDE([TX_TB (Denominator): Number-Positive],[TX_TB (Denominator): Number]),"0.0%"),
+			137,FORMAT(DIVIDE([TX_TB (Numerator): Number],[TX_TB (Denominator): Number-Positive]),"0.0%"),
+			139,FORMAT(DIVIDE([TB_STAT (D)],[TB_STAT (D)]),"0.0%"),
+			140,FORMAT(DIVIDE([TB_STAT_NUM],[TB_STAT (D)]),"0.0%"),
+			141,FORMAT(DIVIDE([TB_STAT: Entrada no Sector TB],[TB_STAT_NUM]),"0.0%"),
+			142,FORMAT(DIVIDE([TB_ART],[TB_STAT: Entrada no Sector TB]),"0.0%"),
+			144,FORMAT(DIVIDE([Casos_VBG_identificados_historico],[Casos_VBG_identificados_historico]),"0.0%"),
+			145,FORMAT(DIVIDE([VGB: Cuidados_Violação-Total_Casos_Violencia_Sexual_Identificados],[Casos_VBG_identificados_historico]),"0.0%"),
+			146,FORMAT(DIVIDE([VGB_Total_de_casos_de_violencia_fisica],[Casos_VBG_identificados_historico]),"0.0%"),
+			147,FORMAT(DIVIDE([VGB_Total_de_casos_de_violencia_psicologica],[Casos_VBG_identificados_historico]),"0.0%"),
+			
+			149,FORMAT(DIVIDE([VGB: Cuidados_Violação-Total_Casos_Violencia_Sexual_Identificados],[VGB: Cuidados_Violação-Total_Casos_Violencia_Sexual_Identificados]),"0.0%"),
+			150,FORMAT(DIVIDE([VGB_Total_Violência_psicológica_e_fisica],[VGB_Total_de_casos_de_violencia_fisica]+[VGB_Total_de_casos_de_violencia_psicologica]),"0.0%"),
+			151,FORMAT(DIVIDE([VBG_dentro_de_casa],[Casos_VBG_identificados_historico]),"0.0%"),
+			152,FORMAT(DIVIDE([VBG_pelo_parceiro_íntimo],[Casos_VBG_identificados_historico]),"0.0%"),
+			153,"N/A",
+			154,FORMAT(DIVIDE([VGB_Violência_física_e_psicológica_ referidos_da_polícia]+[VGB_Violência_sexual_referidos_da_polícia],[Casos_VBG_identificados_historico]),"0.0%"),
+			155,FORMAT(DIVIDE([Referidos para policia],[Casos_VBG_identificados_historico]),"0.0%"),
+			156,FORMAT(DIVIDE([VGB_Chegada <ou igual 72 horas],[Casos_VBG_identificados_historico]),"0.0%"),
+			157,FORMAT(DIVIDE([VGB_Chegada >72 horas a 120 horas],[Casos_VBG_identificados_historico]),"0.0%"),
+			158,FORMAT(DIVIDE([VGB_Chegada >120 horas],[Casos_VBG_identificados_historico]),"0.0%"),
+			159,FORMAT(DIVIDE([VGB_Seroestado conhecido],[VGB: Cuidados_Violação-Total_Casos_Violencia_Sexual_Identificados]),"0.0%"),
+			160,FORMAT(DIVIDE([VGB_Testados],[VGB_Seroestado conhecido]),"0.0%"),
+			161,FORMAT(DIVIDE([VBG_Testados_Positivos],[VGB_Testados]),"0.0%"),
+			162,"N/A",
+			163,FORMAT(DIVIDE([VGB_Inicio_PPE],[VGB_Elegível_PPE]),"0.0%"),
+			164,"N/A",
+			165,FORMAT(DIVIDE([VGB_Referidos_para_Serviços_TARV],[VBG_Testados_Positivos]),"0.0%"),
+			166,FORMAT(DIVIDE([VGB_Iinscritos_STARV],[VGB_Referidos_para_Serviços_TARV]),"0.0%"),
+			167,"N/A",
+			168,FORMAT(DIVIDE([VGB_Inscritos_serviço_PrEP],[VGB_Referidos_para_Serviços_PrEP]),"0.0%"),
+			169,"N/A",
+			170,FORMAT(DIVIDE([VBG_2023_Coorte_Número_de_pacientes_que_terminaram_PPE_ate_ao_final_do_mes_corrente],[VBG_2023_Coorte_Número_de_pacientes_que_iniciaram_PPE_no_mês_anterior]),"0.0%"),
+			171,"N/A",
+			172,FORMAT(DIVIDE([VBG_2023_Coorte_Número_de_pacientes_que_sofreram_seroconversao],[VBG_2023_Coorte_Numero_de_vitimas_HIV_negativas_(HIV_negativo_menos_de_3M_e_testado_negativo)]),"0.0%"),
+			
+			174,"N/A",
+			175,"N/A",
+			176,FORMAT(DIVIDE([CCU - Número de pacientes que tiveram 1 rastreio no período],[CCU - Cervical Cancer screen  (on ART + lost follow up)]),"0.0%"),
+			177,FORMAT(DIVIDE([CCU - Número de pacientes que tiveram 2 rastreio no período],[CCU - Cervical Cancer screen  (on ART + lost follow up)]),"0.0%"),
+			178,FORMAT(DIVIDE([CCU - Número de mulheres que tiveram 3 ou mais rastreio no período],[CCU - Cervical Cancer screen  (on ART + lost follow up)]),"0.0%"),
+			179,FORMAT(DIVIDE([CCU - Cervical Cancer screen  - patient lost follow up],[CCU - Cervical Cancer screen  (on ART + lost follow up)]),"0.0%"),
+			180,"N/A",
+			181,FORMAT(DIVIDE([CXCA_SCRN Numerator],[SM__CXCA: Tx_Curr >=15_Anos_F]),"0.0%"),
+			
+			
+			189,"N/A",
+			190,FORMAT(DIVIDE([Encaminhados_para_Visita_Preventiva],[Pacientes_elegiveis_para_visita_Preventiva]),"0.0%"),
+			191,FORMAT(DIVIDE([Pacientes_Encontrados],[Encaminhados_para_Visita_Preventiva]),"0.0%"),
+			
+			193,"N/A",
+			194,FORMAT(DIVIDE([Encaminhados_para_ reintegração_(Buscas)],[Pacientes_elegiveis_para_visita_de_reintegração]),"0.0%"),
+			195,FORMAT(DIVIDE([Pacientes_Encontrados_Buscas],[Encaminhados_para_ reintegração_(Buscas)]),"0.0%"),
+			196,FORMAT(DIVIDE([Pacientes_retornados],[Pacientes_Encontrados_Buscas]),"0.0%"),
+			
+			198,FORMAT(DIVIDE([Motivos_Chamadas_Não atendeu],([Encaminhados_para_ reintegração_(Buscas)]-[Pacientes_Encontrados_Buscas])),"0.0%"),
+			199,FORMAT(DIVIDE([Motivos_Chamadas_Incontactável],([Encaminhados_para_ reintegração_(Buscas)]-[Pacientes_Encontrados_Buscas])),"0.0%"),
+			200,FORMAT(DIVIDE([Motivos_Chamadas_Numero de Telefone Errado],([Encaminhados_para_ reintegração_(Buscas)]-[Pacientes_Encontrados_Buscas])),"0.0%"),
+			
+			202,FORMAT(DIVIDE([Motivos_Cartões_Viajou],([Encaminhados_para_ reintegração_(Buscas)]-[Pacientes_Encontrados_Buscas])),"0.0%"),
+			203,FORMAT(DIVIDE([Motivos_Cartões_Óbito],([Encaminhados_para_ reintegração_(Buscas)]-[Pacientes_Encontrados_Buscas])),"0.0%"),
+			204,FORMAT(DIVIDE([Motivos_Cartões_Endereço Errado],([Encaminhados_para_ reintegração_(Buscas)]-[Pacientes_Encontrados_Buscas])),"0.0%"),
+			205,FORMAT(DIVIDE([Motivos_Cartões_Mudou de Endereço],([Encaminhados_para_ reintegração_(Buscas)]-[Pacientes_Encontrados_Buscas])),"0.0%"),
+			206,FORMAT(DIVIDE([Motivos_Cartões_Outro],([Encaminhados_para_ reintegração_(Buscas)]-[Pacientes_Encontrados_Buscas])),"0.0%"),
+			
+			208,FORMAT(DIVIDE([RG: Crianças e adolescentes 8 - 14 anos activos em TARV com RD  Total (T)],([RG: Crianças e adolescentes 8 - 14 anos activos em TARV com RD  Total (T)]+[RG: Crianças e adolescentes 8 - 14 anos activos em TARV com RD em branco]+[RG: Crianças e adolescentes 8 - 14 anos activos em TARV com RD Parcial (P)]+[RG: Crianças e adolescentes 8 - 14 anos activos em TARV sem RD (N)])),"0.0%"),
+			209,FORMAT(DIVIDE([RG: Crianças e adolescentes 8 - 14 anos activos em TARV com RD em branco],([RG: Crianças e adolescentes 8 - 14 anos activos em TARV com RD  Total (T)]+[RG: Crianças e adolescentes 8 - 14 anos activos em TARV com RD em branco]+[RG: Crianças e adolescentes 8 - 14 anos activos em TARV com RD Parcial (P)]+[RG: Crianças e adolescentes 8 - 14 anos activos em TARV sem RD (N)])),"0.0%"),
+			210,FORMAT(DIVIDE([RG: Crianças e adolescentes 8 - 14 anos activos em TARV com RD Parcial (P)],([RG: Crianças e adolescentes 8 - 14 anos activos em TARV com RD  Total (T)]+[RG: Crianças e adolescentes 8 - 14 anos activos em TARV com RD em branco]+[RG: Crianças e adolescentes 8 - 14 anos activos em TARV com RD Parcial (P)]+[RG: Crianças e adolescentes 8 - 14 anos activos em TARV sem RD (N)])),"0.0%"),
+			211,FORMAT(DIVIDE([RG: Crianças e adolescentes 8 - 14 anos activos em TARV sem RD (N)],([RG: Crianças e adolescentes 8 - 14 anos activos em TARV com RD  Total (T)]+[RG: Crianças e adolescentes 8 - 14 anos activos em TARV com RD em branco]+[RG: Crianças e adolescentes 8 - 14 anos activos em TARV com RD Parcial (P)]+[RG: Crianças e adolescentes 8 - 14 anos activos em TARV sem RD (N)])),"0.0%"))
+			```
+		lineageTag: 84b17f2e-96e6-48a1-a307-e3e846cc3eb4
+
+	measure 'Alcance da Meta' = ```
+			CALCULATE( 
+			  SWITCH([Indicator_ID],
+			2,DIVIDE([HTS_TST Numerador (US+Comunidade)],[MENSAL_TARGET: HTS_Tested_HF+Community]),
+			3,DIVIDE([HTS_TST HIV+ Identificados (US+Comunidade)],[MENSAL_TARGET: HTS_Tested_HF_Community_Pos]),
+			4,DIVIDE([HTS_TST Numerador (US)],[MENSAL_TARGET: HTS_Tested_HF]),
+			5,DIVIDE([HTS_TST HIV+ identificados (US)],[MENSAL_TARGET: HTS_Tested_HF_Pos]),
+			6,DIVIDE([HTS_TST Numerador Comunidade], [Mensal_TARGET: HTS_Community]),
+			7,DIVIDE([HTS_TST HIV+ identificados Comunidade],[Mensal_TARGET: HTS_Community_pos]),
+			9,DIVIDE([Caso Indice US],DIVIDE([ANUAL_TARGET: HTS_Facility_Index],12)),
+			10,DIVIDE([BS e Triagem],DIVIDE([ANUAL_TARGET: HTS_Facility_Emergency],12)),
+			11,DIVIDE([Clinica TB],DIVIDE([ANUAL_TARGET: HTS_Facility_TB_Clinic],12)),
+			12,DIVIDE([Enfermearia],DIVIDE([ANUAL_TARGET: HTS_Facility_Inpatient],12)),
+			13,DIVIDE([UATS],DIVIDE([ANUAL_TARGET: HTS_Facility_VCT],12)),
+			14,DIVIDE([PTV (1ª CPN)],DIVIDE([ANUAL_TARGET: HTS_Facility_PMTCT_ANC1_Only],12)),
+			15,DIVIDE([Post ANC1],DIVIDE([ANUAL_TARGET: HTS_Facility_PMTCT_Post_ANC1],12)),
+			16,DIVIDE([Pediatria],DIVIDE([ANUAL_TARGET: HTS_Facility_Pediatric],12)),
+			17,DIVIDE([Outros pontos de atip],DIVIDE([ANUAL_TARGET: HTS_Facility_Other],12)),
+			18,DIVIDE([DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM" Tested],DIVIDE([ANUAL_TARGET: HTS_Community_other],12)),
+			19,DIVIDE([DQ_ATSC-ACT:Resultado_Teste_HIV-"OSM" Tested],DIVIDE([ANUAL_TARGET: HTS_Community_index],12)),
+			21,DIVIDE([Caso Indice US Pos],DIVIDE([ANUAL_TARGET: HTS_Facility_Emergency_pos],12)),
+			22,DIVIDE([BS e Triagem Pos],DIVIDE([ANUAL_TARGET: HTS_Facility_Inpatient_pos],12)),
+			23,DIVIDE([Clinica TB Pos],DIVIDE([ANUAL_TARGET: HTS_Facility_Other_pos],12)),
+			24,DIVIDE([Enfermearia Pos],DIVIDE([ANUAL_TARGET: HTS_Facility_Index_pos],12)),
+			25,DIVIDE([UATS Pos],DIVIDE([ANUAL_TARGET: HTS_Facility_Pediatric_pos],12)),
+			26,DIVIDE([PTV (1ª CPN) Post],DIVIDE([ANUAL_TARGET: HTS_Facility_PMTCT_ANC1_Only_pos],12)),
+			27,DIVIDE([Post ANC1 Post],DIVIDE([ANUAL_TARGET: HTS_Facility_PMTCT_Post_ANC1_pos],12)),
+			28,DIVIDE([Pediatria Pos],DIVIDE([ANUAL_TARGET: HTS_Facility_TB_Clinic_pos],12)),
+			29,DIVIDE([Outros pontos de atip Pos],DIVIDE([ANUAL_TARGET: HTS_Facility_VCT_pos],12)),
+			30,DIVIDE([DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM" Positive],DIVIDE([ANUAL_TARGET: HTS_Community_index_pos],12)),
+			31,DIVIDE([DQ_ATSC-ACT:Resultado_Teste_HIV-"OSM" Positive],DIVIDE([ANUAL_TARGET: HTS_Community_other_pos],12)),
+			33,DIVIDE([DQ_PrEP_NEW: Total],[TARGET:  PrEP_NEW]),
+			36,DIVIDE([HTS_TST HIV+ Identificados (US+Comunidade)],[MENSAL_TARGET: HTS_Tested_HF_Community_Pos]),
+			37,DIVIDE([Tx_New],DIVIDE([ANUAL_TARGET: TX_NEW],12)),
+			39,DIVIDE([PMTCT_STAT (Denominator): pmtct_stat_den],[Meta Mensal:  PMTCT_STAT_D]),
+			40,DIVIDE([PMTCT_STAT(Numerator): pmtct_stat_num],[Meta_mensal:  PMTCT_STAT_N]),
+			42,DIVIDE([PMTCT_STAT (Denominator): pmtct_stat_den],[Meta_mensal: 1ª PCR]),
+			43,DIVIDE([PMTCT_STAT(Numerator): PMTCT_STAT_POS],[Meta_mensal:  MG_HIV+]),
+			44,DIVIDE([PMTCT_ART: pmtct_art_num],[Meta_mensal: MG_HIV+_TARV]),
+			69,DIVIDE([THomens]+[TMulheres]+[TCriancas],DIVIDE([ANUAL_TARGET: TX_NEW],12)),	
+			70,DIVIDE([TCriancas],[ANUAL_TARGET: TX_NEW_Children RoundUp]),	
+			71,DIVIDE([THomens],DIVIDE([ANUAL_TARGET: TX_NEW_Males_Adult]+[ANUAL_TARGET: TX_NEW_Males_Children],12)),	
+			72,DIVIDE([TMulheres],DIVIDE([ANUAL_TARGET: TX_NEW_Females_Adult]+[ANUAL_TARGET: TX_NEW_Females_Children],12)),
+			//73,DIVIDE([Tx_new 15-24],[Tx_new 15-24]),
+			75,DIVIDE([TX_CURR],DIVIDE([ANUAL_TARGET: TX_CURR],12)),
+			77,DIVIDE([Tx_Curr_Crianças],DIVIDE([ANUAL_TARGET: TX_CURR_Children RoundUp],12)),
+			108,DIVIDE([Adultos(> = 15anos)não MGL]+[PGrávidaselactantes]+[Crianças(0-14anos)],DIVIDE([ANUAL_TARGET: TX_PVLS_D],12)),
+			117,DIVIDE([TX_PVLS_D (Age/Sex) (Monthly): Denominador],DIVIDE([ANUAL_TARGET: TX_PVLS_N],12)),
+			124,DIVIDE([TPI],[Meta TPT_Mensal]),
+			134,DIVIDE([TX_CURR],DIVIDE([ANUAL_TARGET: TX_TB],12)),
+			136,DIVIDE([TX_TB (Denominator): Number-Positive],DIVIDE([ANUAL_TARGET: TX_TB_POS],12)),
+			139,DIVIDE([TB_STAT (D)],[DATIM TARGET: TB_STAT_D]),
+			144,DIVIDE([Casos_VBG_identificados_historico],[MENSAL_TARGET: GBV]),
+			145,DIVIDE([VGB: Cuidados_Violação-Total_Casos_Violencia_Sexual_Identificados],[GBV_Sexual Violence]),
+			181,DIVIDE([CXCA_SCRN Numerator],DIVIDE([ANUAL_TARGET: CXCA_SCRN_N],12))),
+			FILTER(
+			    ALL('Date'),
+			    'Date'[Last months]=TRUE()
+			  )
+			)
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 32fc2367-91be-46bd-96c1-f443ba1a2da9
+
+	measure Absoluto =
+			SWITCH([Indicator_ID],
+			2,[HTS_TST Numerador (US+Comunidade)],
+			3,[HTS_TST HIV+ Identificados (US+Comunidade)],
+			4,[HTS_TST Numerador (US)],
+			5,[HTS_TST HIV+ identificados (US)],
+			6,[HTS_TST Numerador Comunidade],
+			7,[HTS_TST HIV+ identificados Comunidade],
+			
+			9,[Caso Indice US],
+			10,[BS e Triagem],
+			11,[Clinica TB],
+			12,[Enfermearia],
+			13,[UATS],
+			14,[PTV (1ª CPN)],
+			15,[Post ANC1],
+			16,[Pediatria],
+			17,[Outros pontos de atip],
+			18,[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM" Tested],
+			19,[DQ_ATSC-ACT:Resultado_Teste_HIV-"OSM" Tested],
+			
+			21,[Caso Indice US Pos],
+			22,[BS e Triagem Pos],
+			23,[Clinica TB Pos],
+			24,[Enfermearia Pos],
+			25,[UATS Pos],
+			26,[PTV (1ª CPN) Post],
+			27,[Post ANC1 Post],
+			28,[Pediatria Pos],
+			29,[Outros pontos de atip Pos],
+			30,[DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM" Positive],
+			31,[DQ_ATSC-ACT:Resultado_Teste_HIV-"OSM" Positive],
+			33,[DQ_PrEP_NEW: Total],
+			34,[PrEP_CT Age/Sex],
+			
+			36,[HTS_TST HIV+ Identificados (US+Comunidade)],
+			37,[Tx_New],
+			
+			39,[PMTCT_STAT (Denominator): pmtct_stat_den],
+			40,[PMTCT_STAT(Numerator): pmtct_stat_num],
+			
+			42,[(C1) Primeira testagem na CPN],
+			43,[PMTCT_STAT(Numerator): PMTCT_STAT_POS],
+			44,[PMTCT_ART: pmtct_art_num],
+			45,[PMTCT_EID-0-2 months: pmtct_eid_0_2_test]+[PMTCT_EID-2-9 months: pmtct_eid_2_9_test]+[PMTCT_EID-9_12 months: pmtct_eid_9_12_test],
+			46,[PMTCT_HEI_POS-Infante_Age-0-2 months: pmtct_eid_0_2_pos],
+			47,[PMTCT_HEI_POS-Infante_Age-2-9 months: pmtct_eid_2-9_pos],
+			48,[PMTCT_HEI_POS-Infante_Age-9-12 months: pmtct_eid_9_12_pos],
+			49,[PMTCT_HEI_POS-Infante_Age-0-2 months: pmtct_eid_0_2_pos]+[PMTCT_HEI_POS-Infante_Age-2-9 months: pmtct_eid_2-9_pos]+[PMTCT_HEI_POS-Infante_Age-9-12 months: pmtct_eid_9_12_pos],
+			
+			
+			52,[CPN: parceiros presentes],
+			53,[CPN: Parceiros Testados],
+			54,[CPN: Resultados de teste de parceiros HIV+ de mulheres grávidas],
+			
+			56,[CPN: Parceiros novos inícios (seroconcordantes)],
+			57,[CPN: Parceiros de mulheres grávidas prévias HIV+ na CPN],
+			
+			59,[ML Seroestado desconhecido],
+			60,[Total de ML testadas],
+			61,[ML testadas HIV+],
+			
+			63,[ANUAL_PMTCT_FO: PMTCT_FO_den],
+			64,[PMTCT_FO_hivinfected],
+			65,[PMTCT_FO_hivuninfected],
+			66,[PMTCT_FO_hivfsu],
+			67,[ANUAL_PMTCT_FO: PMTCT_FO_died],
+			
+			69,[THomens]+[TMulheres]+[TCriancas],
+			70,[TCriancas],
+			71,[THomens],
+			72,[TMulheres],
+			73,[Tx_new 15-24],
+			75,[TX_CURR],
+			76,[NET_NEW (US)],
+			77,[Tx_Curr_Crianças],
+			78,[NET_NEW (US) Ped],
+			79,[Tx_Curr_Adolescentes],
+			80,[NET_NEW (US) Adolescentes],
+			/*82,FORMAT([% Grávidas e Lactantes1],"0.0%"),
+			83,FORMAT([% Adultos(>= 15 anos) não MGL1_],"0.0%"),
+			84,FORMAT([% Crianças(0-14 anos1)],"0.0%"),
+			85,FORMAT([% Grávidas e Lactantes-4meses],"0.0%"),
+			86,FORMAT([% Adultos(>= 15 anos) não MGL-4meses],"0.0%"),
+			87,FORMAT([% Crianças(0-14 anos)-4meses],"0.0%"),
+			88,FORMAT([% retencao12],"0.0%"),
+			89,FORMAT([% retencao14],"0.0%"),
+			90,FORMAT([% retencao13],"0.0%"),*/
+			92,[DSD_Total],
+			93,[GAACs],
+			94,[FR],
+			95,[Dispensa Trimestral],
+			96,[Dispensa Semestral: Total],
+			97,[Extensão de Horario: Total],
+			98,[Dispensa Comunitaria pelo Provedor: Total],
+			99,[Dispensa Comunitaria Pelo APE: Total],
+			100,[Clinica Movel: Total],
+			101,[Brigadas Moveis: Total],
+			102,[Farmacia Privada: Total],
+			104,[TX_ML],
+			105,[TX_ML_15-24],
+			106,[TX_ML_ND_Crianças],
+			108,[Adultos(> = 15anos)não MGL]+[PGrávidaselactantes]+[Crianças(0-14anos)],
+			109,[Adultos(> = 15anos)não MGL],
+			110,[PGrávidaselactantes],
+			111,[Crianças(0-14anos)],
+			/*113,FORMAT([TX_PVLS: Cobertura Viral],"0.0%"),
+			114,FORMAT([TX_PVLS: Cobertura Viral Adultos],"0.0%"),
+			115,FORMAT([TX_PVLS_N: Cobertura de carga de MG],"0.0%"),
+			116,FORMAT([TX_PVLS: Cobertura Viral Crianças],"0.0%"),
+			117,FORMAT([TX_PVLS: Supressão Viral],"0.0%"),
+			118,FORMAT([TX_PVLS: Supressão Viral Adoslescentes (15-24)],"0.0%"),
+			119,FORMAT([TX_PVLS: Supressão Viral Adultos],"0.0%"),
+			120,FORMAT([TX_PVLS: Supressão Viral Homens],"0.0%"),
+			121,FORMAT([TX_PVLS: Supressão Viral Crianças],"0.0%"),
+			122,FORMAT([TX_PVLS: Supressão Viral Mulheres Grávidas],"0.0%"),*/
+			
+			//117,[TX_PVLS_D (Age/Sex) (Monthly): Denominador],
+			//118,[TX_PVLS_N_15-24],
+			//119,[TX_PVLS_D (Age/Sex) (Monthly): Adultos],
+			//120,CALCULATE([TX_PVLS_N (Age/Sex) (Monthly): Numerador],FILTER('Cascata de Sexo','Cascata de Sexo'[Cascata de Sexo]="Masculino")),
+			////121,[TX_PVLS_D (Age/Sex) (Monthly): Criancas],
+			//122,[TX_PVLS_D (Age/Sex) (Monthly): Pregnant],
+			124,[TPI],
+			125,[TX_CURR],
+			126,[TX_CURR: Candidate TPT],
+			127,[TX_CURR with TPT Completion],
+			128,[TX_CURR with TPT in last 7 months],
+			129,[TX_CURR: Ineligible TPT],
+			130,[TX_CURR without TPT Completion with Positive TB Screening],
+			131,[Cumulativo Pacientes que iniciaram TPT],
+			132,[TB_PREV (Coluna BG) Fim de TPI],
+			134,[TX_CURR],
+			135,[TX_TB (Denominator): Number],
+			136,[TX_TB (Denominator): Number-Positive],
+			137,[TX_TB (Numerator): Number],
+			139,[TB_STAT (D)],
+			140,[TB_STAT_NUM],
+			141,[TB_STAT: Entrada no Sector TB],
+			142,[TB_ART],
+			144,[Casos_VBG_identificados_historico],
+			145,[VGB: Cuidados_Violação-Total_Casos_Violencia_Sexual_Identificados],
+			146,[VGB_Total_de_casos_de_violencia_fisica],
+			147,[VGB_Total_de_casos_de_violencia_psicologica],
+			
+			149,[VGB: Cuidados_Violação-Total_Casos_Violencia_Sexual_Identificados],
+			150,[VGB_Total_Violência_psicológica_e_fisica],
+			151,[VBG_dentro_de_casa],
+			152,[VBG_pelo_parceiro_íntimo],
+			153,[VBG_devido_ revelação_diagnostica],
+			154,[VGB_Violência_física_e_psicológica_ referidos_da_polícia]+[VGB_Violência_sexual_referidos_da_polícia],
+			155,[Referidos para policia],
+			156,[VGB_Chegada <ou igual 72 horas],
+			157,[VGB_Chegada >72 horas a 120 horas],
+			158,[VGB_Chegada >120 horas],
+			159,[VGB_Seroestado conhecido],
+			160,[VGB_Testados],
+			161,[VBG_Testados_Positivos],
+			162,[VGB_Elegível_PPE],
+			163,[VGB_Inicio_PPE],
+			164,[VGB_Contracepção_emergência],
+			165,[VGB_Referidos_para_Serviços_TARV],
+			166,[VGB_Iinscritos_STARV],
+			167,[VGB_Referidos_para_Serviços_PrEP],
+			168,[VGB_Inscritos_serviço_PrEP],
+			169,[VBG_2023_Coorte_Número_de_pacientes_que_iniciaram_PPE_no_mês_anterior],
+			170,[VBG_2023_Coorte_Número_de_pacientes_que_terminaram_PPE_ate_ao_final_do_mes_corrente],
+			171,[VBG_2023_Coorte_Numero_de_vitimas_HIV_negativas_(HIV_negativo_menos_de_3M_e_testado_negativo)],
+			172,[VBG_2023_Coorte_Número_de_pacientes_que_sofreram_seroconversao],
+			
+			174,[CCU - Formulários com resultado da VIA em branco],
+			175,[CCU - Cervical Cancer screen  (on ART + lost follow up)],
+			176,[CCU - Número de pacientes que tiveram 1 rastreio no período],
+			177,[CCU - Número de pacientes que tiveram 2 rastreio no período],
+			178,[CCU - Número de mulheres que tiveram 3 ou mais rastreio no período],
+			179,[CCU - Cervical Cancer screen  - patient lost follow up],
+			180,[SM__CXCA: Tx_Curr >=15_Anos_F],
+			181,[CXCA_SCRN Numerator],
+			
+			184,[SM_CACUM: VIA positivo e lesão < 75% S1FY22],
+			185,[CACUM_M-VIA-POS: >=75%+_Lesão],
+			
+			
+			189,[Pacientes_elegiveis_para_visita_Preventiva],
+			190,[Encaminhados_para_Visita_Preventiva],
+			191,[Pacientes_Encontrados],
+			
+			193,[Pacientes_elegiveis_para_visita_de_reintegração],
+			194,[Encaminhados_para_ reintegração_(Buscas)],
+			195,[Pacientes_Encontrados_Buscas],
+			196,[Pacientes_retornados],
+			
+			198,[Motivos_Chamadas_Não atendeu],
+			199,[Motivos_Chamadas_Incontactável],
+			200,[Motivos_Chamadas_Numero de Telefone Errado],
+			
+			202,[Motivos_Cartões_Viajou],
+			203,[Motivos_Cartões_Óbito],
+			204,[Motivos_Cartões_Endereço Errado],
+			205,[Motivos_Cartões_Mudou de Endereço],
+			206,[Motivos_Cartões_Outro],
+			
+			208,[RG: Crianças e adolescentes 8 - 14 anos activos em TARV com RD  Total (T)],
+			209,[RG: Crianças e adolescentes 8 - 14 anos activos em TARV com RD em branco],
+			210,[RG: Crianças e adolescentes 8 - 14 anos activos em TARV com RD Parcial (P)],
+			211,[RG: Crianças e adolescentes 8 - 14 anos activos em TARV sem RD (N)])
+		formatString: 0
+		lineageTag: 4d856f99-44ca-42d9-9ddf-4ac08972f838
+
+	measure Absoluto_Tendency =
+			
+			VAR Absoluto_Previous = CALCULATE([Absoluto],PREVIOUSMONTH ( 'Date'[Date] ))
+			return DIVIDE(([Absoluto]- Absoluto_Previous),Absoluto_Previous)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 5bb01a0c-5d04-46ae-b83b-71936d8678e7
+
+	measure ProporcaoCV =
+			SWITCH([Indicator_ID],
+			82,FORMAT([% Grávidas e Lactantes1],"0.0%"),
+			83,FORMAT([% Adultos(>= 15 anos) não MGL1_],"0.0%"),
+			84,FORMAT([% Crianças(0-14 anos1)],"0.0%"),
+			85,FORMAT([% Grávidas e Lactantes-4meses],"0.0%"),
+			86,FORMAT([% Adultos(>= 15 anos) não MGL-4meses],"0.0%"),
+			87,FORMAT([% Crianças(0-14 anos)-4meses],"0.0%"),
+			88,FORMAT([% retencao12],"0.0%"),
+			89,FORMAT([% retencao14],"0.0%"),
+			90,FORMAT([% retencao13],"0.0%"),
+			113,FORMAT([TX_PVLS: Cobertura Viral],"0.0%"),
+			114,FORMAT([TX_PVLS: Cobertura Viral Adultos],"0.0%"),
+			115,FORMAT([TX_PVLS_N: Cobertura de carga de MG],"0.0%"),
+			116,FORMAT([TX_PVLS: Cobertura Viral Crianças],"0.0%"),
+			117,FORMAT([TX_PVLS: Supressão Viral],"0.0%"),
+			118,FORMAT([TX_PVLS: Supressão Viral Adoslescentes (15-24)],"0.0%"),
+			119,FORMAT([TX_PVLS: Supressão Viral Adultos],"0.0%"),
+			120,FORMAT([TX_PVLS: Supressão Viral Homens],"0.0%"),
+			121,FORMAT([TX_PVLS: Supressão Viral Crianças],"0.0%"),
+			122,FORMAT([TX_PVLS: Supressão Viral Mulheres Grávidas],"0.0%"))
+		lineageTag: 9f1dd835-ea30-4478-8b9c-68a571f81204
+
+	measure ResultadoAcumulado =
+			
+			VAR AcumuladoComTXCURR = CALCULATE(
+			  [Absoluto]
+			  )
+			VAR AcumuladoSemTXCURR = CALCULATE(
+			  [Absoluto],
+			  FILTER(
+			    ALL('Date'),
+			    'Date'[Last months] = TRUE()
+			  )
+			)
+			RETURN IF(VersionControl[Indicator_ID] IN {75,76,77,78,79,80,92,93,94,95,96,97,98,99,100,101,102,126} , AcumuladoSemTXCURR, AcumuladoComTXCURR)
+		formatString: 0
+		lineageTag: 2393144b-1d1d-4717-aa3a-d26cd79629f8
+
+	measure Meta_Annual = [Meta]*12
+		formatString: 0
+		lineageTag: 5844e3f1-4bf0-4521-9a87-d032711a41b2
+
+	measure 'Alcance Meta-Anual' = DIVIDE([ResultadoAcumulado],[Meta_Annual],"")
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: bb1db3f8-c4e5-4a27-8a5b-38876f9414f4
+
+	measure 'Alcance da Meta teste' = ```
+			CALCULATE( 
+			  SWITCH([Indicator_ID],
+			2,DIVIDE([HTS_TST Numerador (US+Comunidade)],[MENSAL_TARGET: HTS_Tested_HF+Community]),
+			3,DIVIDE([HTS_TST HIV+ Identificados (US+Comunidade)],[MENSAL_TARGET: HTS_Tested_HF_Community_Pos]),
+			4,DIVIDE([HTS_TST Numerador (US)],[MENSAL_TARGET: HTS_Tested_HF]),
+			5,DIVIDE([HTS_TST HIV+ identificados (US)],[MENSAL_TARGET: HTS_Tested_HF_Pos]),
+			6,DIVIDE([HTS_TST Numerador Comunidade], [Mensal_TARGET: HTS_Community]),
+			7,DIVIDE([HTS_TST HIV+ identificados Comunidade],[Mensal_TARGET: HTS_Community_pos]),
+			9,DIVIDE([Caso Indice US],DIVIDE([ANUAL_TARGET: HTS_Facility_Index],12)),
+			10,DIVIDE([BS e Triagem],DIVIDE([ANUAL_TARGET: HTS_Facility_Emergency],12)),
+			11,DIVIDE([Clinica TB],DIVIDE([ANUAL_TARGET: HTS_Facility_TB_Clinic],12)),
+			12,DIVIDE([Enfermearia],DIVIDE([ANUAL_TARGET: HTS_Facility_Inpatient],12)),
+			13,DIVIDE([UATS],DIVIDE([ANUAL_TARGET: HTS_Facility_VCT],12)),
+			14,DIVIDE([PTV (1ª CPN)],DIVIDE([ANUAL_TARGET: HTS_Facility_PMTCT_ANC1_Only],12)),
+			15,DIVIDE([Post ANC1],DIVIDE([ANUAL_TARGET: HTS_Facility_PMTCT_Post_ANC1],12)),
+			16,DIVIDE([Pediatria],DIVIDE([ANUAL_TARGET: HTS_Facility_Pediatric],12)),
+			17,DIVIDE([Outros pontos de atip],DIVIDE([ANUAL_TARGET: HTS_Facility_Other],12)),
+			18,DIVIDE([DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM" Tested],DIVIDE([ANUAL_TARGET: HTS_Community_other],12)),
+			19,DIVIDE([DQ_ATSC-ACT:Resultado_Teste_HIV-"OSM" Tested],DIVIDE([ANUAL_TARGET: HTS_Community_index],12)),
+			21,DIVIDE([Caso Indice US Pos],DIVIDE([ANUAL_TARGET: HTS_Facility_Emergency_pos],12)),
+			22,DIVIDE([BS e Triagem Pos],DIVIDE([ANUAL_TARGET: HTS_Facility_Inpatient_pos],12)),
+			23,DIVIDE([Clinica TB Pos],DIVIDE([ANUAL_TARGET: HTS_Facility_Other_pos],12)),
+			24,DIVIDE([Enfermearia Pos],DIVIDE([ANUAL_TARGET: HTS_Facility_Index_pos],12)),
+			25,DIVIDE([UATS Pos],DIVIDE([ANUAL_TARGET: HTS_Facility_Pediatric_pos],12)),
+			26,DIVIDE([PTV (1ª CPN) Post],DIVIDE([ANUAL_TARGET: HTS_Facility_PMTCT_ANC1_Only_pos],12)),
+			27,DIVIDE([Post ANC1 Post],DIVIDE([ANUAL_TARGET: HTS_Facility_PMTCT_Post_ANC1_pos],12)),
+			28,DIVIDE([Pediatria Pos],DIVIDE([ANUAL_TARGET: HTS_Facility_TB_Clinic_pos],12)),
+			29,DIVIDE([Outros pontos de atip Pos],DIVIDE([ANUAL_TARGET: HTS_Facility_VCT_pos],12)),
+			30,DIVIDE([DQ_ATSC-ACT:Resultado_Teste_HIV-"ICM" Positive],DIVIDE([ANUAL_TARGET: HTS_Community_index_pos],12)),
+			31,DIVIDE([DQ_ATSC-ACT:Resultado_Teste_HIV-"OSM" Positive],DIVIDE([ANUAL_TARGET: HTS_Community_other_pos],12)),
+			33,DIVIDE([DQ_PrEP_NEW: Total],[TARGET:  PrEP_NEW]),
+			36,DIVIDE([HTS_TST HIV+ Identificados (US+Comunidade)],[MENSAL_TARGET: HTS_Tested_HF_Community_Pos]),
+			37,DIVIDE([Tx_New],DIVIDE([ANUAL_TARGET: TX_NEW],12)),
+			39,DIVIDE([PMTCT_STAT (Denominator): pmtct_stat_den],[Meta Mensal:  PMTCT_STAT_D]),
+			40,DIVIDE([PMTCT_STAT(Numerator): pmtct_stat_num],[Meta_mensal:  PMTCT_STAT_N]),
+			42,DIVIDE([PMTCT_STAT (Denominator): pmtct_stat_den],[Meta_mensal: 1ª PCR]),
+			43,DIVIDE([PMTCT_STAT(Numerator): PMTCT_STAT_POS],[Meta_mensal:  MG_HIV+]),
+			44,DIVIDE([PMTCT_ART: pmtct_art_num],[Meta_mensal: MG_HIV+_TARV]),
+			69,DIVIDE([THomens]+[TMulheres]+[TCriancas],DIVIDE([ANUAL_TARGET: TX_NEW],12)),	
+			70,DIVIDE([TCriancas],[ANUAL_TARGET: TX_NEW_Children RoundUp]),	
+			71,DIVIDE([THomens],DIVIDE([ANUAL_TARGET: TX_NEW_Males_Adult]+[ANUAL_TARGET: TX_NEW_Males_Children],12)),	
+			72,DIVIDE([TMulheres],DIVIDE([ANUAL_TARGET: TX_NEW_Females_Adult]+[ANUAL_TARGET: TX_NEW_Females_Children],12)),
+			//73,DIVIDE([Tx_new 15-24],[Tx_new 15-24]),
+			75,DIVIDE([TX_CURR],DIVIDE([ANUAL_TARGET: TX_CURR],12)),
+			77,DIVIDE([Tx_Curr_Crianças],DIVIDE([ANUAL_TARGET: TX_CURR_Children RoundUp],12)),
+			108,DIVIDE([Adultos(> = 15anos)não MGL]+[PGrávidaselactantes]+[Crianças(0-14anos)],DIVIDE([ANUAL_TARGET: TX_PVLS_D],12)),
+			117,DIVIDE([TX_PVLS_D (Age/Sex) (Monthly): Denominador],DIVIDE([ANUAL_TARGET: TX_PVLS_N],12)),
+			124,DIVIDE([TPI],[Meta TPT_Mensal]),
+			134,DIVIDE([TX_CURR],DIVIDE([ANUAL_TARGET: TX_TB],12)),
+			136,DIVIDE([TX_TB (Denominator): Number-Positive],DIVIDE([ANUAL_TARGET: TX_TB_POS],12)),
+			139,DIVIDE([TB_STAT (D)],[DATIM TARGET: TB_STAT_D]),
+			144,DIVIDE([Casos_VBG_identificados_historico],[MENSAL_TARGET: GBV]),
+			145,DIVIDE([VGB: Cuidados_Violação-Total_Casos_Violencia_Sexual_Identificados],[GBV_Sexual Violence]),
+			181,DIVIDE([CXCA_SCRN Numerator],DIVIDE([ANUAL_TARGET: CXCA_SCRN_N],12))) 
+			)
+			```
+		lineageTag: 1076bc1f-4d1f-453a-a91d-112696f924c0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Variável
+		dataType: string
+		lineageTag: 578dd3de-163b-431c-8a2e-f7ec705ed3db
+		summarizeBy: none
+		sourceColumn: Variável
+		sortByColumn: Order
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Order
+		dataType: double
+		lineageTag: e231ee37-f08b-41d6-bbf0-a2ee85c591b2
+		summarizeBy: sum
+		sourceColumn: Order
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Indicador
+		dataType: string
+		lineageTag: db0bee70-820f-404d-bed4-3b1bb32d162d
+		summarizeBy: none
+		sourceColumn: Indicador
+		sortByColumn: ID
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID
+		dataType: int64
+		formatString: 0
+		lineageTag: ecd931c7-6d0a-430e-86fc-fac7981ecd9c
+		summarizeBy: count
+		sourceColumn: ID
+
+		annotation SummarizationSetBy = Automatic
+
+	partition VersionControl-838c6df8-ad3e-42db-8f27-7c1a06643f70 = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(Web.Contents("https://fghmz-my.sharepoint.com/personal/elcidio_tembe_fgh_org_mz/Documents/Controle.xlsx")),
+				    Sheet1_sheet = Source{[Item="Sheet1",Kind="Sheet"]}[Data],
+				    FilterNullAndWhitespace = each List.Select(_, each _ <> null and (not (_ is text) or Text.Trim(_) <> "")),
+				    #"Removed Bottom Rows" = Table.RemoveLastN(Sheet1_sheet, each try List.IsEmpty(List.Skip(FilterNullAndWhitespace(Record.FieldValues(_)), 1)) otherwise false),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Removed Bottom Rows", [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"ID", Int64.Type}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"Column1", "Secção"},{"Column2", "Order"}}),
+				    #"Filled Down" = Table.FillDown(#"Renamed Columns",{"Secção","Order"}),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Filled Down",{{"Secção", "Variável"}}),
+				    #"Cleaned Text" = Table.TransformColumns(#"Renamed Columns1",{{"Indicador", Text.Clean, type text}, {"Variável", Text.Clean, type text}}),
+				    #"Trimmed Text" = Table.TransformColumns(#"Cleaned Text",{{"Indicador", Text.Trim, type text}, {"Variável", Text.Trim, type text}}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Trimmed Text","VBG","Violência",Replacer.ReplaceText,{"Variável"}),
+				    #"Replaced Value1" = Table.ReplaceValue(#"Replaced Value","VBG","Violência",Replacer.ReplaceText,{"Indicador"}),
+				    #"Replaced Value2" = Table.ReplaceValue(#"Replaced Value1","Violência Baseada no Gênero","Violência ",Replacer.ReplaceText,{"Variável"})
+				in
+				    #"Replaced Value2"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

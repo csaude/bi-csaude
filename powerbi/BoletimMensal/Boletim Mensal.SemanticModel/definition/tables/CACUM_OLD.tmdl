@@ -1,0 +1,127 @@
+table CACUM_OLD
+	lineageTag: 42f42a1b-5ab6-40fd-b668-6147aa925e84
+
+	measure Termoablacao = SUM(CACUM_OLD[CACUM # MG+ VIA+ fizeram Termoablação])
+		formatString: 0
+		lineageTag: c51a717b-5e77-409f-abf3-280d9f5871ad
+
+	measure VIA-POS = SUM(CACUM_OLD[CACUM_M-VIA-POS: >=75%+_Lesão])
+		formatString: 0
+		lineageTag: 9bf59db1-7a94-41c6-b110-279693d72a12
+
+	measure VIA-POS<75 = SUM(CACUM_OLD[SM_CACUM: VIA positivo e lesão < 75% S1FY22])
+		formatString: 0
+		lineageTag: ad834026-d4f6-4a2d-9cf0-4920fe988c3e
+
+	measure Total_Leep = SUM(CACUM_OLD[SM_CACUM_M-VIA-POS: Total Leep])
+		formatString: 0
+		lineageTag: 015e56b8-9f45-4887-a548-dc294dfe2227
+
+	measure VIA-POS_Crioterapia = SUM(CACUM_OLD[SM_CACUM_M-VIA-POS-Fizeram-Crioterapia])
+		formatString: 0
+		lineageTag: 97551616-8eba-4c08-ad6c-f4979e1268ee
+
+	measure '% Desvio  Termoablacao' = DIVIDE([CACUM # MG+ VIA+ fizeram Termoablação_MP]-CACUM_OLD[Termoablacao],CACUM_OLD[Termoablacao],"")
+		formatString: 0%;-0%;0%
+		lineageTag: ab775ffa-4a4e-4d8c-af10-8a23f69dd515
+
+	measure '% Desvio Leep' = DIVIDE([SM_CACUM_M-VIA-POS: Total Leep]-[Total_Leep],[Total_Leep],"")
+		formatString: 0%;-0%;0%
+		lineageTag: 593cfbcd-4048-4a72-a183-dcac226f8bd1
+
+	measure '% Desvio Crioterapia' = DIVIDE([SM_CACUM_M-VIA-POS-Fizeram-Crioterapia]-[VIA-POS_Crioterapia], [VIA-POS_Crioterapia],"")
+		formatString: 0%;-0%;0%
+		lineageTag: d68b855c-011e-4d62-9847-315bcbb1b041
+
+	measure 'Rastreio VIA+_Old' = [VIA-POS]+[VIA-POS<75]
+		formatString: 0
+		lineageTag: 328a8c63-1b9c-4402-bd7b-9011b11d18d7
+
+	measure '% Desvio Rastreio' = DIVIDE([Rastreio VIA+_Current]-[Rastreio VIA+_Old],[Rastreio VIA+_Old],"")
+		formatString: 0%;-0%;0%
+		lineageTag: aaafa31c-0709-4ff2-af00-6b8c9620bc90
+
+	measure '% Desvio_<_75%' = DIVIDE([SM_CACUM: VIA positivo e lesão < 75% S1FY22_MP]-[VIA-POS<75],[VIA-POS<75],"")
+		formatString: 0%;-0%;0%
+		lineageTag: c2c0b5e2-4187-4288-9b02-ce82a03dfa31
+
+	measure '% Desvio via_>_75%' = DIVIDE([CACUM_M-VIA-POS: >=75%+_Lesão_MP]-[VIA-POS],[VIA-POS],"")
+		formatString: 0%;-0%;0%
+		lineageTag: 591b1a18-f795-4322-8823-a12251d00b13
+
+	column 'Org Unit Id'
+		dataType: string
+		lineageTag: 4db6c0b7-7817-4fd6-a404-ca35443e8227
+		summarizeBy: none
+		sourceColumn: Org Unit Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		dataType: int64
+		formatString: 0
+		lineageTag: 19ab988f-edc2-4fa6-88c8-5ed6d4563c39
+		summarizeBy: sum
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CACUM # MG+ VIA+ fizeram Termoablação'
+		dataType: int64
+		formatString: 0
+		lineageTag: 00582010-a936-4ab5-81a1-f652d207a8a6
+		summarizeBy: sum
+		sourceColumn: CACUM # MG+ VIA+ fizeram Termoablação
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CACUM_M-VIA-POS: >=75%+_Lesão'
+		dataType: int64
+		formatString: 0
+		lineageTag: 73df8e88-7015-478a-bddd-1f311473f35a
+		summarizeBy: sum
+		sourceColumn: CACUM_M-VIA-POS: >=75%+_Lesão
+
+		annotation SummarizationSetBy = Automatic
+
+	column SM_CACUM_M-VIA-POS-Fizeram-Crioterapia
+		dataType: int64
+		formatString: 0
+		lineageTag: 42df864a-a048-4117-9724-7f3c6e268565
+		summarizeBy: sum
+		sourceColumn: SM_CACUM_M-VIA-POS-Fizeram-Crioterapia
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'SM_CACUM_M-VIA-POS: Total Leep'
+		dataType: int64
+		formatString: 0
+		lineageTag: 930e0f5a-bb44-4742-8d1b-de10be10f665
+		summarizeBy: sum
+		sourceColumn: SM_CACUM_M-VIA-POS: Total Leep
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'SM_CACUM: VIA positivo e lesão < 75% S1FY22'
+		dataType: int64
+		formatString: 0
+		lineageTag: 28c44057-fab5-4ee7-860e-73370655f2bf
+		summarizeBy: sum
+		sourceColumn: SM_CACUM: VIA positivo e lesão < 75% S1FY22
+
+		annotation SummarizationSetBy = Automatic
+
+	partition CACUM_OLD = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents("https://fghmz-my.sharepoint.com/personal/elcidio_tembe_fgh_org_mz/Documents/CACUM_OLD.csv"),[Delimiter=",", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Month", Int64.Type}, {"CACUM # MG+ VIA+ fizeram Termoablação", Int64.Type}, {"CACUM_M-VIA-POS: >=75%+_Lesão", Int64.Type}, {"SM_CACUM_M-VIA-POS-Fizeram-Crioterapia", Int64.Type}, {"SM_CACUM: VIA positivo e lesão < 75% S1FY22", Int64.Type}, {"SM_CACUM_M-VIA-POS: Total Leep", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

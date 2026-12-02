@@ -1,0 +1,2089 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
+  "displayName": "Bkm0",
+  "name": "f619ef0b1007044c0916",
+  "options": {
+    "targetVisualNames": []
+  },
+  "explorationState": {
+    "version": "1.3",
+    "activeSection": "ReportSection42c1dbf4d356014a4ca8",
+    "filters": {
+      "byName": {
+        "Filter890f2dbd0c90a1de8629": {
+          "name": "Filter890f2dbd0c90a1de8629",
+          "type": "Categorical",
+          "expression": {
+            "HierarchyLevel": {
+              "Expression": {
+                "Hierarchy": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Organisation Units"
+                    }
+                  },
+                  "Hierarchy": "Country Hierarchy"
+                }
+              },
+              "Level": "Distrito"
+            }
+          },
+          "howCreated": 1,
+          "cachedDisplayNames": [
+            {
+              "id": {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Organisation Units"
+                          }
+                        },
+                        "Property": "Distrito"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "null"
+                      }
+                    }
+                  }
+                }
+              },
+              "displayName": "(Blank)"
+            },
+            {
+              "id": {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Organisation Units"
+                          }
+                        },
+                        "Property": "Distrito"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Geradores'"
+                      }
+                    }
+                  }
+                }
+              },
+              "displayName": "Geradores"
+            },
+            {
+              "id": {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Organisation Units"
+                          }
+                        },
+                        "Property": "Distrito"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Maputo'"
+                      }
+                    }
+                  }
+                }
+              },
+              "displayName": "Maputo"
+            },
+            {
+              "id": {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Organisation Units"
+                          }
+                        },
+                        "Property": "Distrito"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Motas'"
+                      }
+                    }
+                  }
+                }
+              },
+              "displayName": "Motas"
+            },
+            {
+              "id": {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Organisation Units"
+                          }
+                        },
+                        "Property": "Distrito"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Processo de Alojamento'"
+                      }
+                    }
+                  }
+                }
+              },
+              "displayName": "Processo de Alojamento"
+            },
+            {
+              "id": {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Organisation Units"
+                          }
+                        },
+                        "Property": "Distrito"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Zambézia'"
+                      }
+                    }
+                  }
+                }
+              },
+              "displayName": "Zambézia"
+            }
+          ]
+        }
+      },
+      "byExpr": [
+        {
+          "name": "Filter7e610741c39031231d86",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "Date_Table"
+                }
+              },
+              "Property": "Trimestre"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "Filter882652b6c086d67b8ed1",
+          "type": "Categorical",
+          "expression": {
+            "HierarchyLevel": {
+              "Expression": {
+                "Hierarchy": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Organisation Units"
+                    }
+                  },
+                  "Hierarchy": "Country Hierarchy"
+                }
+              },
+              "Level": "US"
+            }
+          },
+          "howCreated": 1,
+          "cachedDisplayNames": [
+            {
+              "id": {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Organisation Units"
+                          }
+                        },
+                        "Property": "US"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "null"
+                      }
+                    }
+                  }
+                }
+              },
+              "displayName": "(Blank)"
+            }
+          ]
+        }
+      ]
+    },
+    "sections": {
+      "ReportSection42c1dbf4d356014a4ca8": {
+        "filters": {
+          "byExpr": [
+            {
+              "name": "Filter77abf5f89c2e408a65b2",
+              "type": "Categorical",
+              "expression": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Organisation Units"
+                        }
+                      },
+                      "Hierarchy": "Country Hierarchy"
+                    }
+                  },
+                  "Level": "Distrito"
+                }
+              },
+              "howCreated": 1,
+              "cachedDisplayNames": [
+                {
+                  "id": {
+                    "scopeId": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "Organisation Units"
+                              }
+                            },
+                            "Property": "Distrito"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'Luabo'"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "displayName": "Luabo"
+                }
+              ]
+            }
+          ]
+        },
+        "visualContainers": {
+          "840c038859e08b00606a": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "bdb707b679ad5bba509e",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim_QUPID"
+                        }
+                      },
+                      "Property": "Programa"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "c041b50315081d823bca",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim_QUPID"
+                        }
+                      },
+                      "Property": "Nome do Elemento de Dados"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "35f681082e22d607b9fa",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QUPID_US_Link"
+                        }
+                      },
+                      "Property": "conjunto de opções"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "SmartFilterBySQLBI1458262140625",
+              "objects": {}
+            }
+          },
+          "ef2204f107eaa68e3947": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "d4167979d5ffc9c8ec54",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Filters_COP23"
+                        }
+                      },
+                      "Property": "US_Group"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "general": [
+                    {
+                      "properties": {
+                        "filter": {
+                          "filter": {
+                            "Version": 2,
+                            "From": [
+                              {
+                                "Name": "f",
+                                "Entity": "Filters_COP23",
+                                "Type": 0
+                              }
+                            ],
+                            "Where": [
+                              {
+                                "Condition": {
+                                  "In": {
+                                    "Expressions": [
+                                      {
+                                        "Column": {
+                                          "Expression": {
+                                            "SourceRef": {
+                                              "Source": "f"
+                                            }
+                                          },
+                                          "Property": "US_Group"
+                                        }
+                                      }
+                                    ],
+                                    "Values": [
+                                      [
+                                        {
+                                          "Literal": {
+                                            "Value": "'C-Saúde'"
+                                          }
+                                        }
+                                      ]
+                                    ]
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Basic'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "selection": [
+                    {
+                      "properties": {
+                        "strictSingleSelect": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "false"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Filters_COP23"
+                        }
+                      },
+                      "Property": "US_Group"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "1a367bce00e5b777e688": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "551c9efe0d8dbf42e552",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Filters_COP23"
+                        }
+                      },
+                      "Property": "COP"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "general": [
+                    {
+                      "properties": {
+                        "filter": {
+                          "filter": {
+                            "Version": 2,
+                            "From": [
+                              {
+                                "Name": "f",
+                                "Entity": "Filters_COP23",
+                                "Type": 0
+                              }
+                            ],
+                            "Where": [
+                              {
+                                "Condition": {
+                                  "In": {
+                                    "Expressions": [
+                                      {
+                                        "Column": {
+                                          "Expression": {
+                                            "SourceRef": {
+                                              "Source": "f"
+                                            }
+                                          },
+                                          "Property": "COP"
+                                        }
+                                      }
+                                    ],
+                                    "Values": [
+                                      [
+                                        {
+                                          "Literal": {
+                                            "Value": "'US apoiadas no COP23Y2'"
+                                          }
+                                        }
+                                      ]
+                                    ]
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "selection": [
+                    {
+                      "properties": {
+                        "strictSingleSelect": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "false"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Filters_COP23"
+                        }
+                      },
+                      "Property": "COP"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "8003fbeef32ae960850d": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "Filterc347361122f34e87545d",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "Crianças(0-14 anos_)"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                {
+                  "name": "Filter113d37b44a2d7835440c",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "Adultos(>= 15 anos) não MGL_"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                {
+                  "name": "Filterf0a45939dead15dd26e4",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "GrávidasLactantes_"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                {
+                  "name": "Filter9609204ef80f213ec165",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "TX_PVLS_N: Cobertura de carga de MG"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "16c93abc2912062050a2",
+                  "type": "Categorical",
+                  "expression": {
+                    "HierarchyLevel": {
+                      "Expression": {
+                        "Hierarchy": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Organisation Units"
+                            }
+                          },
+                          "Hierarchy": "Country Hierarchy"
+                        }
+                      },
+                      "Level": "Distrito"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "decef8ffb4577ac19821",
+                  "type": "Categorical",
+                  "expression": {
+                    "HierarchyLevel": {
+                      "Expression": {
+                        "Hierarchy": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Organisation Units"
+                            }
+                          },
+                          "Hierarchy": "Country Hierarchy"
+                        }
+                      },
+                      "Level": "US"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "2fa1ccd6534db866b793",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "TX_PVLS: Cobertura Viral"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "90ee7930fb277f6577d2",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "TX_PVLS: Cobertura Viral Adultos"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "f9cb8660efecb34b1e51",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "TX_PVLS: Cobertura Viral Crianças"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "0a44df350ac0f944fde8",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Date"
+                        }
+                      },
+                      "Property": "Mês/Ano"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "a51c8bbf041d497c8154",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "TX_PVLS_D (Age/Sex) (Monthly): Denominador"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "c4d5b98a514b55cb1803",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "Prev_Tx_Curr-6 Month"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "656c61c847ad19c62f3e",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "TX_PVLS_D (Age/Sex) (Monthly): Adultos"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "3ab4b8f2043fc9bb44d0",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "Prev_Tx_Curr >=15 Anos - 6 Month"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "c934064a1a0cf35f7c99",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "TX_PVLS_D (Age/Sex) (Monthly): Criancas"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "115a878861291a2a3176",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "Prev_Tx_Curr < 15 Anos - 6 Month"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "f56e5ba448e7525e9208",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "TX_PVLS_D (Age/Sex) (Monthly): Pregnant"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "f581c809446ae092d26a",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "DenominadorCV_12months"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "pivotTable",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "TX_PVLS: Cobertura Viral Adultos"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Rows": [
+                  {
+                    "HierarchyLevel": {
+                      "Expression": {
+                        "Hierarchy": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Organisation Units"
+                            }
+                          },
+                          "Hierarchy": "Country Hierarchy"
+                        }
+                      },
+                      "Level": "Distrito"
+                    }
+                  },
+                  {
+                    "HierarchyLevel": {
+                      "Expression": {
+                        "Hierarchy": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Organisation Units"
+                            }
+                          },
+                          "Hierarchy": "Country Hierarchy"
+                        }
+                      },
+                      "Level": "US"
+                    }
+                  }
+                ],
+                "Columns": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Date"
+                        }
+                      },
+                      "Property": "Mês/Ano"
+                    }
+                  }
+                ]
+              },
+              "expansionStates": [
+                {
+                  "roles": [
+                    "Rows"
+                  ],
+                  "levels": [
+                    {
+                      "queryRefs": [
+                        "Organisation Units.Country Hierarchy.Distrito"
+                      ],
+                      "isPinned": true
+                    },
+                    {
+                      "queryRefs": [
+                        "Organisation Units.Country Hierarchy.US"
+                      ],
+                      "isCollapsed": true,
+                      "isPinned": true
+                    }
+                  ],
+                  "root": {
+                    "identityValues": null
+                  }
+                }
+              ]
+            }
+          },
+          "fa800aae040479214f4a": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "4bf9d0cc15163eb5bb45",
+                  "type": "Categorical",
+                  "expression": {
+                    "HierarchyLevel": {
+                      "Expression": {
+                        "Hierarchy": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Organisation Units"
+                            }
+                          },
+                          "Hierarchy": "Country Hierarchy"
+                        }
+                      },
+                      "Level": "Distrito"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "8373d4d47b36f637c02e",
+                  "type": "Categorical",
+                  "expression": {
+                    "HierarchyLevel": {
+                      "Expression": {
+                        "Hierarchy": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Organisation Units"
+                            }
+                          },
+                          "Hierarchy": "Country Hierarchy"
+                        }
+                      },
+                      "Level": "US"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "25b10b90dee4e4e18da8",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "Adultos(> = 15anos)não MGL"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "6818a51533552a7b34e4",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "PGrávidaselactantes"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "6e8fa1f7a9cdc202b85d",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "Crianças(0-14anos)"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "acbe67bfe208696013be",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Date"
+                        }
+                      },
+                      "Property": "Mês/Ano"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "pivotTable",
+              "objects": {},
+              "activeProjections": {
+                "Rows": [
+                  {
+                    "HierarchyLevel": {
+                      "Expression": {
+                        "Hierarchy": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Organisation Units"
+                            }
+                          },
+                          "Hierarchy": "Country Hierarchy"
+                        }
+                      },
+                      "Level": "Distrito"
+                    }
+                  }
+                ],
+                "Columns": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Date"
+                        }
+                      },
+                      "Property": "Mês/Ano"
+                    }
+                  }
+                ]
+              },
+              "expansionStates": [
+                {
+                  "roles": [
+                    "Rows"
+                  ],
+                  "levels": [
+                    {
+                      "queryRefs": [
+                        "Organisation Units.Country Hierarchy.Distrito"
+                      ],
+                      "isCollapsed": true,
+                      "identityKeys": [
+                        {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "Organisation Units"
+                              }
+                            },
+                            "Property": "Distrito"
+                          }
+                        }
+                      ],
+                      "isPinned": true
+                    },
+                    {
+                      "queryRefs": [
+                        "Organisation Units.Country Hierarchy.US"
+                      ],
+                      "isCollapsed": true,
+                      "isPinned": true
+                    }
+                  ],
+                  "root": {
+                    "identityValues": null
+                  }
+                }
+              ]
+            }
+          },
+          "15868fa01807e874b2e2": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "Filter8ef8d3cbf94ea8a2fe82",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Date"
+                        }
+                      },
+                      "Property": "Mês/Ano"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "Filterc347361122f34e87545d",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "Crianças(0-14 anos_)"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                {
+                  "name": "Filter113d37b44a2d7835440c",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "Adultos(>= 15 anos) não MGL_"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                {
+                  "name": "Filterf0a45939dead15dd26e4",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "GrávidasLactantes_"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                {
+                  "name": "Filter06763d67f670ad06fd4c",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "TX_PVLS: Cobertura Viral"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "Filter5864437609c2925db2b6",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "TX_PVLS: Cobertura Viral Adultos"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "Filter62b43fe2437d51bccbc1",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "TX_PVLS: Cobertura Viral Crianças"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "Filter9609204ef80f213ec165",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "TX_PVLS_N: Cobertura de carga de MG"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "c86c68be4b6c9285c3b7",
+                  "type": "Categorical",
+                  "expression": {
+                    "HierarchyLevel": {
+                      "Expression": {
+                        "Hierarchy": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Organisation Units"
+                            }
+                          },
+                          "Hierarchy": "Country Hierarchy"
+                        }
+                      },
+                      "Level": "Pais"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "4991d2d5a0eb44cb4b25",
+                  "type": "Categorical",
+                  "expression": {
+                    "HierarchyLevel": {
+                      "Expression": {
+                        "Hierarchy": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Organisation Units"
+                            }
+                          },
+                          "Hierarchy": "Country Hierarchy"
+                        }
+                      },
+                      "Level": "Província"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "74abaeec2b11f08256a8",
+                  "type": "Categorical",
+                  "expression": {
+                    "HierarchyLevel": {
+                      "Expression": {
+                        "Hierarchy": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Organisation Units"
+                            }
+                          },
+                          "Hierarchy": "Country Hierarchy"
+                        }
+                      },
+                      "Level": "Distrito"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "7b3e60c7b4c65b6ac347",
+                  "type": "Categorical",
+                  "expression": {
+                    "HierarchyLevel": {
+                      "Expression": {
+                        "Hierarchy": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Organisation Units"
+                            }
+                          },
+                          "Hierarchy": "Country Hierarchy"
+                        }
+                      },
+                      "Level": "US"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "lineChart",
+              "objects": {},
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Date"
+                        }
+                      },
+                      "Property": "Mês/Ano"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "630ca47cc085b1104100": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "Filter29c0669819d736cb8d0a",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Date"
+                        }
+                      },
+                      "Property": "Mês/Ano"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "Filter03423b06c6293f98c96a",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "Adultos(> = 15anos)não MGL"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "Filterd9919ca7181164d55164",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "PGrávidaselactantes"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "Filtere9a4103240d80a9808a5",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "Crianças(0-14anos)"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "1f1d2948b31751e8ef98",
+                  "type": "Categorical",
+                  "expression": {
+                    "HierarchyLevel": {
+                      "Expression": {
+                        "Hierarchy": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Organisation Units"
+                            }
+                          },
+                          "Hierarchy": "Country Hierarchy"
+                        }
+                      },
+                      "Level": "Pais"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "54d8776bce65d9a55c78",
+                  "type": "Categorical",
+                  "expression": {
+                    "HierarchyLevel": {
+                      "Expression": {
+                        "Hierarchy": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Organisation Units"
+                            }
+                          },
+                          "Hierarchy": "Country Hierarchy"
+                        }
+                      },
+                      "Level": "Província"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "733880d7d23c891b92a6",
+                  "type": "Categorical",
+                  "expression": {
+                    "HierarchyLevel": {
+                      "Expression": {
+                        "Hierarchy": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Organisation Units"
+                            }
+                          },
+                          "Hierarchy": "Country Hierarchy"
+                        }
+                      },
+                      "Level": "Distrito"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "e589bea8134716537904",
+                  "type": "Categorical",
+                  "expression": {
+                    "HierarchyLevel": {
+                      "Expression": {
+                        "Hierarchy": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Organisation Units"
+                            }
+                          },
+                          "Hierarchy": "Country Hierarchy"
+                        }
+                      },
+                      "Level": "US"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "columnChart",
+              "objects": {},
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Date"
+                        }
+                      },
+                      "Property": "Mês/Ano"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "6a20bf3106c69b04e02b": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "Filterc347361122f34e87545d",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "Crianças(0-14 anos_)"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                {
+                  "name": "Filter113d37b44a2d7835440c",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "Adultos(>= 15 anos) não MGL_"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                {
+                  "name": "Filterf0a45939dead15dd26e4",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "GrávidasLactantes_"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                {
+                  "name": "Filter06763d67f670ad06fd4c",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "TX_PVLS: Cobertura Viral"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                {
+                  "name": "Filter5864437609c2925db2b6",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "TX_PVLS: Cobertura Viral Adultos"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                {
+                  "name": "Filter62b43fe2437d51bccbc1",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "TX_PVLS: Cobertura Viral Crianças"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                {
+                  "name": "Filter9609204ef80f213ec165",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "TX_PVLS_N: Cobertura de carga de MG"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                {
+                  "name": "dbe55f144200a4511fee",
+                  "type": "Categorical",
+                  "expression": {
+                    "HierarchyLevel": {
+                      "Expression": {
+                        "Hierarchy": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Organisation Units"
+                            }
+                          },
+                          "Hierarchy": "Country Hierarchy"
+                        }
+                      },
+                      "Level": "Distrito"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "ba4f1f2f946396fa53af",
+                  "type": "Categorical",
+                  "expression": {
+                    "HierarchyLevel": {
+                      "Expression": {
+                        "Hierarchy": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Organisation Units"
+                            }
+                          },
+                          "Hierarchy": "Country Hierarchy"
+                        }
+                      },
+                      "Level": "US"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "cc66a6b3f6fe81e27704",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "TX_PVLS: Cobertura Viral LGO"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "f3b376fde7b6fa055be1",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "TX_PVLS: Cobertura Viral Adultos LGO"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "c81d65776e9b133c8841",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "TX_PVLS: Cobertura Viral Crianças LGO"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "337f4a8157179f16ed8d",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Date"
+                        }
+                      },
+                      "Property": "Mês/Ano"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "pivotTable",
+              "objects": {},
+              "activeProjections": {
+                "Rows": [
+                  {
+                    "HierarchyLevel": {
+                      "Expression": {
+                        "Hierarchy": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Organisation Units"
+                            }
+                          },
+                          "Hierarchy": "Country Hierarchy"
+                        }
+                      },
+                      "Level": "Distrito"
+                    }
+                  }
+                ],
+                "Columns": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Date"
+                        }
+                      },
+                      "Property": "Mês/Ano"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "a39dec604b06154cb305": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "Filter8ef8d3cbf94ea8a2fe82",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Date"
+                        }
+                      },
+                      "Property": "Mês/Ano"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "Filterc347361122f34e87545d",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "Crianças(0-14 anos_)"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                {
+                  "name": "Filter113d37b44a2d7835440c",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "Adultos(>= 15 anos) não MGL_"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                {
+                  "name": "Filterf0a45939dead15dd26e4",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "GrávidasLactantes_"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                {
+                  "name": "Filter06763d67f670ad06fd4c",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "TX_PVLS: Cobertura Viral"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                {
+                  "name": "Filter5864437609c2925db2b6",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "TX_PVLS: Cobertura Viral Adultos"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                {
+                  "name": "Filter62b43fe2437d51bccbc1",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "TX_PVLS: Cobertura Viral Crianças"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                {
+                  "name": "Filter9609204ef80f213ec165",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "TX_PVLS_N: Cobertura de carga de MG"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                {
+                  "name": "3cbdedc6c65a2e7721bf",
+                  "type": "Categorical",
+                  "expression": {
+                    "HierarchyLevel": {
+                      "Expression": {
+                        "Hierarchy": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Organisation Units"
+                            }
+                          },
+                          "Hierarchy": "Country Hierarchy"
+                        }
+                      },
+                      "Level": "Pais"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "e3f74947b91aebf8e804",
+                  "type": "Categorical",
+                  "expression": {
+                    "HierarchyLevel": {
+                      "Expression": {
+                        "Hierarchy": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Organisation Units"
+                            }
+                          },
+                          "Hierarchy": "Country Hierarchy"
+                        }
+                      },
+                      "Level": "Província"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "926e60c11be263ab2329",
+                  "type": "Categorical",
+                  "expression": {
+                    "HierarchyLevel": {
+                      "Expression": {
+                        "Hierarchy": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Organisation Units"
+                            }
+                          },
+                          "Hierarchy": "Country Hierarchy"
+                        }
+                      },
+                      "Level": "Distrito"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "d00bce838b7f9cb7dbea",
+                  "type": "Categorical",
+                  "expression": {
+                    "HierarchyLevel": {
+                      "Expression": {
+                        "Hierarchy": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Organisation Units"
+                            }
+                          },
+                          "Hierarchy": "Country Hierarchy"
+                        }
+                      },
+                      "Level": "US"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "2515eaa1475e2f052171",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "TX_PVLS: Cobertura Viral LGO"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "89a2c90cf43a2c002c47",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "TX_PVLS: Cobertura Viral Adultos LGO"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "7224fe28d68376547362",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "TX_PVLS: Cobertura Viral Crianças LGO"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "lineChart",
+              "objects": {},
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Date"
+                        }
+                      },
+                      "Property": "Mês/Ano"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "13dd285cc48b20454b0c": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "edaf15043986cd30a4a5": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          }
+        },
+        "visualContainerGroups": {
+          "3a4176e65d43572d0792": {
+            "isHidden": false
+          },
+          "430a50bbeec3d5936e79": {
+            "isHidden": true
+          }
+        }
+      }
+    },
+    "objects": {
+      "merge": {
+        "outspacePane": [
+          {
+            "properties": {
+              "expanded": {
+                "expr": {
+                  "Literal": {
+                    "Value": "false"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

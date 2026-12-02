@@ -1,0 +1,120 @@
+table Filters_COP23
+	lineageTag: 33164b48-f949-4a9e-b8a1-db826936b965
+
+	measure Monthly = SUM(Filters_COP23[Month])
+		formatString: 0
+		lineageTag: f8d4fd5c-b578-40c4-8cf2-65642fe79821
+
+	measure SelectMonth = SELECTEDVALUE(Filters_COP23[Month])
+		formatString: 0
+		lineageTag: aa40ecd7-7618-4324-8c9a-9ba0a09ab46e
+
+	column 'Org Unit Id'
+		dataType: string
+		lineageTag: f4c6b157-21b4-4141-a4da-ac5f2a784c07
+		summarizeBy: none
+		sourceColumn: Org Unit Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column US
+		dataType: string
+		lineageTag: 83fbb384-501d-415c-8e2e-a5649a9d461a
+		summarizeBy: none
+		sourceColumn: US
+
+		annotation SummarizationSetBy = Automatic
+
+	column AjudaSite
+		dataType: string
+		lineageTag: cfa3b216-29c5-4cdf-b75b-2a5ce774558f
+		summarizeBy: none
+		sourceColumn: AjudaSite
+
+		annotation SummarizationSetBy = Automatic
+
+	column Level
+		dataType: string
+		lineageTag: 9c40c1f2-beee-4bfb-95a0-3ef879c7da24
+		summarizeBy: none
+		sourceColumn: Level
+
+		annotation SummarizationSetBy = Automatic
+
+	column COP
+		dataType: string
+		lineageTag: a9fb0423-a166-4605-ad8e-5f4dad7545bd
+		summarizeBy: none
+		sourceColumn: COP
+
+		annotation SummarizationSetBy = Automatic
+
+	column US_Group
+		dataType: string
+		lineageTag: d77d70d3-1bc9-4015-b833-cc3326d0c480
+		summarizeBy: none
+		sourceColumn: US_Group
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		dataType: int64
+		formatString: 0
+		lineageTag: f468ebdc-176d-459f-bed2-236db2278287
+		summarizeBy: sum
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column COP_Month =
+			CALCULATE (SELECTEDVALUE(Filters_COP23[US_Group]),
+			    FILTER('Filters_COP23','Filters_COP23'[Month]=[Year Month Key])
+			)
+		lineageTag: 57faa52b-a3eb-4151-8fad-5a8bc3d59e64
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cond.Month'
+		dataType: int64
+		formatString: 0
+		lineageTag: e9aacdb3-28ad-4559-89ba-ed0ad531a727
+		summarizeBy: sum
+		sourceColumn: Cond.Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column Distrito
+		dataType: string
+		lineageTag: 76b839cd-6666-43be-80c9-c2217d42f840
+		summarizeBy: none
+		sourceColumn: Distrito
+
+		annotation SummarizationSetBy = Automatic
+
+	column COP_Period
+		dataType: string
+		lineageTag: 68f00dec-4e1b-43fb-bb70-e570ec0921de
+		summarizeBy: none
+		sourceColumn: COP_Period
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Filters_COP23 = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents("https://docs.google.com/spreadsheets/d/e/2PACX-1vQOhkP6KjSMwHqwMrmSt5M2q07y1VMUsjR4PDCSjUMitvdrQmn1C1l7FJCD9UJwlvBAFt1bxek40KeK/pub?gid=212680383&single=true&output=csv"), [Delimiter = ",", Columns = 10, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+				    #"Removed Columns1" = Table.RemoveColumns(Source,{"Column10"}),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Removed Columns1", [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Period", Int64.Type}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"Period", "Month"}}),
+				    #"Added Conditional Column" = Table.AddColumn(#"Renamed Columns", "Cond.Month", each if [Month] < 202310 then 202309 else if [Month] > 202409 then 202410 else 202310),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Added Conditional Column",{{"Cond.Month", Int64.Type}})
+				in
+				    #"Changed Type1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,100 @@
+table Dim_Gender
+	lineageTag: 581eaa5b-bcf5-4626-a5cf-c28b1173d1b9
+
+	column Gender
+		dataType: string
+		lineageTag: 78709455-25db-4f2a-b351-d2af3ed68792
+		summarizeBy: none
+		sourceColumn: Gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdGender
+		dataType: int64
+		formatString: 0
+		lineageTag: 96f51df3-c1b9-4732-a2af-a65b721c54cc
+		summarizeBy: none
+		sourceColumn: IdGender
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Gender = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents("https://docs.google.com/spreadsheets/d/e/2PACX-1vTAe1x7iHmw73zwknd7aKLNhAkJWFZeYwBgnXi0hrzZAbd6K4ppV_moVR-6EZYBmbwVZCBGsADx2pgF/pub?gid=303839817&single=true&output=csv"),[Delimiter=",", Columns=23, Encoding=1252, QuoteStyle=QuoteStyle.Csv]),
+				    #"Removed Top Rows" = Table.Skip(Source,1),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Removed Top Rows", [PromoteAllScalars=false]),
+				    #"Duplicated Column" = Table.DuplicateColumn(#"Promoted Headers", "Categoryoptioncombo Name", "Categoryoptioncombo Name - Copy"),
+				    #"Split Column by Delimiter" = Table.SplitColumn(#"Duplicated Column", "Categoryoptioncombo Name - Copy", Splitter.SplitTextByDelimiter(",", QuoteStyle.Csv), {"Categoryoptioncombo Name - Copy.1", "Categoryoptioncombo Name - Copy.2", "Categoryoptioncombo Name - Copy.3", "Categoryoptioncombo Name - Copy.4", "Categoryoptioncombo Name - Copy.5"}),
+				    #"Changed Type2" = Table.TransformColumnTypes(#"Split Column by Delimiter",{{"Categoryoptioncombo Name - Copy.1", type text}, {"Categoryoptioncombo Name - Copy.2", type text}, {"Categoryoptioncombo Name - Copy.3", type text}, {"Categoryoptioncombo Name - Copy.4", type text}, {"Categoryoptioncombo Name - Copy.5", type text}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type2",{{"Categoryoptioncombo Name - Copy.1", "Age"}}),
+				    #"Cleaned Text" = Table.TransformColumns(#"Renamed Columns",{{"Age", Text.Clean, type text}}),
+				    #"Trimmed Text" = Table.TransformColumns(#"Cleaned Text",{{"Age", Text.Trim, type text}}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Trimmed Text"," ","",Replacer.ReplaceText,{"Age"}),
+				    #"Filtered Rows" = Table.SelectRows(#"Replaced Value", each true),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Filtered Rows",{{"Categoryoptioncombo Name - Copy.2", "Gender"}}),
+				    #"Replaced Value1" = Table.ReplaceValue(#"Renamed Columns1",null,"N/D",Replacer.ReplaceValue,{"Gender"}),
+				    #"Renamed Columns2" = Table.RenameColumns(#"Replaced Value1",{{"Age", "AgeS"}}),
+				    #"Added Conditional Column" = Table.AddColumn(#"Renamed Columns2", "Age", each if [AgeS] = "1-4" then """1-4" else if [AgeS] = "10-14" then "10-14""" else if [AgeS] = "15-19" then "15-19" else if [AgeS] = "20-24" then "20-24" else if [AgeS] = "25-29" then "25-29" else if [AgeS] = "30-34" then "30-34" else if [AgeS] = "35-39" then "35-39" else if [AgeS] = "40-44" then "40-44" else if [AgeS] = "45-49" then "45-49" else if [AgeS] = "5-9" then "5-9""" else if [AgeS] = "50+" then 50 else if [AgeS] = "50-54" then "50-54" else if [AgeS] = "55-59" then "55-59" else if [AgeS] = "60-64" then "60-64" else if [AgeS] = "65+" then 65 else if [AgeS] = "<10" then "<10" else if [AgeS] = "<1" then "<1" else if [AgeS] = "15+" then 15 else if [AgeS] = "<15" then "<15" else if [AgeS] = "UnknownAge" then "UnknownAge" else if [AgeS] = "2-12months" then "2-12months" else if [AgeS] = "<=2months" then "<=2months" else "N/D"),
+				    #"Changed Type4" = Table.TransformColumnTypes(#"Added Conditional Column",{{"Age", type text}}),
+				    #"Replaced Value5" = Table.ReplaceValue(#"Changed Type4","15","15+",Replacer.ReplaceText,{"Age"}),
+				    #"Replaced Value6" = Table.ReplaceValue(#"Replaced Value5","15+-","15-",Replacer.ReplaceText,{"Age"}),
+				    #"Replaced Value7" = Table.ReplaceValue(#"Replaced Value6","""","",Replacer.ReplaceText,{"Age"}),
+				    #"Replaced Value2" = Table.ReplaceValue(#"Replaced Value7","50","50+",Replacer.ReplaceText,{"Age"}),
+				    #"Replaced Value8" = Table.ReplaceValue(#"Replaced Value2","50+-","50-",Replacer.ReplaceText,{"Age"}),
+				    #"Replaced Value9" = Table.ReplaceValue(#"Replaced Value8","65","65+",Replacer.ReplaceText,{"Age"}),
+				    #"Filtered Rows1" = Table.SelectRows(#"Replaced Value9", each true),
+				    #"Renamed Columns3" = Table.RenameColumns(#"Filtered Rows1",{{"Gender", "GenderS"}}),
+				    #"Cleaned Text1" = Table.TransformColumns(#"Renamed Columns3",{{"GenderS", Text.Clean, type text}}),
+				    #"Trimmed Text1" = Table.TransformColumns(#"Cleaned Text1",{{"GenderS", Text.Trim, type text}}),
+				    #"Added Conditional Column1" = Table.AddColumn(#"Trimmed Text1", "Gender", each if [GenderS] = "Female" then "Female" else if [GenderS] = "Male" then "Male" else "N/D"),
+				    #"Duplicated Column1" = Table.DuplicateColumn(#"Added Conditional Column1", "DHIS2 Indicator Formula (Data Element Id)", "DHIS2 Indicator Formula (Data Element Id) - Copy"),
+				    #"Renamed Columns4" = Table.RenameColumns(#"Duplicated Column1",{{"DHIS2 Indicator Formula (Data Element Id) - Copy", "EleCatAtt0"}}),
+				    #"Duplicated Column2" = Table.DuplicateColumn(#"Renamed Columns4", "EleCatAtt0", "EleCatAtt0 - Copy"),
+				    #"Replaced Value3" = Table.ReplaceValue(#"Duplicated Column2","#{","",Replacer.ReplaceText,{"EleCatAtt0 - Copy"}),
+				    #"Replaced Value4" = Table.ReplaceValue(#"Replaced Value3","}","",Replacer.ReplaceText,{"EleCatAtt0 - Copy"}),
+				    #"Split Column by Delimiter1" = Table.SplitColumn(#"Replaced Value4", "EleCatAtt0 - Copy", Splitter.SplitTextByDelimiter(".", QuoteStyle.Csv), {"EleCatAtt0 - Copy.1", "EleCatAtt0 - Copy.2", "EleCatAtt0 - Copy.3", "EleCatAtt0 - Copy.4", "EleCatAtt0 - Copy.5", "EleCatAtt0 - Copy.6"}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Split Column by Delimiter1",{{"EleCatAtt0 - Copy.1", type text}, {"EleCatAtt0 - Copy.2", type text}, {"EleCatAtt0 - Copy.3", type text}, {"EleCatAtt0 - Copy.4", type text}, {"EleCatAtt0 - Copy.5", type text}, {"EleCatAtt0 - Copy.6", type text}}),
+				    #"Removed Columns1" = Table.RemoveColumns(#"Changed Type1",{"EleCatAtt0 - Copy.4", "EleCatAtt0 - Copy.5", "EleCatAtt0 - Copy.6"}),
+				    #"Renamed Columns5" = Table.RenameColumns(#"Removed Columns1",{{"EleCatAtt0 - Copy.1", "1"}, {"EleCatAtt0 - Copy.2", "2"}, {"EleCatAtt0 - Copy.3", "3"}}),
+				    #"Duplicated Column3" = Table.DuplicateColumn(#"Renamed Columns5", "1", "1 - Copy"),
+				    #"Duplicated Column4" = Table.DuplicateColumn(#"Duplicated Column3", "2", "2 - Copy"),
+				    #"Duplicated Column5" = Table.DuplicateColumn(#"Duplicated Column4", "3", "3 - Copy"),
+				    #"Merged Columns" = Table.CombineColumns(#"Duplicated Column5",{"1 - Copy", "2 - Copy", "3 - Copy"},Combiner.CombineTextByDelimiter("", QuoteStyle.None),"EleCatAtt"),
+				    #"Duplicated Column6" = Table.DuplicateColumn(#"Merged Columns", "2", "2 - Copy"),
+				    #"Duplicated Column7" = Table.DuplicateColumn(#"Duplicated Column6", "1", "1 - Copy"),
+				    #"Duplicated Column8" = Table.DuplicateColumn(#"Duplicated Column7", "2 - Copy", "12"),
+				    #"Duplicated Column9" = Table.DuplicateColumn(#"Duplicated Column8", "1 - Copy", "13"),
+				    #"Merged Columns3" = Table.CombineColumns(#"Duplicated Column9",{"13", "12"},Combiner.CombineTextByDelimiter("", QuoteStyle.None),"EleCategory"),
+				    #"Merged Columns1" = Table.CombineColumns(#"Merged Columns3",{"2 - Copy", "1 - Copy"},Combiner.CombineTextByDelimiter("", QuoteStyle.None),"EleCat"),
+				    #"Reordered Columns" = Table.ReorderColumns(#"Merged Columns1",{"Indicator Id", "Indicator Name", "Dataelement Id", "Dataelement Name", "Categoryoptioncombo Id", "Categoryoptioncombo Name", "DHIS2 Indicator Formula (Data Element Id)", "DHIS Indicator Formula (Data Element Name)", "Indicator _Name_Datim", "Indicator _Name_Datim_1", "Indicator", "AgeS", "GenderS", "Age", "Gender", "EleCatAtt0", "1", "3", "2", "EleCatAtt", "EleCat", "EleCategory"}),
+				    #"Merged Columns2" = Table.CombineColumns(#"Reordered Columns",{"1", "3", "2"},Combiner.CombineTextByDelimiter("", QuoteStyle.None),"EleCatAtt1"),
+				    #"Added Custom" = Table.AddColumn(#"Merged Columns2", "Test_Result", each if Text.Contains([Categoryoptioncombo Name], "Positive") then "Positive" else if Text.Contains([Categoryoptioncombo Name], "Negative") then "Negative" else if [Categoryoptioncombo Name] = "Pos" then "Positive" else if [Categoryoptioncombo Name] = "Neg" then "Negative" else if [Categoryoptioncombo Name] = "pos" then "Positive" else if [Categoryoptioncombo Name] = "neg" then "Negative" else "N/D"),
+				    #"Added Custom1" = Table.AddColumn(#"Added Custom", "Genders", each if Text.Contains([Categoryoptioncombo Name], "Male") then "Male" else if Text.Contains([Categoryoptioncombo Name], "Female") then "Female" else "N/D"),
+				    #"Added Conditional Column2" = Table.AddColumn(#"Added Custom1", "Target", each if Text.Contains([Indicator Name], "TARGET") then "TARGET" else "NOT_TARGET"),
+				    #"Changed Type5" = Table.TransformColumnTypes(#"Added Conditional Column2",{{"Test_Result", type text}, {"Genders", type text}, {"Target", type text}}),
+				    #"Removed Columns2" = Table.RemoveColumns(#"Changed Type5",{"GenderS", "Gender"}),
+				    #"Renamed Columns6" = Table.RenameColumns(#"Removed Columns2",{{"Genders", "Gender"}}),
+				    #"Added Custom2" = Table.AddColumn(#"Renamed Columns6", "Ele_Cat_Att", each if Text.Length([EleCatAtt]) > 23 then [EleCatAtt] else [EleCatAtt] & "jF6cd1dU990"),
+				    #"Reordered Columns1" = Table.ReorderColumns(#"Added Custom2",{"Indicator Id", "Indicator Name", "Dataelement Id", "Dataelement Name", "Categoryoptioncombo Id", "Categoryoptioncombo Name", "DHIS2 Indicator Formula (Data Element Id)", "DHIS Indicator Formula (Data Element Name)", "Indicator _Name_Datim", "Indicator _Name_Datim_1", "Indicator", "AgeS", "Age", "EleCatAtt0", "EleCatAtt1", "EleCatAtt", "Ele_Cat_Att", "EleCat", "EleCategory", "Test_Result", "Gender"}),
+				    #"Replaced Value10" = Table.ReplaceValue(#"Reordered Columns1"," ","",Replacer.ReplaceText,{"Ele_Cat_Att"}),
+				    #"Changed Type3" = Table.TransformColumnTypes(#"Replaced Value10",{{"Test_Result", type text}, {"Gender", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type3",{"Start Reporting Period", "End Reporting Period", "Measure Name", "Tab", "", "Categoryoptioncombo Name - Copy.3", "Categoryoptioncombo Name - Copy.4", "Categoryoptioncombo Name - Copy.5"}),
+				    #"Renamed Columns7" = Table.RenameColumns(#"Removed Columns",{{"dataelement", "IndicatorGroup"}}),
+				    #"Replaced Value11" = Table.ReplaceValue(#"Renamed Columns7",".","-",Replacer.ReplaceText,{"EleCatAtt0"}),
+				    Gender1 = #"Replaced Value11"[Gender],
+				    #"Removed Duplicates" = List.Distinct(Gender1),
+				    #"Converted to Table" = Table.FromList(#"Removed Duplicates", Splitter.SplitByNothing(), null, null, ExtraValues.Error),
+				    #"Renamed Columns8" = Table.RenameColumns(#"Converted to Table",{{"Column1", "Gender"}}),
+				    #"Sorted Rows" = Table.Sort(#"Renamed Columns8",{{"Gender", Order.Ascending}}),
+				    #"Added Index" = Table.AddIndexColumn(#"Sorted Rows", "Index", 1, 1, Int64.Type),
+				    #"Renamed Columns9" = Table.RenameColumns(#"Added Index",{{"Index", "IdGender"}}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Renamed Columns9",{{"IdGender", Int64.Type}, {"Gender", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

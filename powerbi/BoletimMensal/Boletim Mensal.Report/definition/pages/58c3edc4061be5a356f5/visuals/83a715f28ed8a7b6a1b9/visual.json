@@ -1,0 +1,51 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "83a715f28ed8a7b6a1b9",
+  "position": {
+    "x": 494.36619718309856,
+    "y": 360,
+    "z": 2000,
+    "height": 332.11267605633805,
+    "width": 488.45070422535213
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Data Element Values"
+                    }
+                  },
+                  "Property": "ANUAL_TARGET: TX_CURR_Females_Adult"
+                }
+              },
+              "queryRef": "Data Element Values.ANUAL_TARGET: TX_CURR_Females_Adult",
+              "nativeQueryRef": "ANUAL_TARGET: TX_CURR_Females_Adult"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Data Element Values"
+                    }
+                  },
+                  "Property": "TX_CURR"
+                }
+              },
+              "queryRef": "Data Element Values.TX_CURR",
+              "nativeQueryRef": "TX_CURR"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

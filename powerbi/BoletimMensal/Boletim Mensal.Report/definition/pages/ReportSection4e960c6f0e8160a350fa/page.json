@@ -1,0 +1,27 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "ReportSection4e960c6f0e8160a350fa",
+  "displayName": "6.1. PTV-Cascata de PTV",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "objects": {
+    "outspace": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#cccccc'"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

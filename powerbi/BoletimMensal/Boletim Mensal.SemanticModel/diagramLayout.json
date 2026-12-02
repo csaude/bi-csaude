@@ -1,0 +1,681 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 1040,
+        "y": 58.888886769612633
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 779.15263157894731,
+            "y": 461.74385964912278
+          },
+          "nodeIndex": "<15/15+ (Coarse)",
+          "nodeLineageTag": "2eeac8ff-e36e-44f2-a695-520baf9d2d79",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 36
+        },
+        {
+          "location": {
+            "x": 1231.7877192982455,
+            "y": 931.82105263157894
+          },
+          "nodeIndex": "BC",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 31
+        },
+        {
+          "location": {
+            "x": 3128.1333333333332,
+            "y": 776.98947368421068
+          },
+          "nodeIndex": "Calendar",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 32
+        },
+        {
+          "location": {
+            "x": 1320.8604280865256,
+            "y": 491.69161902426168
+          },
+          "nodeIndex": "Cascata de Faixas etárias",
+          "nodeLineageTag": "9e651410-02f4-4920-9d32-451d14ab821d",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 33
+        },
+        {
+          "location": {
+            "x": 890.31138910078994,
+            "y": 271.09738338375962
+          },
+          "nodeIndex": "Cascata de Sexo",
+          "nodeLineageTag": "69e3c9ac-a71e-48c9-9c50-02e040004275",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 44
+        },
+        {
+          "location": {
+            "x": 1040.0859649122806,
+            "y": 572.37192982456133
+          },
+          "nodeIndex": "Data Element Values",
+          "nodeLineageTag": "1cfa6a2c-dd26-4147-81c2-b58b2b64094b",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 50,
+          "expandedHeight": 300
+        },
+        {
+          "location": {
+            "x": 615.39328944669137,
+            "y": 110.62598331130906
+          },
+          "nodeIndex": "Data Elements",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 34
+        },
+        {
+          "location": {
+            "x": 228.3,
+            "y": 464.1
+          },
+          "nodeIndex": "Date",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 48
+        },
+        {
+          "location": {
+            "x": 224.56140350877186,
+            "y": 217.54385964912282
+          },
+          "nodeIndex": "Date_Table",
+          "nodeLineageTag": "76262b14-6f52-478d-ba90-b0072a240d3f",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 49,
+          "expandedHeight": 300
+        },
+        {
+          "location": {
+            "x": 1681.594736842105,
+            "y": 693.85087719298258
+          },
+          "nodeIndex": "Organisation Units",
+          "nodeLineageTag": "51dda3bc-f20e-49ce-8f8a-ebe896ca572f",
+          "size": {
+            "height": 364.9122807017543,
+            "width": 234
+          },
+          "zIndex": 52
+        },
+        {
+          "location": {
+            "x": 651.4,
+            "y": 756.5
+          },
+          "nodeIndex": "Periods",
+          "nodeLineageTag": "26563c51-5895-41bf-8976-a3ffb29bafea",
+          "size": {
+            "height": 213.40350877192975,
+            "width": 234
+          },
+          "zIndex": 51
+        },
+        {
+          "location": {
+            "x": 1523.9379359726991,
+            "y": 84.513171747993709
+          },
+          "nodeIndex": "Dim_Distrito",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 35
+        },
+        {
+          "location": {
+            "x": 1616.6893718867682,
+            "y": 407.36429829959962
+          },
+          "nodeIndex": "Dim_US",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 37
+        },
+        {
+          "location": {
+            "x": 1292.1614249246156,
+            "y": 772.421052631579
+          },
+          "nodeIndex": "Faixa Etária - MICV",
+          "size": {
+            "height": 124,
+            "width": 234
+          },
+          "zIndex": 38
+        },
+        {
+          "location": {
+            "x": 2643.8,
+            "y": 0
+          },
+          "nodeIndex": "Páginas",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 25
+        },
+        {
+          "location": {
+            "x": 877.79824561403461,
+            "y": 1094.7368421052629
+          },
+          "nodeIndex": "QUPID_US_Link",
+          "nodeLineageTag": "6abd37b2-4930-4950-9bdf-4f843ebc314d",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 26,
+          "expandedHeight": 248
+        },
+        {
+          "location": {
+            "x": 1485.3807017543854,
+            "y": 1222.7859649122806
+          },
+          "nodeIndex": "QUPID_US_Link_Double",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 27
+        },
+        {
+          "location": {
+            "x": 1128.6754385964914,
+            "y": 1135.0877192982462
+          },
+          "nodeIndex": "Dim_QUPID",
+          "nodeLineageTag": "7869373f-6eee-4847-91b7-fa23f1c95dfd",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 28
+        },
+        {
+          "location": {
+            "x": 530.75791615268588,
+            "y": 349.12280701754383
+          },
+          "nodeIndex": "VBC: grupos envolvidos",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 29,
+          "expandedHeight": 150.80701754385967
+        },
+        {
+          "location": {
+            "x": 774.287708590323,
+            "y": 1252.6315789473686
+          },
+          "nodeIndex": "US com Lista semanal & Mensal (Visitas e buscas)",
+          "nodeLineageTag": "dfdc96be-aa6b-435a-87f3-29a6dbb737c7",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 30
+        },
+        {
+          "location": {
+            "x": 89.833290501644541,
+            "y": 861.40350877192975
+          },
+          "nodeIndex": "Dim_Period",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 39
+        },
+        {
+          "location": {
+            "x": 2273.0682925575661,
+            "y": 347.63157894736855
+          },
+          "nodeIndex": "VersionControl",
+          "nodeLineageTag": "67d18164-86fd-4131-b10c-05acb1fd792e",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 42,
+          "expandedHeight": 554.94736842105272
+        },
+        {
+          "location": {
+            "x": 1985.522807017544,
+            "y": 47.368421052631582
+          },
+          "nodeIndex": "US_Reporte_Preliminar",
+          "size": {
+            "height": 457.89473684210532,
+            "width": 234
+          },
+          "zIndex": 40
+        },
+        {
+          "location": {
+            "x": 2548.4210526315796,
+            "y": 462.63157894736861
+          },
+          "nodeIndex": "Resultados Preliminares",
+          "nodeLineageTag": "93420f77-5ab3-402d-b75b-000bc2f4e7c8",
+          "size": {
+            "height": 446.1754385964914,
+            "width": 276.10526315789457
+          },
+          "zIndex": 41
+        },
+        {
+          "location": {
+            "x": 2656.7456140350878,
+            "y": 189.47368421052633
+          },
+          "nodeIndex": "Resultados e Alcance da Meta",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 24
+        },
+        {
+          "location": {
+            "x": 469.78074458607455,
+            "y": 993.543859649123
+          },
+          "nodeIndex": "CalendarioCompleto",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 23
+        },
+        {
+          "location": {
+            "x": 1229.194518710575,
+            "y": 9.38869373900732
+          },
+          "nodeIndex": "CACUM_OLD",
+          "nodeLineageTag": "42f42a1b-5ab6-40fd-b668-6147aa925e84",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 43
+        },
+        {
+          "location": {
+            "x": 2189.0789902001097,
+            "y": 1199.0877192982457
+          },
+          "nodeIndex": "Filters_COP23",
+          "nodeLineageTag": "33164b48-f949-4a9e-b8a1-db826936b965",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 47
+        },
+        {
+          "location": {
+            "x": 3322.3000428316886,
+            "y": 678.94736842105272
+          },
+          "nodeIndex": "PTV-CCR: 0_2m",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 17
+        },
+        {
+          "location": {
+            "x": 3516.4667523300441,
+            "y": 690.94736842105272
+          },
+          "nodeIndex": "PTV-CCR: 2_9m",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 18
+        },
+        {
+          "location": {
+            "x": 3710.6334618283995,
+            "y": 533.05263157894751
+          },
+          "nodeIndex": "PTV-CCR: 2_9m copy",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 19
+        },
+        {
+          "location": {
+            "x": 3722.7036372669959,
+            "y": 934.80701754385973
+          },
+          "nodeIndex": "PTV-CCR: 9_12m",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 20
+        },
+        {
+          "location": {
+            "x": 4076.5194695723694,
+            "y": 822.49122807017557
+          },
+          "nodeIndex": "DimPTV-CCR",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 21
+        },
+        {
+          "location": {
+            "x": 1744.3703895970411,
+            "y": 615.47368421052647
+          },
+          "nodeIndex": "Dim_(PTV-CCR)",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 22
+        },
+        {
+          "location": {
+            "x": 928.58091591283073,
+            "y": 0
+          },
+          "nodeIndex": "Category Option Combo",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 45
+        },
+        {
+          "location": {
+            "x": 1498.7563545093217,
+            "y": 912.00000000000011
+          },
+          "nodeIndex": "KEYPOP_Autoteste",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 13
+        },
+        {
+          "location": {
+            "x": 2357.5282843338841,
+            "y": 808.89473684210543
+          },
+          "nodeIndex": "Doença Avançada (AHD TB)",
+          "nodeLineageTag": "fff9cd09-8b32-4f30-9685-a465e8c8ccd5",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 14,
+          "expandedHeight": 300
+        },
+        {
+          "location": {
+            "x": 378.68948607830691,
+            "y": 1278.3015728573132
+          },
+          "nodeIndex": "Fact_Maternidade",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 15
+        },
+        {
+          "location": {
+            "x": 1969.5210130264215,
+            "y": 1418.5640232603894
+          },
+          "nodeIndex": "ID_US",
+          "nodeLineageTag": "cd6691c9-bbc3-4543-8023-310e43dcf439",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 16
+        },
+        {
+          "location": {
+            "x": 4693.8667094983557,
+            "y": 0
+          },
+          "nodeIndex": "Dim_Target_BM",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 11
+        },
+        {
+          "location": {
+            "x": 693.24075933732126,
+            "y": 1578.2927782980257
+          },
+          "nodeIndex": "Dim_Mapping",
+          "nodeLineageTag": "b68f9580-3b1a-48d1-8921-a92e3b5ccf88",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 12
+        },
+        {
+          "location": {
+            "x": 1116.1035944353075,
+            "y": 1505.251652306908
+          },
+          "nodeIndex": "Dim_Age",
+          "nodeLineageTag": "bf03f869-21fc-43ff-97ab-37e8d5f42367",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 8
+        },
+        {
+          "location": {
+            "x": 1055.8843390213833,
+            "y": 1804.970950552522
+          },
+          "nodeIndex": "Dim_Gender",
+          "nodeLineageTag": "581eaa5b-bcf5-4626-a5cf-c28b1173d1b9",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 9
+        },
+        {
+          "location": {
+            "x": 491.62073818332385,
+            "y": 624.4760549909231
+          },
+          "nodeIndex": "CXCA_FY2024Y2",
+          "nodeLineageTag": "e26a2e30-8028-4e7f-a3d2-1ef68eea93fb",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 10,
+          "expandedHeight": 224
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 1468.0980365537725
+          },
+          "nodeIndex": "Dim_DataSet",
+          "nodeLineageTag": "2b934b56-7597-4bd6-bfb7-69b939056834",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 4977.8667094983557,
+            "y": 890.485475276261
+          },
+          "nodeIndex": "HTS_Results",
+          "nodeLineageTag": "ded0c15d-eeb4-4c00-ae78-3f0bff9dcf8b",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 4542.35793756853,
+            "y": 535.74863317099778
+          },
+          "nodeIndex": "Dim_DNT",
+          "nodeLineageTag": "f8296a66-7950-403b-b366-56305e562b34",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 46
+        },
+        {
+          "location": {
+            "x": 4916.0421480948462,
+            "y": 569.15214194292764
+          },
+          "nodeIndex": "DNT_Sort",
+          "nodeLineageTag": "fd452c3d-010e-4198-a6df-f4d10ec12c71",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 2646.0772358141448,
+            "y": 1074.4152998376644
+          },
+          "nodeIndex": "US_DAH",
+          "nodeLineageTag": "2154627b-5d80-4902-ad0e-2bca04d94a2e",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 2474.1474112527417,
+            "y": 1231.5789473684213
+          },
+          "nodeIndex": "Dim_BM",
+          "nodeLineageTag": "68720da3-f868-4d3a-9388-7c1063ea91ce",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 870.63863932291724,
+            "y": 940.35087719298247
+          },
+          "nodeIndex": "Grupos de apoio",
+          "nodeLineageTag": "1c9d48a1-5290-4ed0-8d80-f7e22da49d92",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 1436.8667094983557,
+            "y": 156.66666666666666
+          },
+          "nodeIndex": "Dim_CascataTxTB",
+          "nodeLineageTag": "aa8f0d82-a150-4189-9c94-9405192385cb",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 1
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 60,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

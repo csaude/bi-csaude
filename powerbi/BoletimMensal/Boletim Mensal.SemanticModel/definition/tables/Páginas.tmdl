@@ -1,0 +1,42 @@
+table Páginas
+	lineageTag: 16b97193-f271-4982-9727-17f75d68ece6
+
+	measure SelectedPage = SELECTEDVALUE('Páginas'[Página])
+		lineageTag: bf2a70ff-d3da-488c-b9f2-0420a8744cbd
+
+	column Página
+		dataType: string
+		lineageTag: f0bc174b-da2d-4478-b51f-c13f8c1705cc
+		summarizeBy: none
+		sourceColumn: Página
+		sortByColumn: ID
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 9cc25bca-e8ee-4642-911d-8371773c69e2
+		summarizeBy: count
+		sourceColumn: ID
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Páginas-19494314-e524-4338-8c5b-d810e6da976a = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(Web.Contents("https://fghmz-my.sharepoint.com/personal/elcidio_tembe_fgh_org_mz/Documents/Paginas.xlsx"), null, true),
+				    Sheet1_Sheet = Source{[Item="Sheet1",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Sheet1_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Página", type text}, {"ID", Int64.Type}}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Changed Type","GEND_GBV: VBG","VSFE",Replacer.ReplaceText,{"Página"})
+				in
+				    #"Replaced Value"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

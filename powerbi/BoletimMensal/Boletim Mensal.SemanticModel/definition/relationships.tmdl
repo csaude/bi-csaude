@@ -1,0 +1,199 @@
+relationship a0745929-c0e2-410d-a4b6-d27a158efcb9
+	fromColumn: 'Data Element Values'.'Org Unit Id'
+	toColumn: 'Organisation Units'.'Org Unit Id'
+
+relationship fb6aa0c0-25e6-4619-b469-92675d9324aa
+	fromColumn: 'Data Element Values'.'Data Element Id'
+	toColumn: 'Data Elements'.'Data Element Id'
+
+relationship f395dfdb-30db-4085-810d-e955da723ca0
+	fromColumn: 'Data Element Values'.'Category Option Combo Id'
+	toColumn: '<15/15+ (Coarse)'.'Category Option Combo Id'
+
+relationship 1cb2daee-7023-4f05-8585-0bd475f31356
+	toCardinality: many
+	fromColumn: 'Data Element Values'.Period
+	toColumn: Periods.Period
+
+relationship 4d363f28-e76c-40d7-9971-33084f027c11
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: BC.'Category Option Combo Id'
+	toColumn: 'Data Element Values'.'Category Option Combo Id'
+
+relationship 671b7556-9f84-479e-b66c-027fa9fb7774
+	fromColumn: Dim_US.DistrictoID
+	toColumn: Dim_Distrito.DistrictoID
+
+relationship cbbefee9-bf60-475a-b454-ccec33f7143f
+	fromColumn: 'Data Element Values'.'Org Unit Id'
+	toColumn: Dim_US.USUID
+
+relationship a4ca1881-7732-4199-9186-c896029d533b
+	fromColumn: 'Data Element Values'.'Category Option Combo Id'
+	toColumn: 'Faixa Etária - MICV'.'Category Option Combo UID'
+
+relationship 58bf5d43-9b85-4d55-8952-059dac4b901a
+	crossFilteringBehavior: bothDirections
+	fromColumn: QUPID_US_Link.'Org Unit Id'
+	toColumn: 'Organisation Units'.'Org Unit Id'
+
+relationship 9c3e548b-1b67-4738-8048-7713b3bcef80
+	crossFilteringBehavior: bothDirections
+	fromColumn: QUPID_US_Link.dataelement
+	toColumn: Dim_QUPID.'UID do Elemento de Dados'
+
+relationship df5c8ca2-fbdb-4287-9628-d906ccb6201f
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: Date.Date
+	toColumn: Date_Table.Date
+
+relationship 3ce15d16-dfd2-44a8-9f86-7ed676c653e9
+	fromColumn: 'Data Element Values'.'Category Option Combo Id'
+	toColumn: 'VBC: grupos envolvidos'.'Category Option Combo Id'
+
+relationship a85d8218-4241-4b69-b72e-7b6113900aa3
+	fromColumn: 'Organisation Units'.'Org Unit Id'
+	toColumn: 'US com Lista semanal & Mensal (Visitas e buscas)'.orgunitid
+
+relationship 77d7676e-768b-7b3d-ee6d-e201c018383e
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: 'Organisation Units'.'Org Unit Id'
+	toColumn: US_Reporte_Preliminar.'Org Unit Id'
+
+relationship 9a11fc83-4746-495c-9317-3d4e0c196f14
+	crossFilteringBehavior: bothDirections
+	fromColumn: 'Resultados e Alcance da Meta'.Indicador
+	toColumn: VersionControl.Indicador
+
+relationship 52b3a75c-8235-4486-ae37-3cd3a92ce3d0
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: CalendarioCompleto.AnoMes
+	toColumn: Periods.Period
+
+relationship e2840d27-2d6c-4e1b-89ca-9050f29d512a
+	fromColumn: Periods.DateKey
+	toColumn: Date.DateKey
+
+relationship 592e8992-0e3a-4110-b927-a793cefd73e2
+	crossFilteringBehavior: bothDirections
+	securityFilteringBehavior: bothDirections
+	fromColumn: Filters_COP23.AjudaSite
+	toColumn: 'Organisation Units'.'Org Unit Id'
+
+relationship 185bfdab-6bdb-44f3-8fef-5d57be679400
+	fromColumn: 'Data Element Values'.EleCat
+	toColumn: Dim_(PTV-CCR).EleCat
+
+relationship edb4e127-e266-46e3-acfc-0d797088c07b
+	fromColumn: 'Data Element Values'.'Category Option Combo Id'
+	toColumn: KEYPOP_Autoteste.'Category Option Combo UID'
+
+relationship 75e41e5d-a900-4488-980c-4b1aed7e8628
+	fromColumn: 'Data Element Values'.EleCat
+	toColumn: 'Doença Avançada (AHD TB)'.ElemCat
+
+relationship a1c9dc85-701c-6c79-8f96-bcc8bdafecf1
+	fromColumn: 'Data Element Values'.EleCat
+	toColumn: 'Category Option Combo'.Merged
+
+relationship 0e8dd921-256e-347b-48b1-25f83c93f62e
+	fromColumn: Fact_Maternidade.period
+	toColumn: Date.DateKey
+
+relationship b0c38ac1-0bf9-c718-02cc-888b2c01c97f
+	fromColumn: ID_US.uidlevel4
+	toColumn: 'Organisation Units'.'Org Unit Id'
+
+relationship f99da74d-63c6-31d4-4ad3-73651eebcb32
+	fromColumn: Fact_Maternidade.healthfacilityid
+	toColumn: ID_US.idlevel4
+
+relationship a8567431-4e98-d483-8d63-f70c57c84cb3
+	fromColumn: Periods.Period
+	toColumn: Dim_Period.iso
+
+relationship AutoDetected_c9225ecc-cdbb-40ce-a7a9-30e737c373a3
+	fromColumn: Dim_Target_BM.'Org Unit Id'
+	toColumn: 'Organisation Units'.'Org Unit Id'
+
+relationship AutoDetected_6274d5af-3bd8-4259-903a-c231146c65dc
+	fromColumn: Dim_Target_BM.'Data Element Id'
+	toColumn: 'Data Elements'.'Data Element Id'
+
+relationship AutoDetected_08c35846-70f4-43ab-8ac8-87fac23d608e
+	fromColumn: Dim_Target_BM.'Category Option Combo Id'
+	toColumn: '<15/15+ (Coarse)'.'Category Option Combo Id'
+
+relationship AutoDetected_48a4abbe-d939-450d-b67c-041e51d58a19
+	fromColumn: Dim_Mapping.Age
+	toColumn: Dim_Age.Age
+
+relationship AutoDetected_5c692220-abe5-4d2a-8199-bbd9772775fe
+	fromColumn: Dim_Mapping.Gender
+	toColumn: Dim_Gender.Gender
+
+relationship 7cd188e2-5115-1379-5a24-30e1db786648
+	fromColumn: 'Data Element Values'.'Category Option Combo Id'
+	toColumn: 'Cascata de Faixas etárias'.'Category Option Combo Id'
+
+relationship ff1fb6c6-1e0f-3c59-6288-b66171b1a9f5
+	fromColumn: 'Data Element Values'.'Category Option Combo Id'
+	toColumn: 'Cascata de Sexo'.'Category Option Combo Id'
+
+relationship be61fbc8-50a7-b9b6-35c9-8647e98b1610
+	fromColumn: 'Data Element Values'.EleCat
+	toColumn: CXCA_FY2024Y2.ID
+
+relationship c3fae0c9-ba38-d04b-acb0-951824de6e20
+	fromColumn: Dim_DataSet.organisationunitid
+	toColumn: 'Organisation Units'.'Org Unit Id'
+
+relationship f0763311-418e-7b1c-cd95-9c865da33c41
+	toCardinality: many
+	fromColumn: Dim_DataSet.periodid
+	toColumn: Date.Month
+
+relationship e884e4e3-3264-3d00-f544-4a7dada0d173
+	fromColumn: 'Data Element Values'.EleCat
+	toColumn: Dim_DNT.EleCat
+
+relationship f894a1e1-395a-6b4c-8261-8c2113b370d2
+	fromColumn: Dim_DNT.Legenda_1
+	toColumn: DNT_Sort.Legenda_1
+
+relationship cbb86da7-089e-8069-91b2-5030d222c48f
+	fromColumn: 'Organisation Units'.'Org Unit Id'
+	toColumn: US_DAH.DHIS_ORG_Unit
+
+relationship 969bcc79-1fa0-b8a4-3034-b6d969f55803
+	fromColumn: 'Organisation Units'.'Org Unit Id'
+	toColumn: Dim_BM.DHIS
+
+relationship 79f62c9b-5a12-4405-31a7-e35902f4a031
+	fromColumn: 'Data Element Values'.'Category Option Combo Id'
+	toColumn: 'Grupos de apoio'.UID
+
+relationship 299487d9-e5b3-ce93-934d-85d689bfe537
+	fromColumn: 'Data Element Values'.EleCat
+	toColumn: Dim_CascataTxTB.EleCat
+
+relationship 5e831411-8bce-865c-3213-c505ca308b09
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: 'Data Element Values'.EleCatAtt
+	toColumn: Dim_Mapping.EleCatAtt
+
+relationship 713a7caf-ad91-2815-c200-9d88c67bde62
+	crossFilteringBehavior: bothDirections
+	fromColumn: 'Resultados Preliminares'.Indicador
+	toColumn: VersionControl.Indicador
+
+relationship dde1d131-db18-6b31-9fc5-8fde33d438aa
+	toCardinality: many
+	fromColumn: 'Resultados Preliminares'.Província
+	toColumn: 'Organisation Units'.Província
+

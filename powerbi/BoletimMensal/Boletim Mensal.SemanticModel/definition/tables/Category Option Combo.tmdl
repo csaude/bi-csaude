@@ -1,0 +1,42 @@
+table 'Category Option Combo'
+	lineageTag: e8a53695-839f-4796-b822-c4778d94fef1
+
+	column 'Category Option Combo Name'
+		dataType: string
+		lineageTag: e1bb9674-326c-4013-853f-940ed257d85f
+		summarizeBy: none
+		sourceColumn: Category Option Combo Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tipo de teste'
+		dataType: string
+		lineageTag: 4a753e99-d46e-4b97-bdda-3172ff06bf25
+		summarizeBy: none
+		sourceColumn: Tipo de teste
+
+		annotation SummarizationSetBy = Automatic
+
+	column Merged
+		dataType: string
+		lineageTag: f0552dd6-95a7-42f3-830e-0a72a241fadb
+		summarizeBy: none
+		sourceColumn: Merged
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Category Option Combo' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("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", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Tipo = _t, #"UID do Elemento de Dados" = _t, #"Category Option Combo Name" = _t, #"Category Option Combo UID" = _t]),
+				    #"Merged Columns" = Table.CombineColumns(Source,{"UID do Elemento de Dados", "Category Option Combo UID"},Combiner.CombineTextByDelimiter("-", QuoteStyle.None),"Merged"),
+				    #"Removed Duplicates" = Table.Distinct(#"Merged Columns", {"Merged"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Removed Duplicates",{{"Tipo", "Tipo de teste"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

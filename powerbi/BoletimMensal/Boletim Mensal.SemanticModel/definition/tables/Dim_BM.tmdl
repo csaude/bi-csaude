@@ -1,0 +1,204 @@
+table Dim_BM
+	lineageTag: 68720da3-f868-4d3a-9388-7c1063ea91ce
+
+	column Distrito
+		dataType: string
+		lineageTag: db9c1ec6-1af2-444c-b9f6-f60f9a350918
+		summarizeBy: none
+		sourceColumn: Distrito
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Unidade Sanitaria'
+		dataType: string
+		lineageTag: 66e04192-6847-4bf2-a04e-9483a8f6d801
+		summarizeBy: none
+		sourceColumn: Unidade Sanitaria
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_US
+		dataType: string
+		lineageTag: 19d6ecc5-fd9f-4f50-9173-4f073d8a3bd2
+		summarizeBy: none
+		sourceColumn: ID_US
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'codigo do DATIM'
+		dataType: string
+		lineageTag: 9d95d1be-aab3-43c4-8d4d-1b4a296db089
+		summarizeBy: none
+		sourceColumn: codigo do DATIM
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'POP de DCP'
+		dataType: string
+		lineageTag: 2fcf5436-17bd-423b-b093-10ba1464b880
+		summarizeBy: none
+		sourceColumn: POP de DCP
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'US com DS'
+		dataType: string
+		lineageTag: bc9e538c-192a-4ced-9b92-abc9b2d7486b
+		summarizeBy: none
+		sourceColumn: US com DS
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'US com EH'
+		dataType: string
+		lineageTag: 569fcc9a-440b-4000-bfaa-4ef45c3de1b7
+		summarizeBy: none
+		sourceColumn: US com EH
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'US POP CACUM'
+		dataType: string
+		lineageTag: b6cc097b-279a-41ad-b533-3ba7360841be
+		summarizeBy: none
+		sourceColumn: US POP CACUM
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'POP de VPR'
+		dataType: string
+		lineageTag: 979d0367-6296-4556-af02-5f85fb4f30b3
+		summarizeBy: none
+		sourceColumn: POP de VPR
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'US Lista 1 IA'
+		dataType: string
+		lineageTag: d0b96890-be46-444f-905b-165f2f9824d7
+		summarizeBy: none
+		sourceColumn: US Lista 1 IA
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'US com MI VP'
+		dataType: string
+		lineageTag: 3da7f3c4-2df2-4f5c-967d-ab5abe501121
+		summarizeBy: none
+		sourceColumn: US com MI VP
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'US POP CV'
+		dataType: string
+		lineageTag: 0dfd625d-e784-4a7d-b319-31a7a35e5f9d
+		summarizeBy: none
+		sourceColumn: US POP CV
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'US com DAH'
+		dataType: string
+		lineageTag: d6442c2a-5374-43f2-b177-039e86dc35b5
+		summarizeBy: none
+		sourceColumn: US com DAH
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'US POP TB'
+		dataType: string
+		lineageTag: a0d63ac6-9b2a-4b13-973b-b5212cf63130
+		summarizeBy: none
+		sourceColumn: US POP TB
+
+		annotation SummarizationSetBy = Automatic
+
+	column DHIS
+		dataType: string
+		lineageTag: 0e6e5613-94fa-4259-a161-16a00f375249
+		summarizeBy: none
+		sourceColumn: DHIS
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID
+		dataType: int64
+		lineageTag: 09967864-9ffb-416f-be8c-e7b6e225745d
+		summarizeBy: none
+		sourceColumn: ID
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Staff add CI'
+		dataType: string
+		lineageTag: ae358e0e-71eb-4de6-b537-1caa87340a93
+		summarizeBy: none
+		sourceColumn: Staff add CI
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Staff add BS/Tri'
+		dataType: string
+		lineageTag: 37029942-1693-4e9d-a22f-3e66cd6ec6d5
+		summarizeBy: none
+		sourceColumn: Staff add BS/Tri
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'US Flebotomista'
+		dataType: string
+		lineageTag: 1e10750a-6291-490f-85df-760baea670ac
+		summarizeBy: none
+		sourceColumn: US Flebotomista
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'US Crio/Termo'
+		dataType: string
+		lineageTag: b70b9a48-1d5b-4e52-91b1-8a05c5ffec1c
+		summarizeBy: none
+		sourceColumn: US Crio/Termo
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'US com DNT'
+		dataType: string
+		lineageTag: 527ddc1d-1949-4dd7-befd-148ff1a52fc0
+		summarizeBy: none
+		sourceColumn: US com DNT
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'US com TMG'
+		dataType: string
+		lineageTag: ca0dd7e5-0de8-434c-8ee2-7ac4db76c428
+		summarizeBy: none
+		sourceColumn: US com TMG
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'US Lenacapavir'
+		dataType: string
+		lineageTag: 1b19c114-53d7-4bf0-ac4d-73af4e445608
+		summarizeBy: none
+		sourceColumn: US Lenacapavir
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_BM = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(Web.Contents("https://docs.google.com/spreadsheets/d/e/2PACX-1vSF4xys5tkZlOuJGPEWzsipBc--LtRxOSh4ncv2uS8Izyvdp-E5_74E0VVDRIVDmQ/pub?gid=1571205257&single=true&output=csv"), [Delimiter = ",", Columns = 23, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted headers",{{"ID", Int64.Type}}),
+				    #"Filtered Rows" = Table.SelectRows(#"Changed Type", each ([DHIS] <> null))
+				in
+				    #"Filtered Rows"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

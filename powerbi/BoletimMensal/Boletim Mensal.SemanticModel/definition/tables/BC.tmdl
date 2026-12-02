@@ -1,0 +1,33 @@
+table BC
+	lineageTag: 62101ced-a5f6-493a-9cbe-bc5a730835ef
+
+	column BC
+		dataType: string
+		lineageTag: a6e21dbf-3037-4dfa-84ea-bfe57fcf7646
+		summarizeBy: none
+		sourceColumn: BC
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Category Option Combo Id'
+		dataType: string
+		lineageTag: 3615e451-0d56-4ebd-8df1-7b50e655234f
+		summarizeBy: none
+		sourceColumn: Category Option Combo Id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition BC-3b261ead-2b8e-4b11-87c3-72ef5ed2d3aa = m
+		mode: import
+		source =
+				let
+				    Source = DHIS2.Contents("https://dhis2.csaude.org.mz/", null, null, null),
+				    Dimensions = Source{[Name="Dimensions"]}[Data],
+				    BC1 = Dimensions{[Name="BC"]}[Data]
+				in
+				    BC1
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

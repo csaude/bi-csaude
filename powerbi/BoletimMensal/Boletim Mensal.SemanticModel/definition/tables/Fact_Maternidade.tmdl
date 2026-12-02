@@ -1,0 +1,333 @@
+table Fact_Maternidade
+	lineageTag: 85720225-0e03-4e8f-a951-413fdcf40ce1
+
+	measure '#partos na maternidade' =
+			CALCULATE (
+			    SUM ( Fact_Maternidade[value] ),
+			    Fact_Maternidade[dataelementid] =6953,
+			    Fact_Maternidade[categoryoptioncomboid] = 6951,
+			    Fact_Maternidade[datasetid] = 62177
+			)
+		formatString: 0
+		displayFolder: Maternidade
+		lineageTag: c6782199-ff4a-472a-bd25-ab333fe2b3b4
+
+	measure '#MAT: total de primeiras testagens' =
+			CALCULATE (
+			    SUM ( Fact_Maternidade[value] ),
+			    Fact_Maternidade[dataelementid] = 7409,
+			    Fact_Maternidade[categoryoptioncomboid] = 16,
+			    Fact_Maternidade[datasetid] = 62177
+			)
+		formatString: 0
+		displayFolder: Maternidade
+		lineageTag: 746c7855-1bd3-4c08-a5c9-fd975fad7d89
+
+	measure '#MAT: 1a testagem mulheres HIV+' =
+			CALCULATE (
+			    SUM ( Fact_Maternidade[value] ),
+			    Fact_Maternidade[dataelementid] = 6955,
+			    Fact_Maternidade[categoryoptioncomboid] = 6924,
+			    Fact_Maternidade[datasetid] = 62177
+			)
+		formatString: 0
+		displayFolder: Maternidade
+		lineageTag: 534b2450-0b4f-4e9e-92d2-b149c02c76ba
+
+	measure tendencia_testagens = ```
+			
+			VAR mespassado=  CALCULATE([#MAT: total de primeiras testagens], PREVIOUSMONTH('Date'[Date]))
+			VAR tendencia= DIVIDE(([#MAT: total de primeiras testagens] - mespassado), mespassado)  
+			RETURN  tendencia
+			
+			```
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Maternidade
+		lineageTag: 8edaeea6-8e85-418e-9db7-64b22b569fe2
+
+		changedProperty = FormatString
+
+	measure '%Positividade maternidade' = DIVIDE([#MAT: 1a testagem mulheres HIV+],[#MAT: total de primeiras testagens])
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Maternidade
+		lineageTag: 11f2f699-490b-4293-9fc0-988018ea0846
+
+		changedProperty = FormatString
+
+	measure '#MAT: recem nascido profilaxia' =
+			CALCULATE (
+			    SUM ( Fact_Maternidade[value] ),
+			    Fact_Maternidade[dataelementid] = 6981,
+			    Fact_Maternidade[categoryoptioncomboid] IN {/*6979,*/6980},
+			    Fact_Maternidade[datasetid] = 62177
+			)
+		formatString: 0
+		displayFolder: Maternidade
+		lineageTag: 8c1d2027-6152-4785-92eb-ec6d426059f8
+
+	measure '#MAT: Total mulheres HIV+' =
+			CALCULATE (
+			    SUM ( Fact_Maternidade[value] ),
+			    Fact_Maternidade[dataelementid] IN {6955,6954},
+			    Fact_Maternidade[categoryoptioncomboid] IN { 6924, 16},
+			    Fact_Maternidade[datasetid] = 62177
+			)
+		formatString: 0
+		displayFolder: Maternidade
+		lineageTag: 07f7f8ca-1987-45ce-9318-d5fc83f5d2fb
+
+	measure '% Recém nascido em profilaxia' = DIVIDE([#MAT: recem nascido profilaxia],[#MAT: Total mulheres HIV+])
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Maternidade
+		lineageTag: b5eaad31-070f-40f9-ae1f-a13016685de3
+
+		changedProperty = FormatString
+
+	measure '#MAT: M HIV+ em profilaxia' =
+			CALCULATE (
+			    SUM ( Fact_Maternidade[value] ),
+			    Fact_Maternidade[dataelementid] = 6974,
+			    Fact_Maternidade[categoryoptioncomboid] IN {6969,6970,6971,6972,6973},
+			    Fact_Maternidade[datasetid] = 62177
+			)
+		formatString: 0
+		displayFolder: Maternidade
+		lineageTag: c267c293-9c76-41c1-b39e-ad496e5c32fa
+
+	measure '#MAT: grávidas com resultados prévio de HIV neg' =
+			/*1º CPN HIV neg, há 3 meses atrás*/
+			CALCULATE (
+			    SUM ( Fact_Maternidade[value] ),
+			    Fact_Maternidade[dataelementid] = 46530,
+			    Fact_Maternidade[categoryoptioncomboid] = 16,
+			    Fact_Maternidade[datasetid] = 62177
+			)
+		formatString: 0
+		displayFolder: Maternidade
+		lineageTag: ed911051-ea67-40c5-974f-c3bc3908f5cd
+
+	measure 'Separador 1' = "||"
+		lineageTag: 1b9a600a-7a3e-44a3-be3e-925a2441efa3
+
+	measure '#CPN: primeiras testagens neg' =
+			/*1º CPN HIV neg, há 3 meses atrás */
+			CALCULATE (
+			    SUM ( Fact_Maternidade[value] ),
+			    Fact_Maternidade[dataelementid] = 6927,
+			    Fact_Maternidade[categoryoptioncomboid] = 6925,
+			    Fact_Maternidade[datasetid] = 1164996)
+		formatString: 0
+		lineageTag: fed3ed3e-649e-4128-a261-19ca5d9bb99c
+
+	measure '#CPN: primeiras testagens neg tres meses atras' = CALCULATE([#CPN: primeiras testagens neg],PARALLELPERIOD('Date'[Date],-3,MONTH))
+		formatString: 0
+		lineageTag: a0607021-63ca-4eb2-ac5e-4f9385282dc5
+
+	measure '#CPN: testagens repetidas' =
+			/*Teste repetido na CPN */
+			CALCULATE (
+			    SUM ( Fact_Maternidade[value] ),
+			    Fact_Maternidade[dataelementid] = 7408,
+			    Fact_Maternidade[categoryoptioncomboid] = 16,
+			    Fact_Maternidade[datasetid] = 1164996)
+		formatString: 0
+		lineageTag: 47c14955-697d-471c-9f59-b26a3020bdfa
+
+	measure 'Mulheres Retestadas' = [#CPN: testagens repetidas]+[#MAT: total de primeiras testagens]
+		formatString: 0
+		lineageTag: d643e82e-098a-4433-a4ed-07475fd4bf73
+
+	measure '#CPN: testagens repetidas pos' =
+			/*Teste repetido na CPN HIV+ */
+			CALCULATE (
+			    SUM ( Fact_Maternidade[value] ),
+			    Fact_Maternidade[dataelementid] = 6928,
+			    Fact_Maternidade[categoryoptioncomboid] = 6924,
+			    Fact_Maternidade[datasetid] = 1164996)
+		formatString: 0
+		lineageTag: f2524652-5b60-4cee-830f-891277589ba4
+
+	measure '# Mulheres Retestadas Pos' = [#CPN: testagens repetidas pos]+[#MAT: 1a testagem mulheres HIV+]
+		formatString: 0
+		lineageTag: 9056a402-4efd-4d93-a8ee-0e2a9eb0057b
+
+	measure '%  Mulheres Retestadas' = DIVIDE([Mulheres Retestadas],[#CPN: primeiras testagens neg tres meses atras])
+		formatString: 0%;-0%;0%
+		lineageTag: cc2e4b77-b7dd-433c-a4ff-ee1b752d2518
+
+		changedProperty = FormatString
+
+	measure 'Positividade Retestadas' = DIVIDE([# Mulheres Retestadas Pos],[Mulheres Retestadas])
+		formatString: 0
+		lineageTag: 6590ce6a-7099-406f-b244-009fded5a240
+
+		changedProperty = FormatString
+
+	measure '% MG+ em Profilaxia' = DIVIDE([#MAT: M HIV+ em profilaxia],[#MAT: Total mulheres HIV+])
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 63894db3-5d7e-448c-bf8e-b26b6e74fe4d
+
+		changedProperty = FormatString
+
+	measure '% Criançasn ascidos em Profilaxia' = DIVIDE([#MAT: recem nascido profilaxia],[#MAT: Total mulheres HIV+])
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: e30edd2e-d80d-4345-9ccd-058b89ea229c
+
+		changedProperty = FormatString
+
+	measure '# Mulher S.desconhecido' =
+			
+			VAR A1 =
+			CALCULATE (
+			    SUM ( Fact_Maternidade[value] ),
+			    Fact_Maternidade[dataelementid] = 6953,
+			    Fact_Maternidade[categoryoptioncomboid] = 6951)
+			VAR B1 =
+			CALCULATE (
+			    SUM ( Fact_Maternidade[value] ),
+			    Fact_Maternidade[dataelementid] = 46530,
+			    Fact_Maternidade[categoryoptioncomboid] = 16)
+			VAR B2 =
+			CALCULATE (
+			    SUM ( Fact_Maternidade[value] ),
+			    Fact_Maternidade[dataelementid] = 6954,
+			    Fact_Maternidade[categoryoptioncomboid] = 16)
+			RETURN
+			A1-B1-B2
+		formatString: 0
+		lineageTag: bfda402e-5bc3-4548-93a0-1d54f82803af
+
+	measure '% Retestadas na MAT' = DIVIDE([#MAT: total de primeiras testagens],[#CPN: primeiras testagens neg tres meses atras])
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: c994ec3b-1179-4bcb-841a-cfce11da85c0
+
+		changedProperty = FormatString
+
+	measure '% Retestadas na CPN' = DIVIDE([#CPN: testagens repetidas],[#CPN: primeiras testagens neg tres meses atras])
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 38569daa-597d-49d7-a47d-355e0a438e22
+
+		changedProperty = FormatString
+
+	measure 'New Measure'
+		displayFolder: Maternidade
+		lineageTag: ef507d26-9f9a-4096-90a9-3fc1c7e769f8
+
+	measure 'New Measure 2'
+		displayFolder: Maternidade
+		lineageTag: b69302f9-d03b-473c-bdb2-3f1875293765
+
+	measure 'Tendência mulher testada' =
+			
+			VAR mespassado=  CALCULATE ([# de grávidas recentemente testadas na Maternidade], PREVIOUSMONTH('Date'[Date]))
+			VAR tendencia= DIVIDE(([# de grávidas recentemente testadas na Maternidade] - mespassado), mespassado)
+			RETURN  tendencia
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Maternidade
+		lineageTag: bbbd1619-b3fe-4955-b1b0-0e4bf8da0034
+
+	column id
+		dataType: string
+		lineageTag: 91cd9ad9-c402-4c17-a2be-29f51bbe38bb
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column datasetid
+		dataType: int64
+		formatString: 0
+		lineageTag: 39edd2ec-cd56-43ea-9014-4b38dc3b30e5
+		summarizeBy: sum
+		sourceColumn: datasetid
+
+		annotation SummarizationSetBy = Automatic
+
+	column dataelementid
+		dataType: int64
+		formatString: 0
+		lineageTag: 6aff1176-f04d-450d-9aa7-74a05268d2c6
+		summarizeBy: sum
+		sourceColumn: dataelementid
+
+		annotation SummarizationSetBy = Automatic
+
+	column categoryoptioncomboid
+		dataType: int64
+		formatString: 0
+		lineageTag: 75347d39-8fa0-449e-9187-0abdd5ea8a02
+		summarizeBy: sum
+		sourceColumn: categoryoptioncomboid
+
+		annotation SummarizationSetBy = Automatic
+
+	column periodstartdate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f98a3946-c7e5-4dc3-9d9c-6b286ffef22e
+		summarizeBy: none
+		sourceColumn: periodstartdate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column periodenddate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 865d0bb5-2b39-4ae5-8803-8c345129c703
+		summarizeBy: none
+		sourceColumn: periodenddate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column uid
+		dataType: string
+		lineageTag: 85df63a0-a702-456e-b7df-78e4817fbb0e
+		summarizeBy: none
+		sourceColumn: uid
+
+		annotation SummarizationSetBy = Automatic
+
+	column period
+		dataType: string
+		lineageTag: d180ec8a-3ad0-4aec-ae4f-7264169d6024
+		summarizeBy: none
+		sourceColumn: period
+
+		annotation SummarizationSetBy = Automatic
+
+	column healthfacilityid
+		dataType: int64
+		formatString: 0
+		lineageTag: dfa70b17-f5e1-4542-aeb6-bb3e18dc234c
+		summarizeBy: none
+		sourceColumn: healthfacilityid
+
+		annotation SummarizationSetBy = Automatic
+
+	column value
+		dataType: int64
+		formatString: 0
+		lineageTag: ffe1b827-c0e2-4d65-8c26-89af3b42ac7d
+		summarizeBy: sum
+		sourceColumn: value
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fact_Maternidade = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("45.79.248.96:5499", "dhis"),
+				    public__view_monitoriasemanal_completude = Source{[Schema="public",Item="_view_monitoriamensal_maternidade"]}[Data],
+				    #"Filtered Rows" = Table.SelectRows(public__view_monitoriasemanal_completude, each ([dataelementid] <> 7181 and [dataelementid] <> 7183))
+				in
+				    #"Filtered Rows"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

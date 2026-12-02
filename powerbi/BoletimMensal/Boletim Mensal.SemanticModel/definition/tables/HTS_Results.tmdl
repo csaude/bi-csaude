@@ -1,0 +1,51 @@
+table HTS_Results
+	lineageTag: ded0c15d-eeb4-4c00-ae78-3f0bff9dcf8b
+
+	column HTS_Results
+		lineageTag: d36843cc-ceae-4754-8994-d8c4e9f70f69
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'HTS_Results Order'
+
+		relatedColumnDetails
+			groupByColumn: 'HTS_Results Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'HTS_Results Fields'
+		isHidden
+		lineageTag: 640d977b-026a-4a34-bd99-5a02c7349566
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'HTS_Results Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'HTS_Results Order'
+		isHidden
+		formatString: 0
+		lineageTag: a2452e22-fbc4-4b89-a50a-1eadeb362ad3
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition HTS_Results = calculated
+		mode: import
+		source =
+				{
+				    ("HTS Tt", NAMEOF('Data Element Values'[HTS Tt]), 0),
+				    ("Tt Pos", NAMEOF('Data Element Values'[Tt Pos]), 1),
+				    ("HTS Yield", NAMEOF('Data Element Values'[HTS Yield]), 2),
+				    ("HTS Trend", NAMEOF('Data Element Values'[HTS Trend]), 3),
+				    ("% Contribution HTS Tt", NAMEOF('Data Element Values'[% Contribution HTS Tt]), 4)
+				}
+
+	annotation PBI_Id = 9427bfa6c7c04b8ab707954aaf934341
+

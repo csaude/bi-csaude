@@ -1,0 +1,98 @@
+table DimPTV-CCR
+	lineageTag: 2df3fc8c-5f51-4b69-bd74-3ddbaf571ada
+
+	column 'Nome da Ficha'
+		dataType: string
+		lineageTag: 54025f10-dc07-4d94-835c-3d2b6eae1e88
+		summarizeBy: none
+		sourceColumn: Nome da Ficha
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ID da Ficha'
+		dataType: string
+		lineageTag: ad2e442f-4038-4809-ade3-2cbdb345c472
+		summarizeBy: none
+		sourceColumn: ID da Ficha
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'UID da Ficha'
+		dataType: string
+		lineageTag: 302fc15c-6918-4965-90d1-7cc87d5fd97a
+		summarizeBy: none
+		sourceColumn: UID da Ficha
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nome do Elemento de Dados'
+		dataType: string
+		lineageTag: 68c6abc4-5534-4add-99b8-3686061ae1d1
+		summarizeBy: none
+		sourceColumn: Nome do Elemento de Dados
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ID do Elemento de Dados'
+		dataType: string
+		lineageTag: 93e8759f-5bce-4424-89b9-f1387b89f650
+		summarizeBy: none
+		sourceColumn: ID do Elemento de Dados
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'UID do Elemento de Dados'
+		dataType: string
+		lineageTag: 5ba7ff39-6047-45ab-9862-2c1ace171ebc
+		summarizeBy: none
+		sourceColumn: UID do Elemento de Dados
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Category Option Combo Name'
+		dataType: string
+		lineageTag: 485d50f8-37fa-404f-a979-2b9d30467e2d
+		summarizeBy: none
+		sourceColumn: Category Option Combo Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Category Option Combo ID'
+		dataType: string
+		lineageTag: 78fe2317-ba43-4a23-971d-acb5b9bc4fbc
+		summarizeBy: none
+		sourceColumn: Category Option Combo ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Category Option Combo UID'
+		dataType: string
+		lineageTag: 9018c698-ec89-48e3-b29a-2a4ff61e463e
+		summarizeBy: none
+		sourceColumn: Category Option Combo UID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Faixas
+		dataType: string
+		lineageTag: b5759c11-20a3-469d-8751-4585d6e932b5
+		summarizeBy: none
+		sourceColumn: Faixas
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimPTV-CCR = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(Web.Contents("https://fghmz-my.sharepoint.com/personal/elcidio_tembe_fgh_org_mz/Documents/PTV-CCR.xls"), null, true),
+				    #"Dataset Overview (PTV-CCR)1" = Source{[Name="Dataset Overview (PTV-CCR)"]}[Data],
+				    #"Removed Top Rows" = Table.Skip(#"Dataset Overview (PTV-CCR)1",2),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Removed Top Rows", [PromoteAllScalars=true])
+				in
+				    #"Promoted Headers"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

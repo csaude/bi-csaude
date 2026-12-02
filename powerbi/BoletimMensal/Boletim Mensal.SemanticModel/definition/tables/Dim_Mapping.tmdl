@@ -1,0 +1,292 @@
+table Dim_Mapping
+	lineageTag: b68f9580-3b1a-48d1-8921-a92e3b5ccf88
+
+	column 'Indicator Id'
+		dataType: string
+		lineageTag: ef365ebf-5528-480d-a0f1-2ca6432d1fe9
+		summarizeBy: none
+		sourceColumn: Indicator Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Indicator Name'
+		dataType: string
+		lineageTag: f3e8dc8f-d5ed-42f4-852a-b06582e9dbcb
+		summarizeBy: none
+		sourceColumn: Indicator Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dataelement Id'
+		dataType: string
+		lineageTag: 768cb9c2-4126-4c80-890e-41e40851c91c
+		summarizeBy: none
+		sourceColumn: Dataelement Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dataelement Name'
+		dataType: string
+		lineageTag: b56b9bcd-7bd4-4600-87d4-9945b121e3da
+		summarizeBy: none
+		sourceColumn: Dataelement Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Categoryoptioncombo Id'
+		dataType: string
+		lineageTag: da84f295-6ee8-4d35-9e5c-1bfabbfcabdf
+		summarizeBy: none
+		sourceColumn: Categoryoptioncombo Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Categoryoptioncombo Name'
+		dataType: string
+		lineageTag: 9fb9595b-8a37-4809-a073-76db2f182665
+		summarizeBy: none
+		sourceColumn: Categoryoptioncombo Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'DHIS2 Indicator Formula (Data Element Id)'
+		dataType: string
+		lineageTag: bac4b520-1155-43c2-a32e-dfd09037f12a
+		summarizeBy: none
+		sourceColumn: DHIS2 Indicator Formula (Data Element Id)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'DHIS Indicator Formula (Data Element Name)'
+		dataType: string
+		lineageTag: 2a345e35-ec4c-4ad1-9445-724666d34ebd
+		summarizeBy: none
+		sourceColumn: DHIS Indicator Formula (Data Element Name)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Indicator _Name_Datim'
+		dataType: string
+		lineageTag: 80535c4e-7f92-42f5-90f8-37fdcd9c2228
+		summarizeBy: none
+		sourceColumn: Indicator _Name_Datim
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Indicator _Name_Datim_1'
+		dataType: string
+		lineageTag: ee58747b-6f30-4383-973f-35f99727df9d
+		summarizeBy: none
+		sourceColumn: Indicator _Name_Datim_1
+
+		annotation SummarizationSetBy = Automatic
+
+	column Indicator
+		dataType: string
+		lineageTag: a0d3955d-6587-4cab-9f59-e4ae6234a117
+		summarizeBy: none
+		sourceColumn: Indicator
+
+		annotation SummarizationSetBy = Automatic
+
+	column IndicatorGroup
+		dataType: string
+		lineageTag: e1b0989e-1ed8-4b08-91eb-e62281d7a3de
+		summarizeBy: none
+		sourceColumn: IndicatorGroup
+
+		annotation SummarizationSetBy = Automatic
+
+	column category
+		dataType: string
+		lineageTag: 106b53a8-05f6-42f2-8be5-f5c74e6b5353
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column attribute
+		dataType: string
+		lineageTag: 886c6ace-77e9-4798-9d55-4ce69c7fbce3
+		summarizeBy: none
+		sourceColumn: attribute
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Indicator _Name_Datim_Total'
+		dataType: string
+		lineageTag: 00d46081-f1a8-46e2-ac9b-e23593555ce2
+		summarizeBy: none
+		sourceColumn: Indicator _Name_Datim_Total
+
+		annotation SummarizationSetBy = Automatic
+
+	column GroupIndicator
+		dataType: string
+		lineageTag: b50f63e0-0c9b-47fe-bd2b-6a3721f1feb8
+		summarizeBy: none
+		sourceColumn: GroupIndicator
+
+		annotation SummarizationSetBy = Automatic
+
+	column Support
+		dataType: string
+		lineageTag: a5360063-21eb-4772-a9b2-513bae4dfd45
+		summarizeBy: none
+		sourceColumn: Support
+
+		annotation SummarizationSetBy = Automatic
+
+	column AgeS
+		dataType: string
+		lineageTag: 5c21f293-47bb-438f-a9df-542ce5fcf38f
+		summarizeBy: none
+		sourceColumn: AgeS
+
+		annotation SummarizationSetBy = Automatic
+
+	column Age
+		dataType: string
+		lineageTag: 37d9642b-70d7-4033-99fd-12ceadd770eb
+		summarizeBy: none
+		sourceColumn: Age
+
+		annotation SummarizationSetBy = Automatic
+
+	column EleCatAtt
+		dataType: string
+		lineageTag: d05cb415-56ff-421a-a4a8-fdb3d335e512
+		summarizeBy: none
+		sourceColumn: EleCatAtt
+
+		annotation SummarizationSetBy = Automatic
+
+	column Test_Result
+		dataType: string
+		lineageTag: a2c65725-71d6-41e8-82a2-29f2e3cb4113
+		summarizeBy: none
+		sourceColumn: Test_Result
+
+		annotation SummarizationSetBy = Automatic
+
+	column Target
+		dataType: string
+		lineageTag: f4d759b6-8e28-47de-902b-cd83a9f5aa18
+		summarizeBy: none
+		sourceColumn: Target
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gender
+		dataType: string
+		lineageTag: b9d916dd-441f-4c3a-b7b4-4410759fb406
+		summarizeBy: none
+		sourceColumn: Gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'DHIS Indicator Formula (Data Element Name) - Copy'
+		dataType: string
+		lineageTag: 32bf1004-fce3-4ec4-866f-2f3eb4c5d1f8
+		summarizeBy: none
+		sourceColumn: DHIS Indicator Formula (Data Element Name) - Copy
+
+		annotation SummarizationSetBy = Automatic
+
+	column EleCat
+		dataType: string
+		lineageTag: e818d29f-2abc-411f-bede-37f70ade0b7e
+		summarizeBy: none
+		sourceColumn: EleCat
+
+		annotation SummarizationSetBy = Automatic
+
+	column Supportindicator
+		dataType: string
+		lineageTag: 63402dda-1e4f-4ecd-a2e8-04db260b8648
+		summarizeBy: none
+		sourceColumn: Supportindicator
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Mapping = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents("https://docs.google.com/spreadsheets/d/e/2PACX-1vTAe1x7iHmw73zwknd7aKLNhAkJWFZeYwBgnXi0hrzZAbd6K4ppV_moVR-6EZYBmbwVZCBGsADx2pgF/pub?gid=1669219836&single=true&output=csv"),[Delimiter=",", Columns=23, Encoding=1252, QuoteStyle=QuoteStyle.Csv]),
+				    #"Removed Top Rows" = Table.Skip(Source,1),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Removed Top Rows", [PromoteAllScalars=false]),
+				    #"Duplicated Column" = Table.DuplicateColumn(#"Promoted Headers", "Categoryoptioncombo Name", "Categoryoptioncombo Name - Copy"),
+				    #"Split Column by Delimiter" = Table.SplitColumn(#"Duplicated Column", "Categoryoptioncombo Name - Copy", Splitter.SplitTextByDelimiter(",", QuoteStyle.Csv), {"Categoryoptioncombo Name - Copy.1", "Categoryoptioncombo Name - Copy.2", "Categoryoptioncombo Name - Copy.3", "Categoryoptioncombo Name - Copy.4", "Categoryoptioncombo Name - Copy.5"}),
+				    #"Changed Type2" = Table.TransformColumnTypes(#"Split Column by Delimiter",{{"Categoryoptioncombo Name - Copy.1", type text}, {"Categoryoptioncombo Name - Copy.2", type text}, {"Categoryoptioncombo Name - Copy.3", type text}, {"Categoryoptioncombo Name - Copy.4", type text}, {"Categoryoptioncombo Name - Copy.5", type text}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type2",{{"Categoryoptioncombo Name - Copy.1", "Age"}}),
+				    #"Cleaned Text" = Table.TransformColumns(#"Renamed Columns",{{"Age", Text.Clean, type text}}),
+				    #"Trimmed Text" = Table.TransformColumns(#"Cleaned Text",{{"Age", Text.Trim, type text}}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Trimmed Text"," ","",Replacer.ReplaceText,{"Age"}),
+				    #"Filtered Rows" = Table.SelectRows(#"Replaced Value", each true),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Filtered Rows",{{"Categoryoptioncombo Name - Copy.2", "Gender"}}),
+				    #"Replaced Value1" = Table.ReplaceValue(#"Renamed Columns1",null,"N/D",Replacer.ReplaceValue,{"Gender"}),
+				    #"Renamed Columns2" = Table.RenameColumns(#"Replaced Value1",{{"Age", "AgeS"}}),
+				    #"Added Conditional Column" = Table.AddColumn(#"Renamed Columns2", "Age", each if [AgeS] = "1-4" then """1-4" else if [AgeS] = "10-14" then "10-14""" else if [AgeS] = "15-19" then "15-19" else if [AgeS] = "20-24" then "20-24" else if [AgeS] = "25-29" then "25-29" else if [AgeS] = "30-34" then "30-34" else if [AgeS] = "35-39" then "35-39" else if [AgeS] = "40-44" then "40-44" else if [AgeS] = "45-49" then "45-49" else if [AgeS] = "5-9" then "5-9""" else if [AgeS] = "50+" then 50 else if [AgeS] = "50-54" then "50-54" else if [AgeS] = "55-59" then "55-59" else if [AgeS] = "60-64" then "60-64" else if [AgeS] = "65+" then 65 else if [AgeS] = "<10" then "<10" else if [AgeS] = "<1" then "<1" else if [AgeS] = "15+" then 15 else if [AgeS] = "<15" then "<15" else if [AgeS] = "UnknownAge" then "UnknownAge" else if [AgeS] = "2-12months" then "2-12months" else if [AgeS] = "<=2months" then "<=2months" else "N/D"),
+				    #"Changed Type4" = Table.TransformColumnTypes(#"Added Conditional Column",{{"Age", type text}}),
+				    #"Replaced Value5" = Table.ReplaceValue(#"Changed Type4","15","15+",Replacer.ReplaceText,{"Age"}),
+				    #"Replaced Value6" = Table.ReplaceValue(#"Replaced Value5","15+-","15-",Replacer.ReplaceText,{"Age"}),
+				    #"Replaced Value7" = Table.ReplaceValue(#"Replaced Value6","""","",Replacer.ReplaceText,{"Age"}),
+				    #"Replaced Value2" = Table.ReplaceValue(#"Replaced Value7","50","50+",Replacer.ReplaceText,{"Age"}),
+				    #"Replaced Value8" = Table.ReplaceValue(#"Replaced Value2","50+-","50-",Replacer.ReplaceText,{"Age"}),
+				    #"Replaced Value9" = Table.ReplaceValue(#"Replaced Value8","65","65+",Replacer.ReplaceText,{"Age"}),
+				    #"Filtered Rows1" = Table.SelectRows(#"Replaced Value9", each true),
+				    #"Renamed Columns3" = Table.RenameColumns(#"Filtered Rows1",{{"Gender", "GenderS"}}),
+				    #"Cleaned Text1" = Table.TransformColumns(#"Renamed Columns3",{{"GenderS", Text.Clean, type text}}),
+				    #"Trimmed Text1" = Table.TransformColumns(#"Cleaned Text1",{{"GenderS", Text.Trim, type text}}),
+				    #"Added Conditional Column1" = Table.AddColumn(#"Trimmed Text1", "Gender", each if [GenderS] = "Female" then "Female" else if [GenderS] = "Male" then "Male" else "N/D"),
+				    #"Duplicated Column1" = Table.DuplicateColumn(#"Added Conditional Column1", "DHIS2 Indicator Formula (Data Element Id)", "DHIS2 Indicator Formula (Data Element Id) - Copy"),
+				    #"Renamed Columns4" = Table.RenameColumns(#"Duplicated Column1",{{"DHIS2 Indicator Formula (Data Element Id) - Copy", "EleCatAtt0"}}),
+				    #"Duplicated Column2" = Table.DuplicateColumn(#"Renamed Columns4", "EleCatAtt0", "EleCatAtt0 - Copy"),
+				    #"Replaced Value3" = Table.ReplaceValue(#"Duplicated Column2","#{","",Replacer.ReplaceText,{"EleCatAtt0 - Copy"}),
+				    #"Replaced Value4" = Table.ReplaceValue(#"Replaced Value3","}","",Replacer.ReplaceText,{"EleCatAtt0 - Copy"}),
+				    #"Split Column by Delimiter1" = Table.SplitColumn(#"Replaced Value4", "EleCatAtt0 - Copy", Splitter.SplitTextByDelimiter(".", QuoteStyle.Csv), {"EleCatAtt0 - Copy.1", "EleCatAtt0 - Copy.2", "EleCatAtt0 - Copy.3", "EleCatAtt0 - Copy.4", "EleCatAtt0 - Copy.5", "EleCatAtt0 - Copy.6"}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Split Column by Delimiter1",{{"EleCatAtt0 - Copy.1", type text}, {"EleCatAtt0 - Copy.2", type text}, {"EleCatAtt0 - Copy.3", type text}, {"EleCatAtt0 - Copy.4", type text}, {"EleCatAtt0 - Copy.5", type text}, {"EleCatAtt0 - Copy.6", type text}}),
+				    #"Removed Columns1" = Table.RemoveColumns(#"Changed Type1",{"EleCatAtt0 - Copy.4", "EleCatAtt0 - Copy.5", "EleCatAtt0 - Copy.6"}),
+				    #"Renamed Columns5" = Table.RenameColumns(#"Removed Columns1",{{"EleCatAtt0 - Copy.1", "1"}, {"EleCatAtt0 - Copy.2", "2"}, {"EleCatAtt0 - Copy.3", "3"}}),
+				    #"Duplicated Column3" = Table.DuplicateColumn(#"Renamed Columns5", "1", "1 - Copy"),
+				    #"Duplicated Column4" = Table.DuplicateColumn(#"Duplicated Column3", "2", "2 - Copy"),
+				    #"Duplicated Column5" = Table.DuplicateColumn(#"Duplicated Column4", "3", "3 - Copy"),
+				    #"Merged Columns" = Table.CombineColumns(#"Duplicated Column5",{"1 - Copy", "2 - Copy", "3 - Copy"},Combiner.CombineTextByDelimiter("", QuoteStyle.None),"EleCatAtt"),
+				    #"Duplicated Column6" = Table.DuplicateColumn(#"Merged Columns", "2", "2 - Copy"),
+				    #"Duplicated Column7" = Table.DuplicateColumn(#"Duplicated Column6", "1", "1 - Copy"),
+				    #"Duplicated Column8" = Table.DuplicateColumn(#"Duplicated Column7", "2 - Copy", "12"),
+				    #"Duplicated Column9" = Table.DuplicateColumn(#"Duplicated Column8", "1 - Copy", "13"),
+				    #"Merged Columns3" = Table.CombineColumns(#"Duplicated Column9",{"13", "12"},Combiner.CombineTextByDelimiter("", QuoteStyle.None),"EleCategory"),
+				    #"Merged Columns1" = Table.CombineColumns(#"Merged Columns3",{"2 - Copy", "1 - Copy"},Combiner.CombineTextByDelimiter("", QuoteStyle.None),"EleCat"),
+				    #"Reordered Columns" = Table.ReorderColumns(#"Merged Columns1",{"Indicator Id", "Indicator Name", "Dataelement Id", "Dataelement Name", "Categoryoptioncombo Id", "Categoryoptioncombo Name", "DHIS2 Indicator Formula (Data Element Id)", "DHIS Indicator Formula (Data Element Name)", "Indicator _Name_Datim", "Indicator _Name_Datim_1", "Indicator", "AgeS", "GenderS", "Age", "Gender", "EleCatAtt0", "1", "3", "2", "EleCatAtt", "EleCat", "EleCategory"}),
+				    #"Merged Columns2" = Table.CombineColumns(#"Reordered Columns",{"1", "3", "2"},Combiner.CombineTextByDelimiter("", QuoteStyle.None),"EleCatAtt1"),
+				    #"Added Custom" = Table.AddColumn(#"Merged Columns2", "Test_Result", each if Text.Contains([Categoryoptioncombo Name], "Positive") then "Positive" else if Text.Contains([Categoryoptioncombo Name], "Negative") then "Negative" else if [Categoryoptioncombo Name] = "Pos" then "Positive" else if [Categoryoptioncombo Name] = "Neg" then "Negative" else if [Categoryoptioncombo Name] = "pos" then "Positive" else if [Categoryoptioncombo Name] = "neg" then "Negative" else if [Indicator Name] = "Positivo" then "Positive" else if [Indicator Name] = "Negativo" then "Negative" else if [Indicator Name] = "Positivos" then "Positive" else if [Indicator Name] = "Negativos" then "Negative" else "N/D"),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Added Custom",{{"Test_Result", type text}}),
+				    #"Added Custom1" = Table.AddColumn(#"Changed Type", "Genders", each if Text.Contains([Categoryoptioncombo Name], "Male") then "Male" else if Text.Contains([Categoryoptioncombo Name], "Female") then "Female" else "N/D"),
+				    #"Added Conditional Column2" = Table.AddColumn(#"Added Custom1", "Target", each if Text.Contains([Indicator Name], "TARGET") then "TARGET" else "NOT_TARGET"),
+				    #"Changed Type5" = Table.TransformColumnTypes(#"Added Conditional Column2",{{"Test_Result", type text}, {"Genders", type text}, {"Target", type text}}),
+				    #"Removed Columns2" = Table.RemoveColumns(#"Changed Type5",{"GenderS", "Gender"}),
+				    #"Renamed Columns6" = Table.RenameColumns(#"Removed Columns2",{{"Genders", "Gender"}}),
+				    #"Added Custom2" = Table.AddColumn(#"Renamed Columns6", "Ele_Cat_Att", each if Text.Length([EleCatAtt]) > 23 then [EleCatAtt] else [EleCatAtt] & "jF6cd1dU990"),
+				    #"Reordered Columns1" = Table.ReorderColumns(#"Added Custom2",{"Indicator Id", "Indicator Name", "Dataelement Id", "Dataelement Name", "Categoryoptioncombo Id", "Categoryoptioncombo Name", "DHIS2 Indicator Formula (Data Element Id)", "DHIS Indicator Formula (Data Element Name)", "Indicator _Name_Datim", "Indicator _Name_Datim_1", "Indicator", "AgeS", "Age", "EleCatAtt0", "EleCatAtt1", "EleCatAtt", "Ele_Cat_Att", "EleCat", "EleCategory", "Test_Result", "Gender"}),
+				    #"Replaced Value10" = Table.ReplaceValue(#"Reordered Columns1"," ","",Replacer.ReplaceText,{"Ele_Cat_Att"}),
+				    #"Changed Type3" = Table.TransformColumnTypes(#"Replaced Value10",{{"Test_Result", type text}, {"Gender", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type3",{"Start Reporting Period", "End Reporting Period", "Measure Name", "Tab", "", "Categoryoptioncombo Name - Copy.3", "Categoryoptioncombo Name - Copy.4", "Categoryoptioncombo Name - Copy.5"}),
+				    #"Renamed Columns7" = Table.RenameColumns(#"Removed Columns",{{"dataelement", "IndicatorGroup"}}),
+				    #"Replaced Value11" = Table.ReplaceValue(#"Renamed Columns7",".","-",Replacer.ReplaceText,{"EleCatAtt0"}),
+				    #"Removed Columns3" = Table.RemoveColumns(#"Replaced Value11",{"EleCatAtt0", "EleCatAtt1", "EleCat", "EleCategory", "EleCatAtt"}),
+				    #"Renamed Columns8" = Table.RenameColumns(#"Removed Columns3",{{"Ele_Cat_Att", "EleCatAtt"}}),
+				    #"Trimmed Text2" = Table.TransformColumns(#"Renamed Columns8",{{"EleCatAtt", Text.Trim, type text}}),
+				    #"Cleaned Text2" = Table.TransformColumns(#"Trimmed Text2",{{"EleCatAtt", Text.Clean, type text}}),
+				    #"Duplicated Column10" = Table.DuplicateColumn(#"Cleaned Text2", "DHIS Indicator Formula (Data Element Name)", "DHIS Indicator Formula (Data Element Name) - Copy"),
+				    #"Duplicated Column11" = Table.DuplicateColumn(#"Duplicated Column10", "Dataelement Id", "Dataelement Id - Copy"),
+				    #"Duplicated Column12" = Table.DuplicateColumn(#"Duplicated Column11", "Categoryoptioncombo Id", "Categoryoptioncombo Id - Copy"),
+				    #"Merged Columns4" = Table.CombineColumns(#"Duplicated Column12",{"Dataelement Id - Copy", "Categoryoptioncombo Id - Copy"},Combiner.CombineTextByDelimiter("-", QuoteStyle.None),"EleCat")
+				in
+				    #"Merged Columns4"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,550 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
+  "name": "49afca871966f677a7b5",
+  "position": {
+    "x": 597.25305738476015,
+    "y": 66.227657572906864,
+    "z": 1000,
+    "height": 610.49858889934148,
+    "width": 677.93038570084673,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Organisation Units"
+                        }
+                      },
+                      "Hierarchy": "Country Hierarchy"
+                    }
+                  },
+                  "Level": "Distrito"
+                }
+              },
+              "queryRef": "Organisation Units.Country Hierarchy.Distrito",
+              "nativeQueryRef": "Country Hierarchy Distrito",
+              "active": true
+            },
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Organisation Units"
+                        }
+                      },
+                      "Hierarchy": "Country Hierarchy"
+                    }
+                  },
+                  "Level": "US"
+                }
+              },
+              "queryRef": "Organisation Units.Country Hierarchy.US",
+              "nativeQueryRef": "Country Hierarchy US",
+              "active": true
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Data Element Values"
+                    }
+                  },
+                  "Property": "US_apoiadas: CACUM"
+                }
+              },
+              "queryRef": "Data Element Values.US_apoiadas: CACUM",
+              "nativeQueryRef": "US_apoiadas: CACUM"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "US_Reporte_Preliminar"
+                    }
+                  },
+                  "Property": "CACUM P"
+                }
+              },
+              "queryRef": "US_Reporte_Preliminar.CACUM",
+              "nativeQueryRef": "CACUM"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Data Element Values"
+                    }
+                  },
+                  "Property": "US_apoiadas: VBG"
+                }
+              },
+              "queryRef": "Data Element Values.US_apoiadas: VBG",
+              "nativeQueryRef": "US_apoiadas: VBG"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "US_Reporte_Preliminar"
+                    }
+                  },
+                  "Property": "VGB P"
+                }
+              },
+              "queryRef": "US_Reporte_Preliminar.VGB_P",
+              "nativeQueryRef": "VGB P",
+              "displayName": "VGB P"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Data Element Values"
+                    }
+                  },
+                  "Property": "US_apoiadas: PrEP"
+                }
+              },
+              "queryRef": "Data Element Values.US_apoiadas: PrEP",
+              "nativeQueryRef": "US_apoiadas: PrEP"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "US_Reporte_Preliminar"
+                    }
+                  },
+                  "Property": "PreP P"
+                }
+              },
+              "queryRef": "US_Reporte_Preliminar.PreP",
+              "nativeQueryRef": "PreP P",
+              "displayName": "PreP P"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Data Element Values"
+                    }
+                  },
+                  "Property": "US_apoiadas: PTV: CPN"
+                }
+              },
+              "queryRef": "Data Element Values.US_apoiadas: PTV: CPN",
+              "nativeQueryRef": "US_apoiadas: PTV: CPN"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Data Element Values"
+                    }
+                  },
+                  "Property": "US_apoiadas: PTV: CCR"
+                }
+              },
+              "queryRef": "Data Element Values.US_apoiadas: PTV: CCR",
+              "nativeQueryRef": "US_apoiadas: PTV: CCR"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "US_Reporte_Preliminar"
+                    }
+                  },
+                  "Property": "PTV_CCR P"
+                }
+              },
+              "queryRef": "US_Reporte_Preliminar.PTV_CCR",
+              "nativeQueryRef": "PTV_CCR P",
+              "displayName": "PTV_CCR P"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Data Element Values"
+                    }
+                  },
+                  "Property": "US_apoiadas: Auto Testagem_HIV"
+                }
+              },
+              "queryRef": "Data Element Values.US_apoiadas: Auto Testagem_HIV",
+              "nativeQueryRef": "US_apoiadas: Auto Testagem_HIV"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "US_Reporte_Preliminar"
+                    }
+                  },
+                  "Property": "AutoTeste P"
+                }
+              },
+              "queryRef": "US_Reporte_Preliminar.AutoTeste",
+              "nativeQueryRef": "AutoTeste P",
+              "displayName": "AutoTeste P"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Data Element Values"
+                    }
+                  },
+                  "Property": "US_apoiadas: ATS-Caso Indice_US: Caso índex ATIP"
+                }
+              },
+              "queryRef": "Data Element Values.US_apoiadas: ATS-Caso Indice_US: Caso índex ATIP",
+              "nativeQueryRef": "US_apoiadas: ATS-Caso Indice_US: Caso índex ATIP"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Data Element Values"
+                    }
+                  },
+                  "Property": "US_apoiadas: Buscas consentidas"
+                }
+              },
+              "queryRef": "Data Element Values.US_apoiadas: Buscas consentidas",
+              "nativeQueryRef": "US_apoiadas: Buscas consentidas"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "US_Reporte_Preliminar"
+                    }
+                  },
+                  "Property": "Buscas P"
+                }
+              },
+              "queryRef": "US_Reporte_Preliminar.Buscas",
+              "nativeQueryRef": "Buscas P",
+              "displayName": "Buscas P"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Data Element Values"
+                    }
+                  },
+                  "Property": "US_apoiadas: Visitas Consentidas"
+                }
+              },
+              "queryRef": "Data Element Values.US_apoiadas: Visitas Consentidas",
+              "nativeQueryRef": "US_apoiadas: Visitas Consentidas"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "US_Reporte_Preliminar"
+                    }
+                  },
+                  "Property": "Visitas P"
+                }
+              },
+              "queryRef": "US_Reporte_Preliminar.Visitas",
+              "nativeQueryRef": "Visitas P",
+              "displayName": "Visitas P"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "US_Reporte_Preliminar"
+                    }
+                  },
+                  "Property": "Caso_Index P"
+                }
+              },
+              "queryRef": "US_Reporte_Preliminar.Caso_Index P",
+              "nativeQueryRef": "Caso_Index P"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "HierarchyLevel": {
+                "Expression": {
+                  "Hierarchy": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "Organisation Units"
+                      }
+                    },
+                    "Hierarchy": "Country Hierarchy"
+                  }
+                },
+                "Level": "Distrito"
+              }
+            },
+            "direction": "Ascending"
+          },
+          {
+            "field": {
+              "HierarchyLevel": {
+                "Expression": {
+                  "Hierarchy": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "Organisation Units"
+                      }
+                    },
+                    "Hierarchy": "Country Hierarchy"
+                  }
+                },
+                "Level": "US"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "expansionStates": [
+      {
+        "roles": [
+          "Rows"
+        ],
+        "levels": [
+          {
+            "queryRefs": [
+              "Organisation Units.Country Hierarchy.Distrito"
+            ],
+            "identityKeys": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Organisation Units"
+                    }
+                  },
+                  "Property": "Distrito"
+                }
+              }
+            ],
+            "isPinned": true
+          },
+          {
+            "queryRefs": [
+              "Organisation Units.Country Hierarchy.US"
+            ],
+            "isCollapsed": true,
+            "isPinned": true
+          }
+        ],
+        "root": {}
+      }
+    ],
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'''Segoe UI Semibold'', wf_segoe-ui_semibold, helvetica, arial, sans-serif'"
+                }
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#808080'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "rowHeaders": [
+        {
+          "properties": {
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "209.7385452435998D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Organisation Units.Country Hierarchy.Distrito"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'center'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'''Segoe UI Bold'', wf_segoe-ui_bold, helvetica, arial, sans-serif'"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Relatórios Manuais'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

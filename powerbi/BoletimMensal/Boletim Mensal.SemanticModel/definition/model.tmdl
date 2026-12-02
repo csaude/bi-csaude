@@ -1,0 +1,77 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+/// Errors in queries that were loaded on 7/21/2023 12:26:52 PM.
+queryGroup 'Query Errors - 7/21/2023 12:26:52 PM'
+
+	annotation PBI_QueryGroupOrder = 0
+
+annotation PBI_QueryOrder = ["Organisation Units","Periods","Date","Data Element Values","Data Elements","<15/15+ (Coarse)","BC","Cascata de Sexo","Cascata de Faixas etárias","Calendar","RangeStart","RangeEnd","Dim_Distrito","Dim_US","Faixa Etária - MICV","QUPID_US_Link","QUPID_US_Link_Double","Dim_QUPID","Páginas","VBC: grupos envolvidos","US com Lista semanal & Mensal (Visitas e buscas)","Dim_Period","VersionControl","Resultados Preliminares","US_Reporte_Preliminar","Resultados e Alcance da Meta","Errors in Resultados Preliminares","CACUM_OLD","Filters_COP23","DimPTV-CCR","Dim_(PTV-CCR)","Category Option Combo","KEYPOP_Autoteste","Doença Avançada (AHD TB)","Fact_Maternidade","ID_US","Dim_Target_BM","Dim_Mapping","Dim_Age","Dim_Gender","CXCA_FY2024Y2","Dim_DataSet","Dim_Mapping_BM","Dim_DNT","DNT_Sort","US_DAH","Dim_BM","Grupos de apoio","Dim_CascataTxTB"]
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation __TEdtr = 1
+
+annotation PBI_ProTooling = ["DaxQueryView_Desktop","DevMode"]
+
+ref table 'Organisation Units'
+ref table Periods
+ref table Date
+ref table 'Data Element Values'
+ref table 'Data Elements'
+ref table '<15/15+ (Coarse)'
+ref table BC
+ref table 'Cascata de Sexo'
+ref table 'Cascata de Faixas etárias'
+ref table Date_Table
+ref table Calendar
+ref table Dim_Distrito
+ref table Dim_US
+ref table 'Faixa Etária - MICV'
+ref table QUPID_US_Link
+ref table QUPID_US_Link_Double
+ref table Dim_QUPID
+ref table Páginas
+ref table 'VBC: grupos envolvidos'
+ref table 'US com Lista semanal & Mensal (Visitas e buscas)'
+ref table Dim_Period
+ref table VersionControl
+ref table 'Resultados Preliminares'
+ref table US_Reporte_Preliminar
+ref table 'Resultados e Alcance da Meta'
+ref table CalendarioCompleto
+ref table CACUM_OLD
+ref table Filters_COP23
+ref table 'PTV-CCR: 0_2m'
+ref table 'PTV-CCR: 2_9m'
+ref table 'PTV-CCR: 9_12m'
+ref table 'PTV-CCR: 2_9m copy'
+ref table DimPTV-CCR
+ref table Dim_(PTV-CCR)
+ref table 'Category Option Combo'
+ref table KEYPOP_Autoteste
+ref table 'Doença Avançada (AHD TB)'
+ref table Fact_Maternidade
+ref table ID_US
+ref table Dim_Target_BM
+ref table Dim_Mapping
+ref table Dim_Age
+ref table Dim_Gender
+ref table CXCA_FY2024Y2
+ref table Dim_DataSet
+ref table HTS_Results
+ref table Dim_DNT
+ref table DNT_Sort
+ref table US_DAH
+ref table Dim_BM
+ref table 'Grupos de apoio'
+ref table Dim_CascataTxTB
+
+ref cultureInfo en-US
+

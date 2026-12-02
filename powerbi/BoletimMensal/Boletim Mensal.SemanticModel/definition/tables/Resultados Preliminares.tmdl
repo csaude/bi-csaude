@@ -1,0 +1,72 @@
+table 'Resultados Preliminares'
+	lineageTag: 93420f77-5ab3-402d-b75b-000bc2f4e7c8
+
+	measure Preliminar = SUM('Resultados Preliminares'[Resultado Abs Preliminar])
+		formatString: 0
+		lineageTag: bfd7a383-447a-4cb3-85fb-bc78bab01e1b
+
+	measure Diferenca_M = [Absoluto]-[Preliminar]
+		formatString: 0
+		lineageTag: da2bd287-64e9-4aac-9bd4-9e8a3e248335
+
+	measure Proporcao_filter = SUM('Resultados Preliminares'[Resultado Pro Preliminar])
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 1d6c2aa4-e3c0-4140-a404-309ca516d480
+
+	column Indicador
+		dataType: string
+		lineageTag: ee12f6f0-186c-4c83-befa-adc24f91a5a7
+		summarizeBy: none
+		sourceColumn: Indicador
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Resultado Abs Preliminar'
+		dataType: double
+		formatString: 0
+		lineageTag: 66eefb58-ea7c-4bae-84e7-0ea6567ede41
+		summarizeBy: sum
+		sourceColumn: Resultado Abs Preliminar
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Resultado Pro Preliminar'
+		dataType: double
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 909f2fbf-a995-4913-935b-5a685a8c68b2
+		summarizeBy: sum
+		sourceColumn: Resultado Pro Preliminar
+
+		annotation SummarizationSetBy = Automatic
+
+	column Variável
+		dataType: string
+		lineageTag: 9bb32def-ca7d-4d01-b7c8-4b4ba063400c
+		summarizeBy: none
+		sourceColumn: Variável
+
+		annotation SummarizationSetBy = Automatic
+
+	column Província
+		dataType: string
+		lineageTag: d0af631c-8c90-4ff9-a517-d62eda073362
+		summarizeBy: none
+		sourceColumn: Província
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Resultados Preliminares-67f13fc7-21ab-44ce-992c-2c8f462ae050' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\edilfe.mula\Documents\Controle de versões\Preliminar\Boletim Mensal Versão Preliminar vs Final.csv"),[Delimiter=",", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Resultado Abs Preliminar", type number}, {"Resultado Pro Preliminar", type number}}),
+				    #"Removed Other Columns" = Table.SelectColumns(#"Changed Type", {"Província", "Variável", "Indicador", "Resultado Abs Preliminar", "Resultado Pro Preliminar"})
+				in
+				    #"Removed Other Columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

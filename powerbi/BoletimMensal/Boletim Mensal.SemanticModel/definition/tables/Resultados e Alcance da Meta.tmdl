@@ -1,0 +1,102 @@
+table 'Resultados e Alcance da Meta'
+	lineageTag: fa42b5e8-3aa9-4a63-a64a-52818726dbc8
+
+	measure 'Resultado Acumulado' = SUM('Resultados e Alcance da Meta'[RA])
+		formatString: 0
+		lineageTag: 3efd39d5-61ec-4cb0-a490-05b1893c76ad
+
+	measure 'Meta Mensal' = SUM('Resultados e Alcance da Meta'[MM])
+		formatString: 0
+		lineageTag: bf2df048-8b34-4489-b609-bf59549be408
+
+	measure 'Meta Anual' = SUM('Resultados e Alcance da Meta'[MA])
+		lineageTag: 07b35973-8229-4a34-9dd5-ba0f82b5fc23
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Alcance da Meta Mensal(Mês actual)' = SUM('Resultados e Alcance da Meta'[AMM])
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 56fc2c9f-5a6b-457a-be70-11dbdae77020
+
+	measure 'Alcance da Meta Anual' = SUM('Resultados e Alcance da Meta'[AMA])
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 049fec67-faaf-4a70-bcf4-da488bc6600b
+
+	column Indicador
+		dataType: string
+		lineageTag: 232c6fde-caad-4500-96f0-2458b53ee1d5
+		summarizeBy: none
+		sourceColumn: Indicador
+
+		annotation SummarizationSetBy = Automatic
+
+	column MA
+		dataType: int64
+		formatString: 0
+		lineageTag: b679eaed-56ef-4a1a-9147-a794aca3ada3
+		summarizeBy: sum
+		sourceColumn: MA
+
+		annotation SummarizationSetBy = Automatic
+
+	column MM
+		dataType: int64
+		formatString: 0
+		lineageTag: a109b390-e85e-4a83-8045-0c529c25bf2c
+		summarizeBy: sum
+		sourceColumn: MM
+
+		annotation SummarizationSetBy = Automatic
+
+	column RA
+		dataType: int64
+		formatString: 0
+		lineageTag: 20216a12-35c3-4bc0-ad50-4593444f0c65
+		summarizeBy: sum
+		sourceColumn: RA
+
+		annotation SummarizationSetBy = Automatic
+
+	column Variável
+		dataType: string
+		lineageTag: 2466a646-2456-4beb-ab14-c77684ccd57a
+		summarizeBy: none
+		sourceColumn: Variável
+
+		annotation SummarizationSetBy = Automatic
+
+	column AMA
+		dataType: double
+		lineageTag: bf663493-a961-45da-a8ec-3f624a08216f
+		summarizeBy: sum
+		sourceColumn: AMA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AMM
+		dataType: double
+		lineageTag: 1860acec-ee1a-422f-8e34-0bd2247ee317
+		summarizeBy: sum
+		sourceColumn: AMM
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Resultados e Alcance da Meta-8d925f02-5c5c-4e9d-ae01-5f8865e997b1' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\edilfe.mula\Documents\Controle de versões\Preliminar\Resultados e Alcance da Meta.csv"),[Delimiter=",", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"RA", Int64.Type}, {"MM", Int64.Type}, {"MA", Int64.Type}, {"AMA", type number}, {"AMM", type number}}),
+				    #"Removed Bottom Rows" = Table.RemoveLastN(#"Changed Type",4)
+				in
+				    #"Removed Bottom Rows"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

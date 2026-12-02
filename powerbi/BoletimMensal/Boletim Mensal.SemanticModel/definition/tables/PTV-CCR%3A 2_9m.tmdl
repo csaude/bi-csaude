@@ -1,0 +1,27 @@
+table 'PTV-CCR: 2_9m'
+	lineageTag: 25299cd2-8341-4ec4-83cc-17c3c4b8ebe6
+
+	calculationGroup
+
+		calculationItem 'PCR Neg 2<9m' = [B2_Crianças PCR Neg 2<9m]
+
+		calculationItem 'PCR Pos 2<9m' = [PMTCT_HEI_POS-Infante_Age-2-9 months: pmtct_eid_2-9_pos]
+
+	column 'PTV-CCR: 2_9m'
+		dataType: string
+		lineageTag: fbefaf49-0adc-4ad3-8e51-a2bf7c4b8cdf
+		summarizeBy: none
+		sourceColumn: Name
+		sortByColumn: Ordinal
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ordinal
+		dataType: int64
+		isHidden
+		lineageTag: 17d4c6d3-6e4e-4da9-ae60-0e978a0b950d
+		summarizeBy: sum
+		sourceColumn: Ordinal
+
+		annotation SummarizationSetBy = Automatic
+

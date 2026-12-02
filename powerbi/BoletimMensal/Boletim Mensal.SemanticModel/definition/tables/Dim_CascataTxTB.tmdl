@@ -1,0 +1,124 @@
+table Dim_CascataTxTB
+	lineageTag: aa8f0d82-a150-4189-9c94-9405192385cb
+
+	column 'Nome da Ficha'
+		dataType: string
+		lineageTag: 1390636a-9cd9-4d22-8b02-87e6a426e7b1
+		summarizeBy: none
+		sourceColumn: Nome da Ficha
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ID da Ficha'
+		dataType: int64
+		formatString: 0
+		lineageTag: efe774fe-3e40-4d92-8ead-a10adcb5578b
+		summarizeBy: none
+		sourceColumn: ID da Ficha
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'UID da Ficha'
+		dataType: string
+		lineageTag: 9386b4f7-c42c-457b-9305-27c377f88b5a
+		summarizeBy: none
+		sourceColumn: UID da Ficha
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nome do Elemento de Dados'
+		dataType: string
+		lineageTag: 76a8116b-60fa-4515-9d9f-d534b14b78f7
+		summarizeBy: none
+		sourceColumn: Nome do Elemento de Dados
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ID do Elemento de Dados'
+		dataType: int64
+		formatString: 0
+		lineageTag: 9be7f854-f4cd-4a4e-99dd-6f6525b717da
+		summarizeBy: none
+		sourceColumn: ID do Elemento de Dados
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'UID do Elemento de Dados'
+		dataType: string
+		lineageTag: 29c85b5b-c82b-47d1-a681-34bd9f7d31bc
+		summarizeBy: none
+		sourceColumn: UID do Elemento de Dados
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Category Option Combo Name'
+		dataType: string
+		lineageTag: 6c99c36d-f7a0-4422-ad52-d1789f3b4b3a
+		summarizeBy: none
+		sourceColumn: Category Option Combo Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Category Option Combo ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 482df575-9a68-4ee4-9a5c-ee7478ff6ce7
+		summarizeBy: none
+		sourceColumn: Category Option Combo ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Category Option Combo UID'
+		dataType: string
+		lineageTag: 659f98db-ed88-462d-a590-57e92bc966ed
+		summarizeBy: none
+		sourceColumn: Category Option Combo UID
+
+		annotation SummarizationSetBy = Automatic
+
+	column EleCat
+		dataType: string
+		lineageTag: 44a693b7-cdda-4162-955b-2b558993a657
+		summarizeBy: none
+		sourceColumn: EleCat
+
+		annotation SummarizationSetBy = Automatic
+
+	column EleCatAtt
+		dataType: string
+		lineageTag: 084f9f8f-4f91-4630-8c02-3baf414d6730
+		summarizeBy: none
+		sourceColumn: EleCatAtt
+
+		annotation SummarizationSetBy = Automatic
+
+	column Disaggregation
+		dataType: string
+		lineageTag: 734f263b-5250-43ba-8b9b-6dd703c4c10f
+		summarizeBy: none
+		sourceColumn: Disaggregation
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_CascataTxTB = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\elcidio.tembe\Documents\Dev\Power BI\Mapping\TX_TB\TB4(CASCATA MENSAL)_20241010.csv"),[Delimiter=",", Columns=11, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"ID da Ficha", Int64.Type}, {"ID do Elemento de Dados", Int64.Type}, {"Category Option Combo ID", Int64.Type}}),
+				    #"Added Custom" = Table.AddColumn(#"Changed Type", "Disaggregation", each if Text.Contains([Category Option Combo Name], "Already on ART")
+				then "Already on ART"
+				else if Text.Contains([Category Option Combo Name], "New On ART")
+				or Text.Contains([Category Option Combo Name], "New on ART")
+				then "New On ART"
+				else null),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Added Custom",{{"Disaggregation", type text}}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Changed Type1",null,"TB testing result",Replacer.ReplaceValue,{"Disaggregation"})
+				in
+				    #"Replaced Value"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

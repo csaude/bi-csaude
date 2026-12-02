@@ -1,0 +1,40 @@
+table US_DAH
+	lineageTag: 2154627b-5d80-4902-ad0e-2bca04d94a2e
+
+	column Distr_
+		dataType: string
+		lineageTag: f1f85ec8-2218-4284-b241-c8231f5a9035
+		summarizeBy: none
+		sourceColumn: Distr_
+
+		annotation SummarizationSetBy = Automatic
+
+	column DHIS_ORG_Unit
+		dataType: string
+		lineageTag: 393051a4-5ada-4112-b31e-8df8f5c0d81c
+		summarizeBy: none
+		sourceColumn: DHIS_ORG_Unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column US_DAH
+		dataType: string
+		lineageTag: daaeeb25-285d-413a-b0ac-05924c100d76
+		summarizeBy: none
+		sourceColumn: US_DAH
+
+		annotation SummarizationSetBy = Automatic
+
+	partition US_DAH = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("fdXLkqIwFADQX7FcT9U0PlCXCAqoIPLw1dWLEFACQRQI2vzRfMf82ARQp6dNzS6Bk5Dk3hve39sCzpOWluAEkt+/Wj9bitn68shv/2jrk8X2sJQukaC0P368t2WEGym1aLMSpifEtozK23DRCJISnwrRatVNStSI7IzEtsqAr4mK70CtZ9DLgeTFJyvhRvVrDRzBKQQtD7TEJMtBY78/pQO9+VaZjq21KHX/M1AHp7z6zBkVvLdRLvoKNhphcDreVyKCFMGEqrgk+vTIaTd+xFABykHsVk7rSqVxU2aH0ebVSQAGxCPVGqe6eeGSq7RAmOEI7QQVW8Lpcp2DqDtYvDJ6jkfSOHKyZja8RfISvboFgiitFqfoPLAzrbfKGIvTQAjqpeXO2BpOM15daAzVdCjDayiQXrHAoclgyelYxzhLN+4+PxDYcxmKVNtsDg4XyBEX0aE/M16hThEpEWX2Ud5/hjYmkvXKLOD6uN7DBO20EjjeZS++Mtuni6uU7sy0qKOk8vzyqtY0CLhamRGlGzUSjlP7e6gmRktCWZ7S6OOW5385HD2Sg7h/PJw60bcxtJb+Mmu3jYkqFjbUG0bLy30kdt2mSOhhAwjifHss/0W02J5ocoCX83zAccX2L/Lx17loj8KwZ/BO97YkWL1DTGgEHq7pWL5XLU8QJI6fkevSvudLcvbRc8qqTZHszLh8v8dD7jFhmtJJQP3tarfPPsWr8TyQIyi797OkgQWQpOmzJu9dSsedW+qI+2xeNB/XaSECDzy29OxS6vOerPBX6baZ1tTwXXC6h7FpV5lo6Nm+cy775rlGK+JjFD8dN6C7zv3YrStF6Pe9tZ4o8iRn4U6vCveM4KDCsm2PsJej+ABYuLaSXz7mvvY2bhGMutDss7gY0Cyu7xzHyKdm5zJMbycmTOjum635Sjfnh9ynnrCgClFz6UTSJixWb8NZ943paDHSysB14Z4nZ12L3fGQ3zFt0mTw2ii4g5e7KjywmFaFiDI417UwEgte99nsceFlfnDLVFQm/Q0bXggqAP1RmKg6ot1m2d1O37qJE/2f3zNaGh23rgSPi3HG9mlKN9ac6nTPK8E0nRXsHNAQBCGpJdSW/NWedMIDM7VoVhN0qlNl1zXVwXD9mYQdlrTo+dM/TuGjugRu6yFnWr1zmIYsvQbpvaYj9W2VdzprErPcnp5u7VJjpQTJ/u3sqC+O3mVGmhToBFF1mQE6KnZ//yrrGl/1t3AcB0KUbV8GKmKV388nVCMs6TFw9ldz8qqNf6gLu8ProNBWstD++PgD", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Distr_ = _t, DHIS_ORG_Unit = _t]),
+				    #"Added Custom" = Table.AddColumn(Source, "US_DAH", each "US_DAH")
+				in
+				    #"Added Custom"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

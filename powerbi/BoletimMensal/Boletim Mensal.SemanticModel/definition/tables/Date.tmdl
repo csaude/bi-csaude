@@ -1,0 +1,189 @@
+table Date
+	lineageTag: a5be6b89-0fe1-488c-898a-e4ab0739787b
+
+	measure Views = SUM('Data Element Values'[Desempenho Mensal])
+		lineageTag: c23cfc4c-cb53-4d90-ad26-5422bcd6b9a4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Views (YTD)' =
+			
+			TOTALYTD([Views], 'Date'[Date])
+		lineageTag: 47731eda-24af-463e-9da4-bdcfa652df23
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Views (Previous YTD)' =
+			
+			CALCULATE(
+			    [Views (YTD)],
+			    // DATESYTD(DATEADD('Date Table'[Date],-1,YEAR))
+			    SAMEPERIODLASTYEAR('Date'[Date])
+			)
+		lineageTag: e726d53c-08aa-4f4e-a2d0-cd698f083034
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Views (All Prior Years, YTD)' =
+			
+			VAR YearsBack = YEAR(TODAY()) - SELECTEDVALUE('Date'[Year],2020)
+			RETURN
+			CALCULATE(
+			    [Views (YTD)],
+			    DATEADD('Date'[Date],-YearsBack,YEAR)
+			)
+		lineageTag: 9492ba20-1991-418e-9d5d-eb2230c95a17
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Last Refreshed Date' = UTCNOW()
+		formatString: General Date
+		lineageTag: f86ab86d-b0f6-4e4b-a2c0-b48dc4167308
+
+	measure 'Last refresh Month' = CALCULATE(max('Date'[Date]), all('Date'))
+		formatString: General Date
+		lineageTag: d774c9cf-85dd-4747-a50e-2edc497c9df2
+
+	measure 'Report period' = ```
+			"Período de Reporte: "&FORMAT([Last refresh Month],"MMmm, yyYY") 
+			```
+		lineageTag: e9c7cbbd-7368-4c33-b197-c732d8f9f873
+
+	measure Mes = SELECTEDVALUE('Date'[month])
+		formatString: 0
+		lineageTag: 1ab79257-769c-4b17-a83e-109b104bca53
+
+	measure Date_key = MAX('Date'[Month])
+		formatString: 0
+		lineageTag: 11ff7496-c01f-41f1-b0db-cd1f442dc670
+
+	measure Date_Month = MAX('Date'[Month])
+		formatString: 0
+		lineageTag: e090debc-00cd-42be-8a82-59dc41d53823
+
+	column DateKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 48f18a04-45da-4258-9cfb-803ce18e4283
+		summarizeBy: none
+		sourceColumn: DateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 788203c6-93da-439d-b2b1-8ca203202b92
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Month
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 6498026c-0c99-4a42-8c62-8ae77c7d1e54
+		summarizeBy: none
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: string
+		lineageTag: 043cb121-080f-49d0-8a60-182106ecb051
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Trimestre
+		dataType: string
+		lineageTag: 5715b6dc-79dc-423b-945f-850c0f96ceed
+		summarizeBy: none
+		sourceColumn: Trimestre
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Financial Year'
+		dataType: string
+		lineageTag: d73b1f20-4117-477c-8d8b-57103cc2a0a0
+		summarizeBy: none
+		sourceColumn: Financial Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Week
+		dataType: string
+		lineageTag: 87b79a32-b3d8-4fe2-a6f3-b02f2ad57934
+		summarizeBy: none
+		sourceColumn: Week
+
+		annotation SummarizationSetBy = Automatic
+
+	column FinancialYearSort = IF(MONTH('Date'[Date]) > 10, MONTH('Date'[Date]) - 10, MONTH('Date'[Date]) + 10)
+		formatString: 0
+		lineageTag: 0ac0c05b-cdd9-45de-bde8-6cda967aea96
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mês/Ano = ```
+			FORMAT ( 'Date'[Date], "YYYY MMM" ) 
+			```
+		lineageTag: c1787e98-03df-40c6-a19f-f04aa2b3c8a5
+		summarizeBy: none
+		sortByColumn: Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateTime
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 217161c7-b8b5-4043-8d51-aee76b46b25a
+		summarizeBy: none
+		sourceColumn: DateTime
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Last months' = if([Month]=MAX('Date'[Month]),TRUE(),FALSE())
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: dfb5ed06-ea2e-47c8-98c9-32307588658e
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cond.Month'
+		dataType: int64
+		formatString: 0
+		lineageTag: b130f8d3-e6f1-46e1-a1e6-c18de7c8cde0
+		summarizeBy: sum
+		sourceColumn: Cond.Month
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Date-a8c75f04-2f0e-4ec9-8c9a-662cced7e42c = m
+		mode: import
+		source =
+				let
+				    Source = DHIS2.Contents("https://dhis2.csaude.org.mz/", #date(2020, 1, 1), #date(2026, 11, 11), null),
+				    Date1 = Source{[Name="Date"]}[Data],
+				    #"Duplicated Column" = Table.DuplicateColumn(Date1, "Date", "Date - Copy"),
+				    #"Renamed Columns" = Table.RenameColumns(#"Duplicated Column",{{"Date - Copy", "DateTime"}}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Renamed Columns",{{"DateTime", type datetime}}),
+				    #"Filtered Rows" = Table.SelectRows(#"Changed Type", each [DateTime] >= RangeStart and [DateTime] < RangeEnd),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Filtered Rows",{{"Month", Int64.Type}, {"DateTime", type date}}),
+				    #"Added Conditional Column" = Table.AddColumn(#"Changed Type1", "Cond.Month", each if [Month] > 202309 then 202310 else 202309),
+				    #"Changed Type2" = Table.TransformColumnTypes(#"Added Conditional Column",{{"Cond.Month", Int64.Type}}),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Changed Type2",{{"Quarter", "Trimestre"}})
+				in
+				    #"Renamed Columns1"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

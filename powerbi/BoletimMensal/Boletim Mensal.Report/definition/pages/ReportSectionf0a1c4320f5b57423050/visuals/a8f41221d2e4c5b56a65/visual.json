@@ -1,0 +1,139 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "a8f41221d2e4c5b56a65",
+  "position": {
+    "x": 204.26943005181346,
+    "y": 342.2176165803109,
+    "z": 1000,
+    "height": 46.424870466321245,
+    "width": 533.2227979274611,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "\"Pacientes Elegíveis ao TPT\" =",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontFamily": "Segoe (Bold)",
+                      "fontStyle": "italic"
+                    }
+                  },
+                  {
+                    "value": " "
+                  },
+                  {
+                    "value": "TX_CURR - Pacientes Actualmente em TPT - Pacientes que Completaram TPT - Pacientes não Eleg",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontFamily": "Consolas",
+                      "fontStyle": "italic"
+                    }
+                  },
+                  {
+                    "value": "í"
+                  },
+                  {
+                    "value": "veis ao TPT",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontFamily": "Consolas",
+                      "fontStyle": "italic"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "\"Pacientes não Elegiveis ao TPT\"",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontFamily": "Segoe (Bold)",
+                      "fontStyle": "italic"
+                    }
+                  },
+                  {
+                    "value": " "
+                  },
+                  {
+                    "value": "=",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontFamily": "Segoe (Bold)",
+                      "fontStyle": "italic"
+                    }
+                  },
+                  {
+                    "value": " "
+                  },
+                  {
+                    "value": "TB_Pacientes com Rastreio Positivo + Pacientes em Tratamento TB",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontFamily": "Consolas",
+                      "fontStyle": "italic"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#ABEBA8'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

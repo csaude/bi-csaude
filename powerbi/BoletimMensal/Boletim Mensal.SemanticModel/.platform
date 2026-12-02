@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Boletim Mensal"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "7f62da7d-25b1-478b-b9cb-ab3166f7c0de"
+  }
+}

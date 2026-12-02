@@ -1,0 +1,44 @@
+table Dim_Distrito
+	lineageTag: 9040e8cb-39d9-4999-a39e-e182cbdd383a
+
+	column DistrictoID
+		dataType: int64
+		formatString: 0
+		lineageTag: eaa481e0-3e45-4a0a-b829-fecd5df69ceb
+		summarizeBy: none
+		sourceColumn: DistrictoID
+
+		annotation SummarizationSetBy = Automatic
+
+	column DistrictoUID
+		dataType: string
+		lineageTag: 7a3728e6-cf16-4dda-82f2-e088be565e8d
+		summarizeBy: none
+		sourceColumn: DistrictoUID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Districto
+		dataType: string
+		lineageTag: 92f24d53-12a0-44c2-8608-ce21df10931a
+		summarizeBy: none
+		sourceColumn: Districto
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Distrito-10fec8f2-45bd-4ed2-be5f-65a79eefc81b = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("45.79.248.96:5499", "dhis"),
+				    public__orgunitstructure = Source{[Schema="public",Item="_orgunitstructure"]}[Data],
+				    #"Removed Columns" = Table.RemoveColumns(public__orgunitstructure,{"organisationunitid", "organisationunituid", "level", "idlevel1", "uidlevel1", "namelevel1", "idlevel2", "uidlevel2", "namelevel2"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Removed Columns",{{"namelevel3", "Districto"}, {"idlevel3", "DistrictoID"}, {"uidlevel3", "DistrictoUID"}}),
+				    #"Removed Columns1" = Table.RemoveColumns(#"Renamed Columns",{"idlevel4", "uidlevel4", "namelevel4"}),
+				    #"Removed Top Rows" = Table.Skip(#"Removed Columns1",2),
+				    #"Removed Duplicates" = Table.Distinct(#"Removed Top Rows", {"DistrictoID"})
+				in
+				    #"Removed Duplicates"
+
+	annotation PBI_ResultType = Table
+

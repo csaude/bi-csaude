@@ -1,0 +1,48 @@
+table 'Cascata de Sexo'
+	lineageTag: 69e3c9ac-a71e-48c9-9c50-02e040004275
+
+	measure 'TX_PVLS: Supressão Viral Homens' = CALCULATE([TX_PVLS: Supressão Viral],FILTER('Cascata de Sexo','Cascata de Sexo'[Cascata de Sexo]="Masculino"))
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 5433f3b2-d87d-4c24-830c-220585317780
+
+		changedProperty = FormatString
+
+	column 'Cascata de Sexo'
+		dataType: string
+		lineageTag: 12ecc7b4-791e-4a91-adb2-abe2cd6d2489
+		summarizeBy: none
+		sourceColumn: Cascata de Sexo
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Category Option Combo Id'
+		dataType: string
+		lineageTag: 985826af-8a27-4b0d-bdef-f247d35727cf
+		summarizeBy: none
+		sourceColumn: Category Option Combo Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sexo
+		dataType: string
+		lineageTag: 0b5d164e-7c86-4302-970c-c8a8169d2540
+		summarizeBy: none
+		sourceColumn: Sexo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Cascata de Sexo-fb8ddfb4-9452-430a-8d24-abd607aafa75' = m
+		mode: import
+		source =
+				let
+				    Source = DHIS2.Contents("https://dhis2.csaude.org.mz/", null, null, null),
+				    Dimensions = Source{[Name="Dimensions"]}[Data],
+				    #"Cascata de Sexo1" = Dimensions{[Name="Cascata de Sexo"]}[Data],
+				    #"Inserted First Characters" = Table.AddColumn(#"Cascata de Sexo1", "Sexo", each Text.Start([Cascata de Sexo], 1), type text)
+				in
+				    #"Inserted First Characters"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

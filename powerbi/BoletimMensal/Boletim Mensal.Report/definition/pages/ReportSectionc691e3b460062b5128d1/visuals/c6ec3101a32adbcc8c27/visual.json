@@ -1,0 +1,387 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "c6ec3101a32adbcc8c27",
+  "position": {
+    "x": 73.170731707317074,
+    "y": 49.756097560975611,
+    "z": 0,
+    "height": 595.609756097561,
+    "width": 1112.1951219512196,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "VersionControl"
+                    }
+                  },
+                  "Property": "Variável"
+                }
+              },
+              "queryRef": "VersionControl.Variável",
+              "nativeQueryRef": "Variável"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "VersionControl"
+                    }
+                  },
+                  "Property": "Indicador"
+                }
+              },
+              "queryRef": "VersionControl.Indicador",
+              "nativeQueryRef": "Indicador"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "VersionControl"
+                    }
+                  },
+                  "Property": "Meta_Annual"
+                }
+              },
+              "queryRef": "VersionControl.Meta_Annual",
+              "nativeQueryRef": "MA",
+              "displayName": "MA"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "VersionControl"
+                    }
+                  },
+                  "Property": "Meta"
+                }
+              },
+              "queryRef": "VersionControl.Meta",
+              "nativeQueryRef": "MM",
+              "displayName": "MM"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "VersionControl"
+                    }
+                  },
+                  "Property": "ResultadoAcumulado"
+                }
+              },
+              "queryRef": "VersionControl.ResultadoAcumulado",
+              "nativeQueryRef": "RA",
+              "displayName": "RA"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "VersionControl"
+                    }
+                  },
+                  "Property": "Alcance Meta-Anual"
+                }
+              },
+              "queryRef": "VersionControl.Alcance Meta-Anual",
+              "nativeQueryRef": "AMA",
+              "displayName": "AMA"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "VersionControl"
+                    }
+                  },
+                  "Property": "Alcance da Meta"
+                }
+              },
+              "queryRef": "VersionControl.Alcance da Meta",
+              "nativeQueryRef": "AMM",
+              "displayName": "AMM"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "VersionControl"
+                  }
+                },
+                "Property": "Variável"
+              }
+            },
+            "direction": "Ascending"
+          },
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "VersionControl"
+                  }
+                },
+                "Property": "Indicador"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": -0.5
+                    }
+                  }
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'''Segoe UI Semibold'', wf_segoe-ui_semibold, helvetica, arial, sans-serif'"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "total": [
+        {
+          "properties": {}
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Resultados e Alcance da Meta'"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'center'"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'''Segoe UI Bold'', wf_segoe-ui_bold, helvetica, arial, sans-serif'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "Filter8c7fbd9fe33b3f94810b",
+        "ordinal": 0,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "VersionControl"
+              }
+            },
+            "Property": "Variável"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "Filterdd7ccc9dacc3fedfb1e7",
+        "ordinal": 1,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "VersionControl"
+              }
+            },
+            "Property": "Indicador"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "Filter14e1ad5b55a434accf13",
+        "ordinal": 2,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "VersionControl"
+              }
+            },
+            "Property": "Meta_Annual"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "Filter8bbac62c378a22abac21",
+        "ordinal": 3,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "VersionControl"
+              }
+            },
+            "Property": "Meta"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "Filtere2aa2feb6501d44b8a60",
+        "ordinal": 4,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "VersionControl"
+              }
+            },
+            "Property": "ResultadoAcumulado"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "Filter5e8b4f7e0d7baacc0336",
+        "ordinal": 5,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "VersionControl"
+              }
+            },
+            "Property": "Alcance Meta-Anual"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "Filtere28b7be7b474eca510e5",
+        "ordinal": 6,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "VersionControl"
+              }
+            },
+            "Property": "Alcance da Meta"
+          }
+        },
+        "type": "Advanced"
+      }
+    ],
+    "filterSortOrder": "Custom"
+  }
+}

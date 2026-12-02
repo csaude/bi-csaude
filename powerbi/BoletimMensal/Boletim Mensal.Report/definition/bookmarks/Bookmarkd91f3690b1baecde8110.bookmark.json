@@ -1,0 +1,1017 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.0.0/schema.json",
+  "displayName": "HTS_TST_Num (US)",
+  "name": "Bookmarkd91f3690b1baecde8110",
+  "options": {
+    "applyOnlyToTargetVisuals": true,
+    "targetVisualNames": []
+  },
+  "explorationState": {
+    "version": "1.3",
+    "activeSection": "ReportSection127e8ae90202dab32a79",
+    "filters": {
+      "byExpr": [
+        {
+          "name": "Filter9b54b805e32e5ceda8bc",
+          "type": "Categorical",
+          "filter": {
+            "Version": 2,
+            "From": [
+              {
+                "Name": "d",
+                "Entity": "Date_Table",
+                "Type": 0
+              }
+            ],
+            "Where": [
+              {
+                "Condition": {
+                  "In": {
+                    "Expressions": [
+                      {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Source": "d"
+                            }
+                          },
+                          "Property": "Ano Fiscal"
+                        }
+                      }
+                    ],
+                    "Values": [
+                      [
+                        {
+                          "Literal": {
+                            "Value": "'FY 2020'"
+                          }
+                        }
+                      ],
+                      [
+                        {
+                          "Literal": {
+                            "Value": "'FY 2021'"
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "Date_Table"
+                }
+              },
+              "Property": "Ano Fiscal"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "Filtera9a52f7da6ac252e6cd3",
+          "type": "Categorical",
+          "filter": {
+            "Version": 2,
+            "From": [
+              {
+                "Name": "d",
+                "Entity": "Date",
+                "Type": 0
+              }
+            ],
+            "Where": [
+              {
+                "Condition": {
+                  "In": {
+                    "Expressions": [
+                      {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Source": "d"
+                            }
+                          },
+                          "Property": "Mês/Ano"
+                        }
+                      }
+                    ],
+                    "Values": [
+                      [
+                        {
+                          "Literal": {
+                            "Value": "'2020 Jul'"
+                          }
+                        }
+                      ],
+                      [
+                        {
+                          "Literal": {
+                            "Value": "'2020 Aug'"
+                          }
+                        }
+                      ],
+                      [
+                        {
+                          "Literal": {
+                            "Value": "'2020 Sep'"
+                          }
+                        }
+                      ],
+                      [
+                        {
+                          "Literal": {
+                            "Value": "'2020 Oct'"
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "Date"
+                }
+              },
+              "Property": "Mês/Ano"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "Filter7e610741c39031231d86",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "Date_Table"
+                }
+              },
+              "Property": "Trimestre"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "Filter701094783dde67038097",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "Organisation Units"
+                }
+              },
+              "Property": "Distrito"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "Filter882652b6c086d67b8ed1",
+          "type": "Categorical",
+          "expression": {
+            "HierarchyLevel": {
+              "Expression": {
+                "Hierarchy": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Organisation Units"
+                    }
+                  },
+                  "Hierarchy": "Country Hierarchy"
+                }
+              },
+              "Level": "US"
+            }
+          },
+          "howCreated": 1
+        }
+      ]
+    },
+    "sections": {
+      "ReportSection127e8ae90202dab32a79": {
+        "visualContainers": {
+          "630ca47cc085b1104100": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "Filterf31a5ef8a8861680914e",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Date_Table"
+                        }
+                      },
+                      "Property": "Mês / Ano"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                {
+                  "name": "Filter16093867c00e89d3a729",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "Crianças<10anos"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "Filter4979e955763901943d01",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "Homens_"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                {
+                  "name": "Filter6bda9eb260ccae056b9a",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "Mulheres_"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                {
+                  "name": "597474a03b8888be7a9e",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "H_Bol"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "014baefee4509301c62e",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "F_Bol"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "7020638370c2beacf76c",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "DATIM TARGET: HTS_TST"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "752e349617c9bf27ebd2",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "BH_Bol-Pct"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "f12d3f382c980b45e13e",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Date"
+                        }
+                      },
+                      "Property": "Mês/Ano"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "288b372cc6737cdade55",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "BF_Bol-Pct"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "lineStackedColumnComboChart",
+              "objects": {},
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Date"
+                        }
+                      },
+                      "Property": "Mês/Ano"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "0a163f1d0d0a43010281": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "Filter18f597f1116939ec1a25",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Date_Table"
+                        }
+                      },
+                      "Property": "Mês / Ano"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                {
+                  "name": "Filter2c2e4dd0624038a075ad",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "Crianças<10anosPOS"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "Filter1bf76673ac6924b07b88",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "HomensPOS_"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                {
+                  "name": "Filter3f83f7cd4cd08ace849e",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "MulheresPOS_"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                {
+                  "name": "4df82bff77a47500b3f4",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "F_Pos"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "cf490eaa9ee654f6d406",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "H_Pos"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "2a6fb3e1dc47f3a3de52",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "DATIM TARGET: HTS_TST_POS"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "c004d837da103d3876f1",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "BH_Bol-Pct_Pos"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "10dded1e7f629778f5d9",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Date"
+                        }
+                      },
+                      "Property": "Mês/Ano"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "f16ace4f90afebdfa426",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "BF_Bol-Pct_Pos"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "lineStackedColumnComboChart",
+              "objects": {},
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Date"
+                        }
+                      },
+                      "Property": "Mês/Ano"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "074de56915999396e10e": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "Filter3b8c271eea1e4cc0b1a9",
+                  "type": "Categorical",
+                  "filter": {
+                    "Version": 2,
+                    "From": [
+                      {
+                        "Name": "d",
+                        "Entity": "Date",
+                        "Type": 0
+                      }
+                    ],
+                    "Where": [
+                      {
+                        "Condition": {
+                          "In": {
+                            "Expressions": [
+                              {
+                                "Column": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Source": "d"
+                                    }
+                                  },
+                                  "Property": "Mês/Ano"
+                                }
+                              }
+                            ],
+                            "Values": [
+                              [
+                                {
+                                  "Literal": {
+                                    "Value": "'2020 Oct'"
+                                  }
+                                }
+                              ]
+                            ]
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Date"
+                        }
+                      },
+                      "Property": "Mês/Ano"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                {
+                  "name": "Filter27d23a7530b09743089a",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "Post ANC1"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                {
+                  "name": "Filter5b9cd3390796a6462092",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "Caso Indice US Pos"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "Filter8c141a32a905b2e5101e",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "BS e Triagem Pos"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "Filter9cd86103668664686074",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "Clinica TB Pos"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "Filter863ebddec19c59480cd6",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "Enfermearia Pos"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "Filterdb1aea01ece17d1e05d0",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "UATS Pos"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "Filter6de51c0bdbe6cbd7cd7e",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "PTV (1ª CPN) Post"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "Filter28c7b007cb8824862a9b",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "Pediatria Pos"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "Filter28a7fc2a307eb966b866",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "Outros pontos de atip Pos"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "Filter727ac40da040566e0115",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "Post ANC1 Post"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "pieChart",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "Caso Indice US Pos"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "f9872fb02b04a9d30a42": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "Filteref883de062c2a74b1694",
+                  "type": "Categorical",
+                  "filter": {
+                    "Version": 2,
+                    "From": [
+                      {
+                        "Name": "d",
+                        "Entity": "Date",
+                        "Type": 0
+                      }
+                    ],
+                    "Where": [
+                      {
+                        "Condition": {
+                          "In": {
+                            "Expressions": [
+                              {
+                                "Column": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Source": "d"
+                                    }
+                                  },
+                                  "Property": "Mês/Ano"
+                                }
+                              }
+                            ],
+                            "Values": [
+                              [
+                                {
+                                  "Literal": {
+                                    "Value": "'2020 Oct'"
+                                  }
+                                }
+                              ]
+                            ]
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Date"
+                        }
+                      },
+                      "Property": "Mês/Ano"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                {
+                  "name": "Filterbaa50dc40199000ed07e",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "Post ANC1"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "Filtere7d8acb7c15862b7c20e",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "Caso Indice US"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "Filterc43dd54047e3d6828966",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "BS e Triagem"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "Filter751a26c918d499166a49",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "Clinica TB"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "Filterb09a2af18bd0e0252580",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "Enfermearia"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "Filter9aee9b2a8a8c60776b59",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "UATS"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "Filter2c9c0fd03d3721465bc0",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "PTV (1ª CPN)"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "Filterb1e7052a40c28805b8c6",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "Pediatria"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "Filter86c02c7809651690c002",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "Outros pontos de atip"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "pieChart",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Data Element Values"
+                        }
+                      },
+                      "Property": "Caso Indice US"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "objects": {
+      "merge": {
+        "outspacePane": [
+          {
+            "properties": {
+              "expanded": {
+                "expr": {
+                  "Literal": {
+                    "Value": "true"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

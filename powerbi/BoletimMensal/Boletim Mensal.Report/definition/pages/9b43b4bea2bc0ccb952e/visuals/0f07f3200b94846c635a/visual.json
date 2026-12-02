@@ -1,0 +1,108 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "0f07f3200b94846c635a",
+  "position": {
+    "x": 408.76847290640393,
+    "y": 113.49753694581281,
+    "z": 15000,
+    "height": 456.6502463054187,
+    "width": 636.6502463054187,
+    "tabOrder": 15000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Data Element Values"
+                    }
+                  },
+                  "Property": "Period"
+                }
+              },
+              "queryRef": "Data Element Values.Period",
+              "nativeQueryRef": "Period"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Data Element Values"
+                    }
+                  },
+                  "Property": "TX_RTT Unknown CD4"
+                }
+              },
+              "queryRef": "Data Element Values.TX_RTT Unknown CD4",
+              "nativeQueryRef": "TX_RTT Unknown CD4"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Data Element Values"
+                    }
+                  },
+                  "Property": "TX_RTT Not Eligible for CD4"
+                }
+              },
+              "queryRef": "Data Element Values.TX_RTT Not Eligible for CD4",
+              "nativeQueryRef": "TX_RTT Not Eligible for CD4"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Data Element Values"
+                    }
+                  },
+                  "Property": "TX_RTT CD4 ≥ 200"
+                }
+              },
+              "queryRef": "Data Element Values.TX_RTT CD4 ≥ 200",
+              "nativeQueryRef": "TX_RTT CD4 ≥ 200"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Data Element Values"
+                    }
+                  },
+                  "Property": "TX_RTT CD4 < 200"
+                }
+              },
+              "queryRef": "Data Element Values.TX_RTT CD4 < 200",
+              "nativeQueryRef": "TX_RTT CD4 < 200"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Data Element Values"
+                    }
+                  },
+                  "Property": "TX_RTT CD4"
+                }
+              },
+              "queryRef": "Data Element Values.TX_RTT CD4",
+              "nativeQueryRef": "TX_RTT CD4"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

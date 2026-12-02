@@ -1,0 +1,29 @@
+table 'Faixa Etária - MICV'
+	lineageTag: 8436b843-1bdb-40e6-a9a3-eb282e5e0949
+
+	column 'Faixa Etária'
+		dataType: string
+		lineageTag: 23b434bd-43ef-4271-b3c7-6c17386bdc7b
+		summarizeBy: none
+		sourceColumn: Faixa Etária
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Category Option Combo UID'
+		dataType: string
+		lineageTag: 8688bcf0-3732-4cf4-ba32-e44efe06725b
+		summarizeBy: none
+		sourceColumn: Category Option Combo UID
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Faixa Etária - MICV-f01c795b-ee06-4d71-bbec-480a411cbbaf' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WMtA1UUjMyy9W0lHKKUwMSndLywxKDVWK1YlWMtW1hEl5ZjgGJfkaOAV6lIKlDA10DeH6yjNCi7yznCJcMjMgkqYK+aUK2lDZkMqk9AyzZGMzb1+wrBGSzqxkz7IiI++c8ORyLDrTnEIKijKTAgNCc5RiYwE=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Faixa Etária" = _t, #"Category Option Combo UID" = _t])
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

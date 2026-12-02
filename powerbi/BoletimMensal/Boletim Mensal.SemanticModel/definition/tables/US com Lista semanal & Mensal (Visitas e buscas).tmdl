@@ -1,0 +1,62 @@
+table 'US com Lista semanal & Mensal (Visitas e buscas)'
+	lineageTag: dfdc96be-aa6b-435a-87f3-29a6dbb737c7
+
+	column US
+		dataType: string
+		lineageTag: 32b11031-3b11-4fc5-b660-a5deeee30b70
+		summarizeBy: none
+		sourceColumn: US
+
+		annotation SummarizationSetBy = Automatic
+
+	column DATIMCODE
+		dataType: string
+		lineageTag: d3612854-7e54-4c00-880f-2b6426bfc09a
+		summarizeBy: none
+		sourceColumn: DATIMCODE
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'POP Semanal'
+		dataType: string
+		lineageTag: 9d3b0c53-45c1-4f0a-878a-42704f8cf632
+		summarizeBy: none
+		sourceColumn: POP Semanal
+
+		annotation SummarizationSetBy = Automatic
+
+	column orgunitid
+		dataType: string
+		lineageTag: a4b1a564-cbb0-4da2-ae1c-0f5ed62b3f3d
+		summarizeBy: none
+		sourceColumn: orgunitid
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'US GA '
+		dataType: string
+		lineageTag: 566e678b-82d2-451c-87a3-5ee3033a626e
+		summarizeBy: none
+		sourceColumn: "US GA "
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'US com Lista semanal & Mensal (Visitas e buscas)-69a692ab-7170-4b7d-b5d0-cd29b144678d' = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(Web.Contents("https://fghmz-my.sharepoint.com/personal/elcidio_tembe_fgh_org_mz/Documents/DATIM%20Form_Q2FY22_Codicos%20das%20US%20com%20POP_VBC.xlsm"), null, true),
+				    #"US com Lista semanal & Mensal_Sheet" = Source{[Item="US com Lista semanal & Mensal",Kind="Sheet"]}[Data],
+				    #"Removed Other Columns" = Table.SelectColumns(#"US com Lista semanal & Mensal_Sheet",{"Column1", "Column2", "Column4","Column5","Column6"}),
+				    #"Removed Top Rows" = Table.Skip(#"Removed Other Columns",10),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Removed Top Rows", [PromoteAllScalars=true]),
+				    #"Renamed Columns" = Table.RenameColumns(#"Promoted Headers",{{"Column1", "US"}, {"Column2", "DATIMCODE"}}),
+				    #"Filtered Rows" = Table.SelectRows(#"Renamed Columns", each ([DATIMCODE] <> null) and ([orgunitid] <> null)),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Filtered Rows",{{"POP Semanal", type text}}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Changed Type","1","Com POP VBC",Replacer.ReplaceText,{"POP Semanal"}),
+				    #"Replaced Value1" = Table.ReplaceValue(#"Replaced Value","0","Sem POP VBC",Replacer.ReplaceText,{"POP Semanal"})
+				in
+				    #"Replaced Value1"
+
+	annotation PBI_ResultType = Table
+

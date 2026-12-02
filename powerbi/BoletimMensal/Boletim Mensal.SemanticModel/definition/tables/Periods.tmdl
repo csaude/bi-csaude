@@ -1,0 +1,51 @@
+table Periods
+	lineageTag: 26563c51-5895-41bf-8976-a3ffb29bafea
+
+	column DateKey
+		dataType: int64
+		formatString: 0
+		lineageTag: a6ec71b1-96f3-4f75-8c27-679f6cfc16e6
+		summarizeBy: none
+		sourceColumn: DateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Interval
+		dataType: string
+		lineageTag: 0d5cfd13-b006-4c0b-b848-b03ee1a4380e
+		summarizeBy: none
+		sourceColumn: Interval
+
+		annotation SummarizationSetBy = Automatic
+
+	column Period
+		dataType: string
+		lineageTag: 19bf4566-4da8-4c07-803a-fd6628e59647
+		summarizeBy: none
+		sourceColumn: Period
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'DateKey - Copy'
+		dataType: int64
+		formatString: 0
+		lineageTag: 0ddb6896-31f4-4281-a629-f0a2213d5091
+		summarizeBy: sum
+		sourceColumn: DateKey - Copy
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Periods-027f4dea-a944-4401-8e5b-00423c2a1fc4 = m
+		mode: import
+		source =
+				let
+				    Source = DHIS2.Contents("https://dhis2.csaude.org.mz/", #date(2020, 1, 1), #date(2026, 10, 10), null),
+				    Periods1 = Source{[Name="Periods"]}[Data],
+				    #"Duplicated Column" = Table.DuplicateColumn(Periods1, "DateKey", "DateKey - Copy")
+				in
+				    #"Duplicated Column"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

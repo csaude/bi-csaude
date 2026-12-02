@@ -1,0 +1,50 @@
+expression RangeStart = #datetime(2020, 1, 1, 0, 0, 0) meta [IsParameterQuery=true, Type="DateTime", IsParameterQueryRequired=true]
+	lineageTag: 0b2ff9f6-9938-4a77-a133-b2d5ebaacb7b
+
+	annotation PBI_ResultType = DateTime
+
+	annotation PBI_NavigationStepName = Navigation
+
+/// Required to perform incremental refres in Power BI service
+expression RangeEnd = #datetime(2026, 11, 1, 0, 0, 0) meta [IsParameterQuery = true, IsParameterQueryRequired = true, Type = type datetime]
+	lineageTag: 152122f8-67de-4215-aeee-c961a793212d
+
+	annotation PBI_ResultType = DateTime
+
+	annotation PBI_NavigationStepName = Navigation
+
+expression 'Errors in Resultados Preliminares' =
+		let
+		Source = #"Resultados Preliminares",
+		  #"Detected Type Mismatches" = let
+		    tableWithOnlyPrimitiveTypes = Table.SelectColumns(Source, Table.ColumnsOfType(Source, {type nullable number, type nullable text, type nullable logical, type nullable date, type nullable datetime, type nullable datetimezone, type nullable time, type nullable duration})),
+		    recordTypeFields = Type.RecordFields(Type.TableRow(Value.Type(tableWithOnlyPrimitiveTypes))),
+		    fieldNames = Record.FieldNames(recordTypeFields),
+		    fieldTypes = List.Transform(Record.ToList(recordTypeFields), each [Type]),
+		    pairs = List.Transform(List.Positions(fieldNames), (i) => {fieldNames{i}, (v) => if v = null or Value.Is(v, fieldTypes{i}) then v else error [Message = "The type of the value does not match the type of the column.", Detail = v], fieldTypes{i}})
+		in
+		    Table.TransformColumns(Source, pairs),
+		  #"Added Index" = Table.AddIndexColumn(#"Detected Type Mismatches", "Row Number" ,1),
+		  #"Kept Errors" = Table.SelectRowsWithErrors(#"Added Index", {"Variável", "Indicador", "Org Unit", "Resultado Abs Preliminar", "Resultado Pro Preliminar"}),
+		  #"Reordered Columns" = Table.ReorderColumns(#"Kept Errors", {"Row Number", "Variável", "Indicador", "Org Unit", "Resultado Abs Preliminar", "Resultado Pro Preliminar"})
+		in
+		  #"Reordered Columns"
+	lineageTag: 0e9c3601-deb2-47ba-8419-d04b137510b9
+	queryGroup: 'Query Errors - 7/21/2023 12:26:52 PM'
+
+	annotation PBI_NavigationStepName = Navigation
+
+expression Dim_Mapping_BM =
+		let
+		    Source = Csv.Document(Web.Contents("https://docs.google.com/spreadsheets/d/e/2PACX-1vTAe1x7iHmw73zwknd7aKLNhAkJWFZeYwBgnXi0hrzZAbd6K4ppV_moVR-6EZYBmbwVZCBGsADx2pgF/pub?gid=732955985&single=true&output=csv"),[Delimiter=",", Columns=16, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+		    #"Removed Top Rows" = Table.Skip(Source,1),
+		    #"Promoted Headers" = Table.PromoteHeaders(#"Removed Top Rows", [PromoteAllScalars=true]),
+		    #"Filtered Rows" = Table.SelectRows(#"Promoted Headers", each ([Indicator Name] <> ""))
+		in
+		    #"Filtered Rows"
+	lineageTag: 59b59be7-e185-4f9f-8f73-1b2cda6fab53
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

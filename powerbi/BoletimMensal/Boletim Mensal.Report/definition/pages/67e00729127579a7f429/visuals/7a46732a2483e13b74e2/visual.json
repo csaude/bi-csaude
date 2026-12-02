@@ -1,0 +1,66 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "7a46732a2483e13b74e2",
+  "position": {
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "height": 158.02816901408451,
+    "width": 488.45070422535213,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Date"
+                    }
+                  },
+                  "Property": "Year"
+                }
+              },
+              "queryRef": "Date.Year",
+              "nativeQueryRef": "Year"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Data Element Values"
+                    }
+                  },
+                  "Property": "ANUAL_TARGET: TX_NEW_Females_Children"
+                }
+              },
+              "queryRef": "Data Element Values.ANUAL_TARGET: TX_NEW_Females_Children",
+              "nativeQueryRef": "ANUAL_TARGET: TX_NEW_Females_Children"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Data Element Values"
+                    }
+                  },
+                  "Property": "ANUAL_TARGET: TX_CURR"
+                }
+              },
+              "queryRef": "Data Element Values.ANUAL_TARGET: TX_CURR",
+              "nativeQueryRef": "ANUAL_TARGET: TX_CURR"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

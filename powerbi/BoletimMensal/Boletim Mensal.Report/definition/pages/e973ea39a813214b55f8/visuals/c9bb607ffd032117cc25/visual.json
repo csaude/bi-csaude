@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "c9bb607ffd032117cc25",
+  "position": {
+    "x": 831.69082125603859,
+    "y": 0,
+    "z": 1000,
+    "height": 174.170692431562,
+    "width": 448.30917874396135,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "card",
+    "autoSelectVisualType": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Data Element Values"
+                    }
+                  },
+                  "Property": "Estomatologia, 25-29_M_Pos"
+                }
+              },
+              "queryRef": "Data Element Values.Estomatologia, 25-29_M_Pos",
+              "nativeQueryRef": "Estomatologia, 25-29_M_Pos"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

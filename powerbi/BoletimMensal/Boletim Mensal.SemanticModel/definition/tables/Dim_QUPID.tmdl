@@ -1,0 +1,72 @@
+table Dim_QUPID
+	lineageTag: 7869373f-6eee-4847-91b7-fa23f1c95dfd
+
+	column 'Nome da Ficha'
+		dataType: string
+		lineageTag: 9f797e4f-949b-40fd-9ea6-e7745f3d2de4
+		summarizeBy: none
+		sourceColumn: Nome da Ficha
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdProgram
+		dataType: string
+		lineageTag: 590394d2-aef5-4077-a21d-67197a12fc0c
+		summarizeBy: none
+		sourceColumn: IdProgram
+
+		annotation SummarizationSetBy = Automatic
+
+	column Programa
+		dataType: string
+		lineageTag: 8637d7f8-cf91-4757-9c5e-35c92bc8ab28
+		summarizeBy: none
+		sourceColumn: Programa
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nome do Elemento de Dados'
+		dataType: string
+		lineageTag: 9a4e504e-46e7-4310-9078-b08cf22fdd07
+		summarizeBy: none
+		sourceColumn: Nome do Elemento de Dados
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'UID do Elemento de Dados'
+		dataType: string
+		lineageTag: 112e6be5-abfe-4732-8bdb-3271f4a7f4c8
+		summarizeBy: none
+		sourceColumn: UID do Elemento de Dados
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Category Option Combo UID'
+		dataType: string
+		lineageTag: 68f6e335-296e-45f9-92cd-1525e37be0b8
+		summarizeBy: none
+		sourceColumn: Category Option Combo UID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'conjunto de opções'
+		dataType: string
+		lineageTag: 817619f3-e373-48fa-a6fb-70932aec9d47
+		summarizeBy: none
+		sourceColumn: conjunto de opções
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_QUPID-fe025d53-420d-48eb-bacc-95bf2cf929df = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(Web.Contents("https://fghmz-my.sharepoint.com/personal/elcidio_tembe_fgh_org_mz/Documents/DATASET_QUPID.xls"), null, true),
+				    #"DATASET OVERVIEW - QUPID1" = Source{[Name="DATASET OVERVIEW - QUPID"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(#"DATASET OVERVIEW - QUPID1", [PromoteAllScalars=true]),
+				    #"Renamed Columns" = Table.RenameColumns(#"Promoted Headers",{{"Program", "Programa"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_ResultType = Table
+

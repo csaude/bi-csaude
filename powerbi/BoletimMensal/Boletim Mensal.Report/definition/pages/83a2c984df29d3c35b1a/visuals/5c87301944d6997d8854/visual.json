@@ -1,0 +1,93 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "5c87301944d6997d8854",
+  "position": {
+    "x": 529.903536977492,
+    "y": 232.540192926045,
+    "z": 6000,
+    "height": 487.71704180064307,
+    "width": 663.66559485530547,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Columns": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Cascata de Sexo"
+                    }
+                  },
+                  "Property": "Cascata de Sexo"
+                }
+              },
+              "queryRef": "Cascata de Sexo.Cascata de Sexo",
+              "nativeQueryRef": "Cascata de Sexo",
+              "active": true
+            }
+          ]
+        },
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Cascata de Faixas etárias"
+                    }
+                  },
+                  "Property": "Cascata de Faixas etárias"
+                }
+              },
+              "queryRef": "Cascata de Faixas etárias.Cascata de Faixas etárias",
+              "nativeQueryRef": "Cascata de Faixas etárias",
+              "active": true
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Data Element Values"
+                    }
+                  },
+                  "Property": "TX_RTT Not Eligible for CD4"
+                }
+              },
+              "queryRef": "Data Element Values.TX_RTT Not Eligible for CD4",
+              "nativeQueryRef": "TX_RTT Not Eligible for CD4"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Data Element Values"
+                    }
+                  },
+                  "Property": "TX_RTT Unknown CD4"
+                }
+              },
+              "queryRef": "Data Element Values.TX_RTT Unknown CD4",
+              "nativeQueryRef": "TX_RTT Unknown CD4"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

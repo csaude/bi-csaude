@@ -1,0 +1,31 @@
+table '<15/15+ (Coarse)'
+	lineageTag: 2eeac8ff-e36e-44f2-a695-520baf9d2d79
+
+	column '<15/15+ (Coarse)'
+		dataType: string
+		lineageTag: 299a78d0-0afe-4262-86b5-8cb1251663e2
+		summarizeBy: none
+		sourceColumn: <15/15+ (Coarse)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Category Option Combo Id'
+		dataType: string
+		lineageTag: c7e0a5df-15bd-49ca-b252-921feb6d5ca3
+		summarizeBy: none
+		sourceColumn: Category Option Combo Id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition '<15/15+ (Coarse)-bb2ca42e-4919-43cd-b3f8-1686b839d0f8' = m
+		mode: import
+		source =
+				let
+				    Source = DHIS2.Contents("https://dhis2.fgh.org.mz/", null, null, null),
+				    Dimensions = Source{[Name="Dimensions"]}[Data],
+				    #"<15/15+ (Coarse)1" = Dimensions{[Name="<15/15+ (Coarse)"]}[Data]
+				in
+				    #"<15/15+ (Coarse)1"
+
+	annotation PBI_ResultType = Table
+

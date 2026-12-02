@@ -1,0 +1,238 @@
+table Dim_Period
+	lineageTag: 9afe0ea1-7cb0-4707-8115-6138dbc020cc
+
+	column periodid
+		dataType: int64
+		formatString: 0
+		lineageTag: cb58b2b0-7c62-4025-841a-f512981c1eab
+		summarizeBy: none
+		sourceColumn: periodid
+
+		annotation SummarizationSetBy = Automatic
+
+	column iso
+		dataType: string
+		lineageTag: 574a6780-5181-4297-a2f3-4c1b0cf05e0c
+		summarizeBy: none
+		sourceColumn: iso
+
+		annotation SummarizationSetBy = Automatic
+
+	column daysno
+		dataType: int64
+		formatString: 0
+		lineageTag: 7222a1c1-45d3-4a53-b71e-2f1148c1a415
+		summarizeBy: none
+		sourceColumn: daysno
+
+		annotation SummarizationSetBy = Automatic
+
+	column startdate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 493f84fe-8e6a-4eb6-9b22-baceb9359b54
+		summarizeBy: none
+		sourceColumn: startdate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column enddate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: e0f9f75e-9876-496e-bb30-2f4093e81e80
+		summarizeBy: none
+		sourceColumn: enddate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: f8e5df9c-d7a6-4c64-bf9b-b22c659a0bed
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column daily
+		dataType: string
+		lineageTag: cfbd677c-650e-415a-87a7-3fddfda79cd5
+		summarizeBy: none
+		sourceColumn: daily
+
+		annotation SummarizationSetBy = Automatic
+
+	column weekly
+		dataType: string
+		lineageTag: 1b024b5c-bad6-41f2-97fd-790ba5332f3e
+		summarizeBy: none
+		sourceColumn: weekly
+
+		annotation SummarizationSetBy = Automatic
+
+	column weeklywednesday
+		dataType: string
+		lineageTag: 88325b8a-6b2d-4d7d-b9e5-3ef6e182cc51
+		summarizeBy: none
+		sourceColumn: weeklywednesday
+
+		annotation SummarizationSetBy = Automatic
+
+	column weeklythursday
+		dataType: string
+		lineageTag: 4196b8df-9a96-44ae-8551-68726cb248ee
+		summarizeBy: none
+		sourceColumn: weeklythursday
+
+		annotation SummarizationSetBy = Automatic
+
+	column weeklysaturday
+		dataType: string
+		lineageTag: fabf2756-1a9b-47a8-a2f6-ab9441fc550b
+		summarizeBy: none
+		sourceColumn: weeklysaturday
+
+		annotation SummarizationSetBy = Automatic
+
+	column weeklysunday
+		dataType: string
+		lineageTag: 327a7eab-8545-4c1c-ac4f-9a2a95df3edf
+		summarizeBy: none
+		sourceColumn: weeklysunday
+
+		annotation SummarizationSetBy = Automatic
+
+	column biweekly
+		dataType: string
+		lineageTag: 6b0180f9-dec9-41ac-a856-5a88bea94c4a
+		summarizeBy: none
+		sourceColumn: biweekly
+
+		annotation SummarizationSetBy = Automatic
+
+	column monthly
+		dataType: string
+		lineageTag: d4de5cda-65ca-43a0-acf7-60a8669e3bb2
+		summarizeBy: none
+		sourceColumn: monthly
+
+		annotation SummarizationSetBy = Automatic
+
+	column bimonthly
+		dataType: string
+		lineageTag: 0d02f208-b3e2-4a32-964d-e69dad46348b
+		summarizeBy: none
+		sourceColumn: bimonthly
+
+		annotation SummarizationSetBy = Automatic
+
+	column quarterly
+		dataType: string
+		lineageTag: 45e8e1d7-6850-449d-8883-4546f919e32c
+		summarizeBy: none
+		sourceColumn: quarterly
+
+		annotation SummarizationSetBy = Automatic
+
+	column sixmonthly
+		dataType: string
+		lineageTag: 84637f18-fcbb-42d9-b619-8fa075ba3843
+		summarizeBy: none
+		sourceColumn: sixmonthly
+
+		annotation SummarizationSetBy = Automatic
+
+	column sixmonthlyapril
+		dataType: string
+		lineageTag: aa52e001-1500-4b23-aeae-c385cb3dc769
+		summarizeBy: none
+		sourceColumn: sixmonthlyapril
+
+		annotation SummarizationSetBy = Automatic
+
+	column sixmonthlynov
+		dataType: string
+		lineageTag: 1e7c4463-2145-4949-8942-9286343f8ef0
+		summarizeBy: none
+		sourceColumn: sixmonthlynov
+
+		annotation SummarizationSetBy = Automatic
+
+	column yearly
+		dataType: string
+		lineageTag: 163eb137-f31c-4a4e-a28f-60def852b6c3
+		summarizeBy: none
+		sourceColumn: yearly
+
+		annotation SummarizationSetBy = Automatic
+
+	column financialapril
+		dataType: string
+		lineageTag: 1cb07f61-b0f9-4192-ab0f-699e881d35e2
+		summarizeBy: none
+		sourceColumn: financialapril
+
+		annotation SummarizationSetBy = Automatic
+
+	column financialjuly
+		dataType: string
+		lineageTag: 084f290b-302f-4d9e-b803-d1fe11b00638
+		summarizeBy: none
+		sourceColumn: financialjuly
+
+		annotation SummarizationSetBy = Automatic
+
+	column financialoct
+		dataType: string
+		lineageTag: 5b46fdae-cfb3-4477-9078-a5305e0089af
+		summarizeBy: none
+		sourceColumn: financialoct
+
+		annotation SummarizationSetBy = Automatic
+
+	column financialnov
+		dataType: string
+		lineageTag: 76cf9e16-5704-4eda-976d-c30ab40e1738
+		summarizeBy: none
+		sourceColumn: financialnov
+
+		annotation SummarizationSetBy = Automatic
+
+	column enddateTime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: b9805044-65a8-4e92-a576-8055089a8871
+		summarizeBy: none
+		sourceColumn: enddateTime
+
+		annotation SummarizationSetBy = Automatic
+
+	column quarterlynov
+		dataType: string
+		lineageTag: 9e7b3184-cb07-4c67-904e-00d271e4b2da
+		summarizeBy: none
+		sourceColumn: quarterlynov
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Period-c3511048-973f-46e4-b1a7-7ff42130358f = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("45.79.248.96:5499", "dhis"),
+				    public__periodstructure = Source{[Schema="public",Item="_periodstructure"]}[Data],
+				    #"Duplicated Column" = Table.DuplicateColumn(public__periodstructure, "enddate", "enddate - Copy"),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Duplicated Column",{{"enddate - Copy", type datetime}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"enddate - Copy", "enddateTime"}}),
+				    #"Filtered Rows" = Table.SelectRows(#"Renamed Columns", each true)
+				in
+				    #"Filtered Rows"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

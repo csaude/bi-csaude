@@ -1,0 +1,139 @@
+table QUPID_US_Link_Double
+	lineageTag: 557c561a-c28f-456c-aae7-b45400f66268
+
+	column dataelement
+		dataType: string
+		lineageTag: 3eae220f-4719-49c6-a99d-53c2c18d7abb
+		summarizeBy: none
+		sourceColumn: dataelement
+
+		annotation SummarizationSetBy = Automatic
+
+	column period
+		dataType: int64
+		formatString: 0
+		lineageTag: 2d2b9f91-a851-48cb-a94b-54bc2a87522e
+		summarizeBy: sum
+		sourceColumn: period
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Org Unit Id'
+		dataType: string
+		lineageTag: fcbf8145-4fa2-4aeb-a4e9-7cea3027cff0
+		summarizeBy: none
+		sourceColumn: Org Unit Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column categoryoptioncombo
+		dataType: string
+		lineageTag: 6d53e05d-8988-4465-b030-6f81053c2c13
+		summarizeBy: none
+		sourceColumn: categoryoptioncombo
+
+		annotation SummarizationSetBy = Automatic
+
+	column value
+		dataType: int64
+		formatString: 0
+		lineageTag: d528b5d0-3883-43a2-a07f-e883620a13e3
+		summarizeBy: sum
+		sourceColumn: value
+
+		annotation SummarizationSetBy = Automatic
+
+	column Condition
+		dataType: string
+		lineageTag: 4c2843f4-d424-4b7c-a2b9-1845649d4ca2
+		summarizeBy: none
+		sourceColumn: Condition
+
+		annotation SummarizationSetBy = Automatic
+
+	column Options
+		dataType: string
+		lineageTag: 0d689635-0bfe-46b3-b35e-cca33c984f0c
+		summarizeBy: none
+		sourceColumn: Options
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column7
+		dataType: string
+		lineageTag: 4d79317b-c8c9-4fae-9379-867c01e3321a
+		summarizeBy: none
+		sourceColumn: Column7
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column8
+		dataType: string
+		lineageTag: d64ef4b3-fdaf-4aba-8920-ff6dda6910ca
+		summarizeBy: none
+		sourceColumn: Column8
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column9
+		dataType: string
+		lineageTag: 53ca48c7-8815-4bb8-9a42-0c157003a7ba
+		summarizeBy: none
+		sourceColumn: Column9
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column10
+		dataType: string
+		lineageTag: 80a35e8e-b027-43cf-bd27-c1caf3107e33
+		summarizeBy: none
+		sourceColumn: Column10
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column11
+		dataType: string
+		lineageTag: 8ed1649e-f13a-43b5-88ce-81978a15f21a
+		summarizeBy: none
+		sourceColumn: Column11
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column12
+		dataType: string
+		lineageTag: 63b9198c-36be-435b-8f97-40902a568897
+		summarizeBy: none
+		sourceColumn: Column12
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column13
+		dataType: string
+		lineageTag: eea86d47-7f0b-4ff1-8c9d-a06e549e91a6
+		summarizeBy: none
+		sourceColumn: Column13
+
+		annotation SummarizationSetBy = Automatic
+
+	partition QUPID_US_Link_Double-e068ff41-5ce3-4a16-9d30-1b7b8a0ef2ec = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(Web.Contents("https://fghmz-my.sharepoint.com/personal/elcidio_tembe_fgh_org_mz/Documents/QUPID_US_Link.xlsm"), null, true),
+				    DHIS2_CSV_Sheet = Source{[Item="DHIS2_CSV",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(DHIS2_CSV_Sheet, [PromoteAllScalars=true]),
+				    #"Removed Columns" = Table.RemoveColumns(#"Promoted Headers",{"attroptioncombo"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Removed Columns",{{"value", Int64.Type}, {"dataelement", type text}, {"period", Int64.Type}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"orgunit", "Org Unit Id"}}),
+				    #"Duplicated Column" = Table.DuplicateColumn(#"Renamed Columns", "dataelement", "dataelement - Copy"),
+				    #"Duplicated Column1" = Table.DuplicateColumn(#"Duplicated Column", "value", "value - Copy"),
+				    #"Reordered Columns" = Table.ReorderColumns(#"Duplicated Column1",{"dataelement", "period", "Org Unit Id", "categoryoptioncombo", "value", "value - Copy", "dataelement - Copy"}),
+				    #"Merged Columns" = Table.CombineColumns(Table.TransformColumnTypes(#"Reordered Columns", {{"value - Copy", type text}}, "en-US"),{"value - Copy", "dataelement - Copy"},Combiner.CombineTextByDelimiter(":", QuoteStyle.None),"Condition"),
+				    #"Added Conditional Column" = Table.AddColumn(#"Merged Columns", "Custom", each if [Condition] = "1:XQzQQ9UZegA" then "DBS" else if [Condition] = "2:XQzQQ9UZegA" then "Plasma" else if [Condition] = "1:Lx37PsWbq0t" then "Commcare" else if [Condition] = "2:Lx37PsWbq0t" then "No" else if [Condition] = "3:Lx37PsWbq0t" then "PISAUDE" else if [Condition] = "4:Lx37PsWbq0t" then "mUzima" else if [Condition] = "5:Lx37PsWbq0t" then "Other" else if [Condition] = "1:v9dPQ9mcPsE" then "iDART" else if [Condition] = "2:v9dPQ9mcPsE" then "InfoCare" else if [Condition] = "1:z6qo6W4P2Qo" then "Sim" else if [Condition] = "2:z6qo6W4P2Qo" then "Não" else if [Condition] = "1:Xt147ksJaNd" then "Sim" else if [Condition] = "2:Xt147ksJaNd" then "Não" else if [Condition] = "1:WYckI3l5TvN" then "Sim" else if [Condition] = "2:WYckI3l5TvN" then "Não" else if [Condition] = "1:WQ1uD4UpejO" then "Sim" else if [Condition] = "2:WQ1uD4UpejO" then "Não" else if [Condition] = "1:w8LTSWam2H3" then "Sim" else if [Condition] = "2:w8LTSWam2H3" then "Não" else if [Condition] = "1:sX0d3t5ekZ5" then "Sim" else if [Condition] = "2:sX0d3t5ekZ5" then "Não" else if [Condition] = "1:SRZcw9TSWb4" then "Sim" else if [Condition] = "2:SRZcw9TSWb4" then "Não" else if [Condition] = "1:sF0Zft2WCZZ" then "Sim" else if [Condition] = "2:sF0Zft2WCZZ" then "Não" else if [Condition] = "1:rl0DpoOGz5o" then "Sim" else if [Condition] = "2:rl0DpoOGz5o" then "Não" else if [Condition] = "1:qqjonKFYLSI" then "Sim" else if [Condition] = "2:qqjonKFYLSI" then "Não" else if [Condition] = "1:Q8F7qvy8t5H" then "Sim" else if [Condition] = "2:Q8F7qvy8t5H" then "Não" else if [Condition] = "1:OXlfd5yLKdG" then "Sim" else if [Condition] = "2:OXlfd5yLKdG" then "Não" else if [Condition] = "1:ocC1nHLRSqJ" then "Sim" else if [Condition] = "2:ocC1nHLRSqJ" then "Não" else if [Condition] = "1:mjA6t72pdzG" then "Sim" else if [Condition] = "2:mjA6t72pdzG" then "Não" else if [Condition] = "1:MHJffnwFfzC" then "Sim" else if [Condition] = "2:MHJffnwFfzC" then "Não" else if [Condition] = "1:LJ5KtNixrDp" then "Sim" else if [Condition] = "2:LJ5KtNixrDp" then "Não" else if [Condition] = "1:KlVwCcohH1u" then "Sim" else if [Condition] = "2:KlVwCcohH1u" then "Não" else if [Condition] = "1:KHehYbMllV3" then "Sim" else if [Condition] = "2:KHehYbMllV3" then "Não" else if [Condition] = "1:jrES9rHjrIr" then "Sim" else if [Condition] = "2:jrES9rHjrIr" then "Não" else if [Condition] = "1:J0b5qMBZKOU" then "Sim" else if [Condition] = "2:J0b5qMBZKOU" then "Não" else if [Condition] = "1:iYVGXooFNdN" then "Sim" else if [Condition] = "2:iYVGXooFNdN" then "Não" else if [Condition] = "1:IuoDhOAtAww" then "Sim" else if [Condition] = "2:IuoDhOAtAww" then "Não" else if [Condition] = "1:IpEXhS4QUYI" then "Sim" else if [Condition] = "2:IpEXhS4QUYI" then "Não" else if [Condition] = "1:iGOA19CsujO" then "Sim" else if [Condition] = "2:iGOA19CsujO" then "Não" else if [Condition] = "1:IdFywYGk5cM" then "Sim" else if [Condition] = "2:IdFywYGk5cM" then "Não" else if [Condition] = "1:IatJUAsTDWs" then "Sim" else if [Condition] = "2:IatJUAsTDWs" then "Não" else if [Condition] = "1:hWFTZcs2Q86" then "Sim" else if [Condition] = "2:hWFTZcs2Q86" then "Não" else if [Condition] = "1:HOpuTTCHbwp" then "Sim" else if [Condition] = "2:HOpuTTCHbwp" then "Não" else if [Condition] = "1:HapeaLCnFpJ" then "Sim" else if [Condition] = "2:HapeaLCnFpJ" then "Não" else if [Condition] = "1:flr0jBRqnz4" then "Sim" else if [Condition] = "2:flr0jBRqnz4" then "Não" else if [Condition] = "1:FldCp31CGz5" then "Sim" else if [Condition] = "2:FldCp31CGz5" then "Não" else if [Condition] = "1:EhNYg6GF77A" then "Sim" else if [Condition] = "2:EhNYg6GF77A" then "Não" else if [Condition] = "1:eDdyt1zUL9v" then "Sim" else if [Condition] = "2:eDdyt1zUL9v" then "Não" else if [Condition] = "1:dYnavmI2SHh" then "Sim" else if [Condition] = "2:dYnavmI2SHh" then "Não" else if [Condition] = "1:csph0eQzLId" then "Sim" else if [Condition] = "2:csph0eQzLId" then "Não" else if [Condition] = "1:aGXWHliKouI" then "Sim" else if [Condition] = "2:aGXWHliKouI" then "Não" else if [Condition] = "1:a2SdD9jNvC7" then "Sim" else if [Condition] = "2:a2SdD9jNvC7" then "Não" else if [Condition] = "1:dJuVRtEMtiz" then "Sim" else if [Condition] = "2:dJuVRtEMtiz" then "Não" else if [Condition] = "1:HsXwWY4wgNS" then "Sim" else if [Condition] = "2:HsXwWY4wgNS" then "Não" else if [Condition] = "1:ODWTHo3e6Ij" then "Sim" else if [Condition] = "2:ODWTHo3e6Ij" then "Não" else if [Condition] = "1:IdFywYGk5cM" then "Sim" else if [Condition] = "2:IdFywYGk5cM" then "Não" else if [Condition] = "1:s4g3fyZrtV6" then "Sim" else if [Condition] = "2:s4g3fyZrtV6" then "Não" else if [Condition] = "1:Rh5DdhUL4k3" then "Sim" else if [Condition] = "2:Rh5DdhUL4k3" then "Não" else if [Condition] = "1:nKZmHS7aOSO" then "Sim" else if [Condition] = "2:nKZmHS7aOSO" then "Não" else if [Condition] = "1:RH8jMT3agNJ" then "Sim" else if [Condition] = "2:RH8jMT3agNJ" then "Não" else if [Condition] = "1:ZfFvqC7ceu5" then "Sim" else if [Condition] = "2:ZfFvqC7ceu5" then "Não" else "Nothing"),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Added Conditional Column",{{"Custom", "Options"}}),
+				    #"Removed Duplicates" = Table.Distinct(#"Renamed Columns1", {"Condition"})
+				in
+				    #"Removed Duplicates"
+
+	annotation PBI_ResultType = Table
+

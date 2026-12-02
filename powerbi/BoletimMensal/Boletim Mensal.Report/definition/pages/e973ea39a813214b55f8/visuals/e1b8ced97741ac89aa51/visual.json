@@ -1,0 +1,52 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "e1b8ced97741ac89aa51",
+  "position": {
+    "x": 832.66435986159172,
+    "y": 422.23760092272204,
+    "z": 2000,
+    "height": 218.50057670126873,
+    "width": 447.33564013840828,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Data Element Values"
+                    }
+                  },
+                  "Property": "Desempenho_Mensal"
+                }
+              },
+              "queryRef": "Data Element Values.Desempenho_Mensal",
+              "nativeQueryRef": "Desempenho_Mensal"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_Mapping"
+                    }
+                  },
+                  "Property": "Indicator Name"
+                }
+              },
+              "queryRef": "Dim_Mapping.Indicator Name",
+              "nativeQueryRef": "Indicator Name"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

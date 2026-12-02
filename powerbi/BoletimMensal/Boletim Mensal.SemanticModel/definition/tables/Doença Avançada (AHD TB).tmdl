@@ -1,0 +1,161 @@
+table 'Doença Avançada (AHD TB)'
+	lineageTag: fff9cd09-8b32-4f30-9685-a465e8c8ccd5
+
+	measure dddddd =
+			CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),'Data Element Values'[Category Option Combo Id] IN {"Rf0PxknCFQk",
+			"XMcIhMopPmZ",
+			"cuCvJWZn0Y4",
+			"xBhjbVBZmJK",
+			"XxqS6clFCad",
+			"S8dAeAVFTDI",
+			"sDy5kPDrnqB",
+			"As6G2BF5QQk"},'Data Element Values'[Data Element Id] IN {"HlgEkHeUhpd",
+			"kIK9vrSvU6J",
+			"Bo2gNxcHNrZ",
+			"PiDeC0iQuIl"})
+		lineageTag: 2941fb03-9b4c-4910-bba1-906f8992d9f7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Pacientes com TB LAM positivo e com GeneXpert Negativo' = ```
+			
+			 VAR positivo = CALCULATE([Doença Avançada (AHD TB)],'Doença Avançada (AHD TB)'[ID do Elemento de Dados]=3803068)
+			 VAR total_testados = CALCULATE([Doença Avançada (AHD TB)],'Doença Avançada (AHD TB)'[ID do Elemento de Dados]=3803067)
+			 RETURN
+			 total_testados-positivo
+			```
+		formatString: 0
+		lineageTag: 98ab1380-6b6c-4989-9463-1923f78cb547
+
+	measure 'Pacientes com TB LAM positivo e com GeneXpert positivo' = CALCULATE([Doença Avançada (AHD TB)],'Doença Avançada (AHD TB)'[ID do Elemento de Dados]=3803068)
+		formatString: 0
+		lineageTag: ebd90147-8c17-4742-b378-2467ceeb990d
+
+	column 'Nome da Ficha'
+		dataType: string
+		lineageTag: b45adf1c-7ec7-4137-9b88-7a0bb974d71b
+		summarizeBy: none
+		sourceColumn: Nome da Ficha
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ID da Ficha'
+		dataType: string
+		lineageTag: 8fc11e36-ed76-4d72-b71d-ed4687f17a5b
+		summarizeBy: none
+		sourceColumn: ID da Ficha
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'UID da Ficha'
+		dataType: string
+		lineageTag: b6949234-d81d-4791-8f2b-64f7a4182aa1
+		summarizeBy: none
+		sourceColumn: UID da Ficha
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nome do Elemento de Dados'
+		dataType: string
+		lineageTag: 4b4e00b3-4647-4273-b2a1-c27c98be9bfe
+		summarizeBy: none
+		sourceColumn: Nome do Elemento de Dados
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ID do Elemento de Dados'
+		dataType: int64
+		formatString: 0
+		lineageTag: ced1c1a2-6494-4ff5-ac1f-a3544966664d
+		summarizeBy: none
+		sourceColumn: ID do Elemento de Dados
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'UID do Elemento de Dados'
+		dataType: string
+		lineageTag: 0244bb01-c2ac-46b4-beae-226a84f6ba66
+		summarizeBy: none
+		sourceColumn: UID do Elemento de Dados
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Category Option Combo Name'
+		dataType: string
+		lineageTag: 59b48602-8056-43a6-be38-a1ebdc6d0b11
+		summarizeBy: none
+		sourceColumn: Category Option Combo Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Category Option Combo ID'
+		dataType: string
+		lineageTag: 49206f01-724d-4610-8168-472b15b50361
+		summarizeBy: none
+		sourceColumn: Category Option Combo ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Category Option Combo UID'
+		dataType: string
+		lineageTag: 3a0971f2-ef25-4c85-8377-7eb983350a96
+		summarizeBy: none
+		sourceColumn: Category Option Combo UID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Legenda Combo PT'
+		dataType: string
+		lineageTag: 0e21d22a-02cc-4794-874d-18d8ba62e90d
+		summarizeBy: none
+		sourceColumn: Legenda Combo PT
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Legenda data elemente PT'
+		dataType: string
+		lineageTag: 076d2f2f-f2bf-44bc-bd82-fc250b7d4c2c
+		summarizeBy: none
+		sourceColumn: Legenda data elemente PT
+
+		annotation SummarizationSetBy = Automatic
+
+	column ElemCat
+		dataType: string
+		lineageTag: 497f9dcd-7e45-4abc-aa2d-7850ca229e99
+		summarizeBy: none
+		sourceColumn: ElemCat
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column1
+		dataType: string
+		lineageTag: 7f690e91-71d6-469e-bd0b-865c8e1a2a8e
+		summarizeBy: none
+		sourceColumn: Column1
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column2
+		dataType: string
+		lineageTag: 7a7e6f46-0b16-4434-bf9b-2daece830eaf
+		summarizeBy: none
+		sourceColumn: Column2
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Doença Avançada (AHD TB)' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("7ZndcuI2FMdf5Uyuktltxl/gsHd8NOQT2KzDkmx3GGELW2BLxJah7Nt0erFXfYq8WI8MoewmbZKtA5nWM5lBsnWso/9P5xzZ+fRp55C5AQGPwnE0EbEkt19vfxdwTnlCQvgJGoLy268EqlOifj0Cu9WjBji1vZ23O2bZ1m3b2sdmJxDjk8NT6oyr2MMhfadmv+u7JHGJR/V9ve+GjHL5DlppNKAxiCEsriRAQ+azQUhhKGKoNyxwRcoleGnMuA8yoMC4G6YJExwmNGbCg90BlTNKOexS7oFHJEVfDYgEl0ECb0DHa/M9IHhzfYS+GLGXOX+gmZpZUs7PqDiPfMOySQt79aVbs0DgxEwytPWgeuHcGRm6Mprb48No0jVG1FTrJ66yogncpMpf5jISkwic6kX3m9s0pP7tH1PKEpjgCKU8LhmHqL/Pbwsg94F0YupzwuVKf0ONcSrlVucoaHrX19g7T8OAxqivH9/+NmUeSQrVcwoDJgOQM4Hu8IS6EDA/gCmLUZdQEG8FxVSP8C7F+7PxuTdy1Po7+2gU4QpIAi6JfZLZIQMSSnUpe2Aq2VQUtHJMWjF9OG1la253u+9dp+l4LX4vbWWGrz1xGc+HokQJyJQCWb+I+5pxME2lerLStqx8aDZ586JXOa3qtRcvCCpCMHGlGBKeWKqKP1zGWU/5x7Js9p/XOYc8X4h5b9NuPn0XEB7KHC+TlV+r1mZOWieBmKmCmtAphj2wKEq5SNLJBBetautKfVt5NTb4Vf1y2G13wo3kbeXnL6mmma6haf9PkXNK2oWS287YBYENpestC209R+hsLz5d3OzdZQ2LU4Oz6vmyQMFgji21NPAppzGRykK95KyYHKgFJJb2pRfGUSvb0htJ4isc39XThf8Fo0cY5VcDChD5BMvWSkgBMLds96IV6HVxMvb1hwDlymMTX+ZKWUA1yag6rHfb/o06VHxIB1JIEt6NsbKvd/TabA+uG3xmKT2c5YClxx2RMBVhBYb8MLSoT5aaLsZkxwbZqSZHN7ERnln3MayZbBZDPxO673pWbjiUzWSxregdkSWKF8NQztYaXY/Lh/E0PLlSxwCPDgluA2zp2feS0WHZ9XTvslLR1gD8w4EZaHZtuYTJtiKlj+L15SAk0d8i2pTc2R0SJgJQMFUsstmbWHR6OMMTClE5exWqf4yl1RXU0Ho/yOk7JkhKOYRVZXF75dHmYaFLC1jG66D1F5zVtOoMglM/Dis7NTQqV4mX3sxKp9XcYH3DaIuRtYK1fVaDVEKr7fxwYGU0xqfDtvklGIyO2zmx4kr3TcTWE04MrySi8HE4jYwpkRG68DibUglbtfkVcQ5Y7WN7iD0/xhWBBW9WR7Uytn6d1xukFh4055VnBBON0BkiiXJGLP5h6tQKOP8WjrkGx8aWW7NvztJeMNImBZxtwzHW4Bxga6bN7AENu5EeFXC2DUdfg6MSmbjSjsfl6odS7+cCzrbhcCGXpnT1ca6kzgNj4p5I2x3GnW5elD7/CQ==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Nome da Ficha" = _t, #"ID da Ficha" = _t, #"UID da Ficha" = _t, #"Nome do Elemento de Dados" = _t, #"ID do Elemento de Dados" = _t, #"UID do Elemento de Dados" = _t, #"Category Option Combo Name" = _t, #"Category Option Combo ID" = _t, #"Category Option Combo UID" = _t, #"Legenda Combo PT" = _t, #"Legenda data elemente PT" = _t, Column1 = _t, Column2 = _t]),
+				    #"Inserted Merged Column" = Table.AddColumn(Source, "ElemCat", each Text.Combine({[UID do Elemento de Dados], [Category Option Combo UID]}, "-"), type text),
+				    #"Replaced Value" = Table.ReplaceValue(#"Inserted Merged Column",".","",Replacer.ReplaceText,{"ID do Elemento de Dados"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Replaced Value",{{"ID do Elemento de Dados", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

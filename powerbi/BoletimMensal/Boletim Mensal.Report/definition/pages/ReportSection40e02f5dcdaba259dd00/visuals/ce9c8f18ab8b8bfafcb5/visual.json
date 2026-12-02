@@ -1,0 +1,194 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "ce9c8f18ab8b8bfafcb5",
+  "position": {
+    "x": 214.79119210326502,
+    "y": 91.359149582384219,
+    "z": 6000,
+    "height": 288.65603644646927,
+    "width": 522.88534548215648,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "columnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Organisation Units"
+                        }
+                      },
+                      "Hierarchy": "Country Hierarchy"
+                    }
+                  },
+                  "Level": "Distrito"
+                }
+              },
+              "queryRef": "Organisation Units.Country Hierarchy.Distrito",
+              "nativeQueryRef": "Country Hierarchy Distrito",
+              "active": false
+            },
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Organisation Units"
+                        }
+                      },
+                      "Hierarchy": "Country Hierarchy"
+                    }
+                  },
+                  "Level": "US"
+                }
+              },
+              "queryRef": "Organisation Units.Country Hierarchy.US",
+              "nativeQueryRef": "Country Hierarchy US",
+              "active": false
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Date"
+                    }
+                  },
+                  "Property": "Mês/Ano"
+                }
+              },
+              "queryRef": "Date.Mês/Ano",
+              "nativeQueryRef": "Mês/Ano",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CACUM_OLD"
+                    }
+                  },
+                  "Property": "VIA-POS<75"
+                }
+              },
+              "queryRef": "CACUM_OLD.VIA-POS<75",
+              "nativeQueryRef": "VIA+ e lesão <75%: Mês Passado",
+              "displayName": "VIA+ e lesão <75%: Mês Passado"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Data Element Values"
+                    }
+                  },
+                  "Property": "SM_CACUM: VIA positivo e lesão < 75% S1FY22"
+                }
+              },
+              "queryRef": "Data Element Values.SM_CACUM: VIA positivo e lesão < 75% S1FY22",
+              "nativeQueryRef": "VIA+ e lesão <75%: Mês Actual",
+              "displayName": "VIA+ e lesão <75%: Mês Actual"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CACUM_OLD"
+                    }
+                  },
+                  "Property": "VIA-POS"
+                }
+              },
+              "queryRef": "CACUM_OLD.VIA-POS",
+              "nativeQueryRef": "VIA+ e lesão >=75%: Mês Passado",
+              "displayName": "VIA+ e lesão >=75%: Mês Passado"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Data Element Values"
+                    }
+                  },
+                  "Property": "CACUM_M-VIA-POS: >=75%+_Lesão OPENMRS"
+                }
+              },
+              "queryRef": "Data Element Values.CACUM_M-VIA-POS: >=75%+_Lesão OPENMRS",
+              "nativeQueryRef": "VIA+ e lesão >=75%: Mês Actual",
+              "displayName": "VIA+ e lesão >=75%: Mês Actual"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'LEEP VIA+ e Lesão'"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'''Segoe UI Semibold'', wf_segoe-ui_semibold, helvetica, arial, sans-serif'"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'center'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

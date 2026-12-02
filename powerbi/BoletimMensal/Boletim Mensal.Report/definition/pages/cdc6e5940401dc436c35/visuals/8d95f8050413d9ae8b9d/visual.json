@@ -1,0 +1,53 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "8d95f8050413d9ae8b9d",
+  "position": {
+    "x": 110.44684129429891,
+    "y": 114.39137134052388,
+    "z": 0,
+    "height": 552.23420647149453,
+    "width": 814.5454545454545,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_DNT"
+                    }
+                  },
+                  "Property": "#Total de Utentes Rastreados e Diagnosticados DNT"
+                }
+              },
+              "queryRef": "Dim_DNT.#Total de Utentes Rastreados e Diagnosticados DNT",
+              "nativeQueryRef": "#Total de Utentes Rastreados e Diagnosticados DNT"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_DNT"
+                    }
+                  },
+                  "Property": "EleCat"
+                }
+              },
+              "queryRef": "Dim_DNT.EleCat",
+              "nativeQueryRef": "EleCat"
+            }
+          ],
+          "showAll": true
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

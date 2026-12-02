@@ -1,0 +1,209 @@
+table Dim_DNT
+	lineageTag: f8296a66-7950-403b-b366-56305e562b34
+
+	measure '#Total de Utentes Novos' =
+			CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),/*
+			'Data Element Values'[Category Option Combo Id] IN {"jF6cd1dU990"},*/
+			'Data Element Values'[Data Element Id] IN {"B9wCzHYb5wE",
+			"ZuZqxYEMDo7",
+			"dmKcZyufm1y",
+			"qE0HAiCkjob",
+			"m1XzZEf33MH",
+			"noVqykizuTs"})
+		formatString: 0
+		lineageTag: cb0a1e2f-5695-4ccb-accc-22a2298490a1
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure '#Total de Utentes Rastreados' =
+			CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),/*
+			'Data Element Values'[Category Option Combo Id] IN {"jF6cd1dU990"},*/
+			'Data Element Values'[Data Element Id] IN {"tMWWMtgPFDQ",
+			"rirWpmo0vPO",
+			"eKPdYjWuMst",
+			"PXlrJm1WKmc",
+			"jO5rS6D0iFS"})
+		formatString: 0
+		lineageTag: 5572d9f9-16bb-48f3-b095-27f8f7b9e9a6
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure '#Total de Utentes Rastreados e Diagnosticados DNT' =
+			CALCULATE(SUM('Data Element Values'[Desempenho Mensal]),/*
+			'Data Element Values'[Category Option Combo Id] IN {"jF6cd1dU990"},*/
+			'Data Element Values'[Data Element Id] IN {"HFgDVXND3Uq",
+			"D10cVawwM2t",
+			"KDWXOVSve4C",
+			"cnp5uUcLvnM",
+			"eDjv6j7J0pY",
+			"ATa06IfUeXs",
+			"NaKet7pM4SH",
+			"EVI8wTwDh90",
+			"hnNAw9eQrKH",
+			"AnEIFwhHFWB",
+			"bPGAUvxyi47",
+			"afn8jbuNafr",
+			"wyTU52k85BA",
+			"JTY2AmopRGy"})
+		formatString: 0
+		lineageTag: a173b5f9-9010-4efb-a2f2-0f4aedf4c90a
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure '% Casos novos' = DIVIDE([#Total de Utentes Novos],[#Total de Utentes Rastreados])
+		formatString: 0%;-0%;0%
+		lineageTag: eb1d0333-afbf-4986-90d0-ac18d6332d7e
+
+	measure '#Total de Utentes Novos e Rastreados' = [#Total de Utentes Novos]+[#Total de Utentes Rastreados]
+		formatString: 0
+		lineageTag: e446697b-8eb4-458c-a80f-a836947580c7
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure '#Total de Utentes Rastreados_OpenMRS' = CALCULATE([#Total de Utentes Rastreados e Diagnosticados DNT],Dim_DNT[D/N]="Rastreados")
+		formatString: 0
+		lineageTag: 1c046fbe-d356-4494-a4a7-7bf387b480fb
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure '#Total de Utentes Diagnóstico_OpenMRS' = CALCULATE([#Total de Utentes Rastreados e Diagnosticados DNT],Dim_DNT[D/N]="Diagnósticados")
+		formatString: 0
+		lineageTag: 661ba7e1-0ac1-451d-99d2-ce05128831ed
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure '% Diagnósticados' = DIVIDE([#Total de Utentes Diagnóstico_OpenMRS],[#Total de Utentes Rastreados_OpenMRS])
+		formatString: 0%;-0%;0%
+		lineageTag: d45e637f-6586-434c-9863-5169cf944938
+
+	column 'Nome do Elemento de Dados.1'
+		dataType: string
+		lineageTag: f45a5d3b-babd-4609-929e-3afd0d7ecdaa
+		summarizeBy: none
+		sourceColumn: Nome do Elemento de Dados.1
+
+		annotation SummarizationSetBy = Automatic
+
+	column Indicadores
+		dataType: string
+		lineageTag: 94a8e8d1-fdee-43bd-9e02-63ae43b19766
+		summarizeBy: none
+		sourceColumn: Indicadores
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Faixa Etaria'
+		dataType: string
+		lineageTag: 253da1b2-a626-4c70-b0cd-14a96112a0ed
+		summarizeBy: none
+		sourceColumn: Faixa Etaria
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sexo
+		dataType: string
+		lineageTag: ee21ec54-9488-4213-9839-449a72c2d13b
+		summarizeBy: none
+		sourceColumn: Sexo
+
+		annotation SummarizationSetBy = Automatic
+
+	column EleCat
+		dataType: string
+		lineageTag: 556c860a-a0c7-45f7-8b8e-b82b7f000e51
+		summarizeBy: none
+		sourceColumn: EleCat
+
+		annotation SummarizationSetBy = Automatic
+
+	column Legenda
+		dataType: string
+		lineageTag: 8ef9e665-edae-4e40-b4c8-7a578b70990e
+		summarizeBy: none
+		sourceColumn: Legenda
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Faixa Etaria2'
+		dataType: string
+		lineageTag: 2255adc2-5398-40d1-b60e-092af24c4b05
+		summarizeBy: none
+		sourceColumn: Faixa Etaria2
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ordem
+		dataType: int64
+		formatString: 0
+		lineageTag: d3daa86e-4fab-4206-9837-d54303ebaed1
+		summarizeBy: sum
+		sourceColumn: Ordem
+
+		annotation SummarizationSetBy = Automatic
+
+	column Legenda_1
+		dataType: string
+		lineageTag: 3645efea-fdad-4fc7-9021-b5b73f69376b
+		summarizeBy: none
+		sourceColumn: Legenda_1
+
+		annotation SummarizationSetBy = Automatic
+
+	column D/N
+		dataType: string
+		lineageTag: a76f8b30-e613-4b9d-b6ae-f8fa87e084cc
+		summarizeBy: none
+		sourceColumn: D/N
+
+		annotation SummarizationSetBy = Automatic
+
+	column Periodo
+		dataType: string
+		lineageTag: 34ad891f-7fcd-4928-a1c8-fc4ae4d59527
+		summarizeBy: none
+		sourceColumn: Periodo
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Legenda (backup)'
+		dataType: string
+		lineageTag: 303b4f2a-dae2-4da6-b518-dd7b53bc20d5
+		summarizeBy: none
+		sourceColumn: Legenda (backup)
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_DNT = m
+		mode: import
+		source = ```
+				let
+				    Source = Excel.Workbook(File.Contents("H:\My Drive\.Projectos\Bolentim mensal\20250930\Resumo Mensal de DNT_Manual.xls"), null, true),
+				    #"DATASET OVERVIEW - Resumo Mensa1" = Source{[Name="DATASET OVERVIEW - Resumo Mensa"]}[Data],
+				    #"Removed Columns" = Table.RemoveColumns(#"DATASET OVERVIEW - Resumo Mensa1",{"Column1", "Column2", "Column3"}),
+				    #"Removed Top Rows" = Table.Skip(#"Removed Columns",2),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Removed Top Rows", [PromoteAllScalars=true]),
+				    #"Extracted Text After Delimiter" = Table.TransformColumns(#"Promoted Headers", {{"Nome do Elemento de Dados", each Text.AfterDelimiter(_, "_"), type text}}),
+				    #"Split Column by Delimiter" = Table.SplitColumn(#"Extracted Text After Delimiter", "Nome do Elemento de Dados", Splitter.SplitTextByDelimiter(":", QuoteStyle.Csv), {"Nome do Elemento de Dados.1", "Nome do Elemento de Dados.2"}),
+				    #"Split Column by Delimiter1" = Table.SplitColumn(#"Split Column by Delimiter", "Category Option Combo Name", Splitter.SplitTextByDelimiter(",", QuoteStyle.Csv), {"Faixa Etaria", "Sexo"}),
+				    #"Removed Columns1" = Table.RemoveColumns(#"Split Column by Delimiter1",{"ID do Elemento de Dados", "Category Option Combo ID"}),
+				    #"Merged Columns" = Table.CombineColumns(#"Removed Columns1",{ "UID do Elemento de Dados", "Category Option Combo UID"},Combiner.CombineTextByDelimiter("-", QuoteStyle.None),"EleCat"),
+				    #"Renamed Columns" = Table.RenameColumns(#"Merged Columns",{{"Nome do Elemento de Dados.2", "Indicadores"}}),
+				    #"Added Custom" = Table.AddColumn(#"Renamed Columns", "Faixa Etaria2", each if [Faixa Etaria] = "0-11 meses" then "0 - 14" 
+				else if [Faixa Etaria] = "1-4 anos" then "0 - 14" 
+				else if [Faixa Etaria] = "5-14 anos" then "0 - 14" 
+				else if [Faixa Etaria] = "0-14 anos" then "0 - 14" 
+				else if [Faixa Etaria] = "15-24 anos" then "15 - 24" 
+				else if [Faixa Etaria] = "25-59 anos" then "25 +" 
+				else if [Faixa Etaria] = ">=65 anos" then "25 +" 
+				else if [Faixa Etaria] = "25 ou +anos" then "25 +" 
+				else null),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Added Custom",{{"Ordem", Int64.Type}}),
+				    #"Sorted Rows" = Table.Sort(#"Changed Type",{{"Ordem", Order.Ascending}})
+				in
+				    #"Sorted Rows"
+				```
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
