@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "5b424420b10d9cf79ac2",
   "position": {
     "x": 207.04225352112675,
@@ -539,100 +539,6 @@
         },
         "type": "Advanced",
         "howCreated": "User"
-      },
-      {
-        "name": "4522e200bdc007e189a1",
-        "field": {
-          "HierarchyLevel": {
-            "Expression": {
-              "Hierarchy": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "Organisation Units"
-                  }
-                },
-                "Hierarchy": "Country Hierarchy"
-              }
-            },
-            "Level": "Distrito"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "a160fc08b8614725881b",
-        "field": {
-          "HierarchyLevel": {
-            "Expression": {
-              "Hierarchy": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "Organisation Units"
-                  }
-                },
-                "Hierarchy": "Country Hierarchy"
-              }
-            },
-            "Level": "US"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "30b815ea5de2a061e9ed",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Date"
-              }
-            },
-            "Property": "Mês/Ano"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "302ab9d577864823c5b5",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Data Element Values"
-              }
-            },
-            "Property": "ATIP_ACT: Est- Tested"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "c89a8a70e8b6715e0099",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Data Element Values"
-              }
-            },
-            "Property": "ATIP_ACT: Est- P"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "3fd0c8a937a9300d5524",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Data Element Values"
-              }
-            },
-            "Property": "ATIP_ACT: Est- Positivity"
-          }
-        },
-        "type": "Advanced"
       }
     ],
     "filterSortOrder": "Custom"

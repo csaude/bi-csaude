@@ -6,6 +6,93 @@ table AllMeasures
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	measure 'TX_PVLS CV Resultados' =
+			
+			VAR _form = IF ( [Date_Month] < 202506, "CV Resultados (até Maio 2025)", "CV Resultados (desde Jun 2025)" )
+			RETURN
+			    CALCULATE ( [Values], BM_Mapping[Indicator _Name_Datim] = _form )
+		formatString: 0
+		lineageTag: 6f9f9853-2d12-44fc-921f-3a1f469ab90f
+
+	measure TX_PVLS_D =
+			VAR _form = IF ( [Date_Month] < 202312, "TX_PVLS_D (até Nov 2023)", "TX_PVLS_D (desde Dez 2023)" )
+			RETURN CALCULATE ( [Values], BM_Mapping[Indicator _Name_Datim] = _form )
+		formatString: 0
+		lineageTag: 841a8f39-b42d-4bca-8de9-7e41709d2984
+
+	measure 'TX_PVLS_D Grávidas' =
+			VAR _form = IF ( [Date_Month] < 202312, "TX_PVLS_D Grávidas (até Nov 2023)", "TX_PVLS_D Grávidas (desde Dez 2023)" )
+			RETURN CALCULATE ( [Values], BM_Mapping[Indicator _Name_Datim] = _form )
+		formatString: 0
+		lineageTag: 6b40afc8-affa-49d5-9ca2-7ffb539d0aa1
+
+	measure 'TX_CURR (5 meses antes)' = CALCULATE ( [Values], BM_Mapping[Indicator _Name_Datim] = "TX_CURR", DATEADD ( 'Date'[Date], -5, MONTH ) )
+		formatString: 0
+		lineageTag: 941d138e-b67f-41f9-97e1-eee55308c31f
+
+	measure 'PMTCT_ART Already on ART (12 meses)' =
+			CALCULATE ( [Values], BM_Mapping[Indicator _Name_Datim] = "PMTCT_ART (Already on ART)",
+			    DATESINPERIOD ( 'Date'[Date], MAX ( 'Date'[Date] ), -12, MONTH ) )
+		formatString: 0
+		lineageTag: eb82daa1-06e2-4511-a7ce-de089b9d043c
+
+	measure 'TX_PVLS Cobertura CV' = DIVIDE ( [TX_PVLS_D], [TX_CURR (5 meses antes)] )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: fddee3b7-15a0-4b51-b203-1682ef159904
+
+	measure 'TX_PVLS Cobertura CV Adultos' = CALCULATE ( [TX_PVLS Cobertura CV], Dim_Idade[Age_Group] <> "<15" )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 11bb0171-8379-4af2-8323-66a15676710c
+
+	measure 'TX_PVLS Cobertura CV Crianças' = CALCULATE ( [TX_PVLS Cobertura CV], Dim_Idade[Age_Group] = "<15" )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: a5a91c0d-1e29-4737-af5c-a1b6d78d8808
+
+	measure 'TX_PVLS Cobertura CV Grávidas' = DIVIDE ( [TX_PVLS_D Grávidas], [PMTCT_ART Already on ART (12 meses)], "" )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: ea8850d1-001c-4223-bc88-a15e7024b409
+
+	measure 'TX_PVLS_D Adultos' = CALCULATE ( [TX_PVLS_D], Dim_Idade[Age_Group] <> "<15" )
+		formatString: 0
+		lineageTag: a22ebf55-72e7-42a9-901d-b2d9c8bb477e
+
+	measure 'TX_PVLS_D Crianças' = CALCULATE ( [TX_PVLS_D], Dim_Idade[Age_Group] = "<15" )
+		formatString: 0
+		lineageTag: 2ed26897-201b-4fed-a3e3-209118fa61bf
+
+	measure 'TX_CURR (5 meses antes) Adultos' = CALCULATE ( [TX_CURR (5 meses antes)], Dim_Idade[Age_Group] <> "<15" )
+		formatString: 0
+		lineageTag: 9307f205-934a-41f3-97a4-783d9fb34e0c
+
+	measure 'TX_CURR (5 meses antes) Crianças' = CALCULATE ( [TX_CURR (5 meses antes)], Dim_Idade[Age_Group] = "<15" )
+		formatString: 0
+		lineageTag: baa4e706-6b59-460e-ac13-703c6304bafb
+
+	measure 'TX_PVLS_D LGO' =
+			VAR _tag = "TX_PVLS_D (eLab and Laboratorio Geral)"
+			VAR _all = CALCULATE ( [Values], BM_Mapping[Indicator _Name_Datim] = _tag )
+			VAR _dup = CALCULATE ( [Values], BM_Mapping[Indicator _Name_Datim] = _tag, BM_Mapping[Idade] = "40-44", BM_Mapping[Sexo] = "Masculino" )
+			RETURN _all + _dup
+		lineageTag: 9a2e6f41-afcd-4bfb-b603-20dec27eea72
+
+	measure 'TX_PVLS_D LGO Adultos' = CALCULATE ( [TX_PVLS_D LGO], Dim_Idade[Age_Group] <> "<15" )
+		lineageTag: f78bf814-a7b5-45d1-a0f7-542f858d3809
+
+	measure 'TX_PVLS_D LGO Crianças' = CALCULATE ( [TX_PVLS_D LGO], Dim_Idade[Age_Group] = "<15" )
+		lineageTag: 381f6c22-395a-49d8-b494-cbc9c50be5fd
+
+	measure 'TX_PVLS Cobertura CV LGO' = DIVIDE ( [TX_PVLS_D LGO], [TX_CURR (5 meses antes)] )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 8a60ae2f-b32a-4286-8bac-b857f1c04c88
+
+	measure 'TX_PVLS Cobertura CV LGO Adultos' = CALCULATE ( [TX_PVLS Cobertura CV LGO], Dim_Idade[Age_Group] <> "<15" )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: f5669ac2-0940-47c3-83e0-f15e058ee004
+
+	measure 'TX_PVLS Cobertura CV LGO Crianças' = CALCULATE ( [TX_PVLS Cobertura CV LGO], Dim_Idade[Age_Group] = "<15" )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 5c7f5d62-81fb-4b65-ad47-2ccead12b599
+
 	column Column1
 		dataType: string
 		isHidden

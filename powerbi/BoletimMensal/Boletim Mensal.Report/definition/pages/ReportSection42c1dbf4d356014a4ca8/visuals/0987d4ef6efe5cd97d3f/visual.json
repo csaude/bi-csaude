@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
-  "name": "fa800aae040479214f4a",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "0987d4ef6efe5cd97d3f",
   "position": {
     "x": 0,
-    "y": 323.43372889854584,
-    "z": 2000,
-    "height": 323.44086021505376,
-    "width": 534.02150537634407,
-    "tabOrder": 2000
+    "y": 328.65593017458133,
+    "z": 4000,
+    "height": 322.05577126720789,
+    "width": 533.50653018002117,
+    "tabOrder": 13000
   },
   "visual": {
     "visualType": "pivotTable",
@@ -27,6 +27,21 @@
                 }
               },
               "queryRef": "Date.Mês/Ano",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "BM_Mapping"
+                    }
+                  },
+                  "Property": "Indicator _Name_Datim_1"
+                }
+              },
+              "queryRef": "BM_Mapping.Indicator _Name_Datim_1",
+              "nativeQueryRef": "Indicator _Name_Datim_1",
               "active": true
             }
           ]
@@ -80,42 +95,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Data Element Values"
+                      "Entity": "AllMeasures"
                     }
                   },
-                  "Property": "Adultos(> = 15anos)não MGL"
+                  "Property": "TX_PVLS CV Resultados"
                 }
               },
-              "queryRef": "Data Element Values.Adultos(> = 15anos)não MGL",
-              "displayName": "Adultos (> = 15anos) não MGL"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Data Element Values"
-                    }
-                  },
-                  "Property": "PGrávidaselactantes"
-                }
-              },
-              "queryRef": "Data Element Values.PGrávidaselactantes",
-              "displayName": "Grávidas e lactantes"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Data Element Values"
-                    }
-                  },
-                  "Property": "Crianças(0-14anos)"
-                }
-              },
-              "queryRef": "Data Element Values.Crianças(0-14anos)",
-              "displayName": "Crianças (0-14anos)"
+              "queryRef": "AllMeasures.TX_PVLS CV Resultados",
+              "nativeQueryRef": "TX_PVLS CV Resultados"
             }
           ]
         }
@@ -124,31 +111,18 @@
     "expansionStates": [
       {
         "roles": [
-          "Rows"
+          "Columns"
         ],
         "levels": [
           {
             "queryRefs": [
-              "Organisation Units.Country Hierarchy.Distrito"
-            ],
-            "isCollapsed": true,
-            "identityKeys": [
-              {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Organisation Units"
-                    }
-                  },
-                  "Property": "Distrito"
-                }
-              }
+              "Date.Mês/Ano"
             ],
             "isPinned": true
           },
           {
             "queryRefs": [
-              "Organisation Units.Country Hierarchy.US"
+              "BM_Mapping.Indicator _Name_Datim_1"
             ],
             "isCollapsed": true,
             "isPinned": true
@@ -318,5 +292,5 @@
     },
     "drillFilterOtherVisuals": true
   },
-  "parentGroupName": "3a4176e65d43572d0792"
+  "parentGroupName": "a4f871c041de595a4f91"
 }

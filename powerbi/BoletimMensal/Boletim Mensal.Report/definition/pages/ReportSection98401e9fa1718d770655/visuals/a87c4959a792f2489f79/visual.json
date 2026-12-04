@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "a87c4959a792f2489f79",
   "position": {
     "x": 742.81690140845069,
@@ -361,100 +361,6 @@
         },
         "type": "Advanced",
         "howCreated": "User"
-      },
-      {
-        "name": "c516fea23c336d88e090",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Date"
-              }
-            },
-            "Property": "Mês/Ano"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "1a13667c086e75aa1521",
-        "field": {
-          "HierarchyLevel": {
-            "Expression": {
-              "Hierarchy": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "Organisation Units"
-                  }
-                },
-                "Hierarchy": "Country Hierarchy"
-              }
-            },
-            "Level": "Distrito"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "2f0e20e36a481d607068",
-        "field": {
-          "HierarchyLevel": {
-            "Expression": {
-              "Hierarchy": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "Organisation Units"
-                  }
-                },
-                "Hierarchy": "Country Hierarchy"
-              }
-            },
-            "Level": "US"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "d696f6b397bb91593689",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Data Element Values"
-              }
-            },
-            "Property": "Total_Contactos Positivos"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "22e9b1242905de5d30ad",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Data Element Values"
-              }
-            },
-            "Property": "CM_Contactos Testados"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "0269f5c20c04b3a899cc",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Data Element Values"
-              }
-            },
-            "Property": "% Contribuição CM"
-          }
-        },
-        "type": "Advanced"
       }
     ],
     "filterSortOrder": "Custom"

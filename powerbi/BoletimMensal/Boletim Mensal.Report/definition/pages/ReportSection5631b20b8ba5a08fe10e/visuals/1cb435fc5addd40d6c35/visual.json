@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "1cb435fc5addd40d6c35",
   "position": {
     "x": 219.792766644893,
@@ -225,6 +225,11 @@
           }
         }
       ]
+    },
+    "syncGroup": {
+      "groupName": "Província",
+      "fieldChanges": true,
+      "filterChanges": true
     },
     "drillFilterOtherVisuals": true
   },

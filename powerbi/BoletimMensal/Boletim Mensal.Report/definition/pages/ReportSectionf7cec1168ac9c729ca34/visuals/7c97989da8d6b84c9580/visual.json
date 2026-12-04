@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "7c97989da8d6b84c9580",
   "position": {
     "x": 205.12175962293796,
@@ -699,114 +699,6 @@
         },
         "type": "Advanced",
         "howCreated": "User"
-      },
-      {
-        "name": "84b665b49d3bd00c0b2e",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Date"
-              }
-            },
-            "Property": "Mês/Ano"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "ae45fbd289729919a5a7",
-        "field": {
-          "HierarchyLevel": {
-            "Expression": {
-              "Hierarchy": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "Organisation Units"
-                  }
-                },
-                "Hierarchy": "Country Hierarchy"
-              }
-            },
-            "Level": "Distrito"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "fa4212d1474e06086ed0",
-        "field": {
-          "HierarchyLevel": {
-            "Expression": {
-              "Hierarchy": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "Organisation Units"
-                  }
-                },
-                "Hierarchy": "Country Hierarchy"
-              }
-            },
-            "Level": "US"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "e5f517fcedd0051ee31d",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Data Element Values"
-              }
-            },
-            "Property": "PTV_CCR: criancas que receberam primeiro teste de HIV"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "90a018c9e450238ea8e9",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Data Element Values"
-              }
-            },
-            "Property": "PTV_CCR: criancas que receberam segundo ou terceiro teste de HIV"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "48e27fe6cda12031d31a",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Data Element Values"
-              }
-            },
-            "Property": "Tendência 2º ou 3º PCR Colhido"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "9cfa79bc808b814b0e00",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Data Element Values"
-              }
-            },
-            "Property": "Tendência 1º PCR Colhido"
-          }
-        },
-        "type": "Advanced"
       }
     ],
     "filterSortOrder": "Custom"

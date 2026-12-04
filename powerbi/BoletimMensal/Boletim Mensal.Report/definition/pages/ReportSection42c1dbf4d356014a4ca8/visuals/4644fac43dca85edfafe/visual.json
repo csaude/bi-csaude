@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
-  "name": "630ca47cc085b1104100",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "4644fac43dca85edfafe",
   "position": {
-    "x": 0.57050532063067294,
+    "x": 1.287549029977086,
     "y": 0,
-    "z": 0,
-    "height": 315.68911917098444,
-    "width": 533.2227979274611,
+    "z": 3500,
+    "height": 320.42922696787861,
+    "width": 531.87998588069183,
     "tabOrder": 0
   },
   "visual": {
@@ -107,6 +107,24 @@
             }
           ]
         },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "BM_Mapping"
+                    }
+                  },
+                  "Property": "Indicator _Name_Datim_1"
+                }
+              },
+              "queryRef": "BM_Mapping.Indicator _Name_Datim_1",
+              "nativeQueryRef": "Indicator _Name_Datim_1"
+            }
+          ]
+        },
         "Y": {
           "projections": [
             {
@@ -114,42 +132,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Data Element Values"
+                      "Entity": "AllMeasures"
                     }
                   },
-                  "Property": "Adultos(> = 15anos)não MGL"
+                  "Property": "TX_PVLS CV Resultados"
                 }
               },
-              "queryRef": "Data Element Values.Adultos(> = 15anos)não MGL",
-              "displayName": "Adultos (> = 15anos) não MGL"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Data Element Values"
-                    }
-                  },
-                  "Property": "PGrávidaselactantes"
-                }
-              },
-              "queryRef": "Data Element Values.PGrávidaselactantes",
-              "displayName": "Grávidas e lactantes"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Data Element Values"
-                    }
-                  },
-                  "Property": "Crianças(0-14anos)"
-                }
-              },
-              "queryRef": "Data Element Values.Crianças(0-14anos)",
-              "displayName": "Crianças (0-14anos)"
+              "queryRef": "AllMeasures.TX_PVLS CV Resultados",
+              "nativeQueryRef": "TX_PVLS CV Resultados"
             }
           ]
         }
@@ -362,7 +352,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#f0a787'"
+                      "Value": "'#F0A787'"
                     }
                   }
                 }
@@ -370,7 +360,30 @@
             }
           },
           "selector": {
-            "metadata": "Data Element Values.Adultos(> = 15anos)não MGL"
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "BM_Mapping"
+                          }
+                        },
+                        "Property": "Indicator _Name_Datim_1"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Adultos (> = 15anos) não MGL'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
           }
         },
         {
@@ -379,9 +392,8 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "ThemeDataColor": {
-                      "ColorId": 2,
-                      "Percent": 0.6
+                    "Literal": {
+                      "Value": "'#41A4FF'"
                     }
                   }
                 }
@@ -389,7 +401,30 @@
             }
           },
           "selector": {
-            "metadata": "Data Element Values.PGrávidaselactantes"
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "BM_Mapping"
+                          }
+                        },
+                        "Property": "Indicator _Name_Datim_1"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Crianças (0-14anos)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
           }
         },
         {
@@ -398,9 +433,8 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "ThemeDataColor": {
-                      "ColorId": 2,
-                      "Percent": 0.2
+                    "Literal": {
+                      "Value": "'#A0D1FF'"
                     }
                   }
                 }
@@ -408,7 +442,30 @@
             }
           },
           "selector": {
-            "metadata": "Data Element Values.Crianças(0-14anos)"
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "BM_Mapping"
+                          }
+                        },
+                        "Property": "Indicator _Name_Datim_1"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Grávidas e lactantes'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
           }
         }
       ],
@@ -584,7 +641,7 @@
     },
     "drillFilterOtherVisuals": true
   },
-  "parentGroupName": "3a4176e65d43572d0792",
+  "parentGroupName": "a4f871c041de595a4f91",
   "filterConfig": {
     "filters": [
       {
@@ -615,7 +672,8 @@
             "Property": "Adultos(> = 15anos)não MGL"
           }
         },
-        "type": "Advanced"
+        "type": "Advanced",
+        "howCreated": "User"
       },
       {
         "name": "Filterd9919ca7181164d55164",
@@ -630,7 +688,8 @@
             "Property": "PGrávidaselactantes"
           }
         },
-        "type": "Advanced"
+        "type": "Advanced",
+        "howCreated": "User"
       },
       {
         "name": "Filtere9a4103240d80a9808a5",
@@ -645,83 +704,8 @@
             "Property": "Crianças(0-14anos)"
           }
         },
-        "type": "Advanced"
-      },
-      {
-        "name": "4b9a15590d04cde62192",
-        "field": {
-          "HierarchyLevel": {
-            "Expression": {
-              "Hierarchy": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "Organisation Units"
-                  }
-                },
-                "Hierarchy": "Country Hierarchy"
-              }
-            },
-            "Level": "Pais"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "1fe375d7290cc30d4ae7",
-        "field": {
-          "HierarchyLevel": {
-            "Expression": {
-              "Hierarchy": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "Organisation Units"
-                  }
-                },
-                "Hierarchy": "Country Hierarchy"
-              }
-            },
-            "Level": "Província"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "a4c9662060609a46a7e4",
-        "field": {
-          "HierarchyLevel": {
-            "Expression": {
-              "Hierarchy": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "Organisation Units"
-                  }
-                },
-                "Hierarchy": "Country Hierarchy"
-              }
-            },
-            "Level": "Distrito"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "f06210f80d8907719686",
-        "field": {
-          "HierarchyLevel": {
-            "Expression": {
-              "Hierarchy": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "Organisation Units"
-                  }
-                },
-                "Hierarchy": "Country Hierarchy"
-              }
-            },
-            "Level": "US"
-          }
-        },
-        "type": "Categorical"
+        "type": "Advanced",
+        "howCreated": "User"
       }
     ],
     "filterSortOrder": "Custom"

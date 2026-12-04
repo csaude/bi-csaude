@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "1dc0c5aa68180980d2c6",
   "position": {
     "x": 203.66197183098592,
@@ -581,114 +581,6 @@
         },
         "type": "Advanced",
         "howCreated": "User"
-      },
-      {
-        "name": "3c64a5c0062226c0ca30",
-        "field": {
-          "HierarchyLevel": {
-            "Expression": {
-              "Hierarchy": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "Organisation Units"
-                  }
-                },
-                "Hierarchy": "Country Hierarchy"
-              }
-            },
-            "Level": "Distrito"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "78d49bbd7c154d429e08",
-        "field": {
-          "HierarchyLevel": {
-            "Expression": {
-              "Hierarchy": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "Organisation Units"
-                  }
-                },
-                "Hierarchy": "Country Hierarchy"
-              }
-            },
-            "Level": "US"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "b1edf8ed935ea11b1538",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Date"
-              }
-            },
-            "Property": "Mês/Ano"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "d424086a2d39434e51b6",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Data Element Values"
-              }
-            },
-            "Property": "DQ_ATSC-ACT:Resultado_Teste_HIV-\"OSM\" Tested"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "5b9b36bd1d632e4e0d6e",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Data Element Values"
-              }
-            },
-            "Property": "DQ_ATSC-ACT:Resultado_Teste_HIV-\"OSM\" Positive"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "19f1d135bc20b2e02b14",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Data Element Values"
-              }
-            },
-            "Property": "Tendência_DQ_ATSC-ACT:Resultado_Teste_HIV-\"OSM\" Positive"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "14c02dbfec5e336595b0",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Data Element Values"
-              }
-            },
-            "Property": "Alcance Meta: % HTS_Community_other"
-          }
-        },
-        "type": "Advanced"
       }
     ],
     "filterSortOrder": "Custom"

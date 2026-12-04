@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "a97435613e64bea0bad4",
   "position": {
     "x": 453.84615384615381,
@@ -239,7 +239,7 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "a1a93233cdc02f5603e9",
+        "name": "4e8b15227d30e9b822cd",
         "field": {
           "HierarchyLevel": {
             "Expression": {

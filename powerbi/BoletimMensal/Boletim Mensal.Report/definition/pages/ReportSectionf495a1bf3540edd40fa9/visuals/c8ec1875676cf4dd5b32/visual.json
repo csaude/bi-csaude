@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "c8ec1875676cf4dd5b32",
   "position": {
     "x": 219.792766644893,
@@ -226,6 +226,11 @@
         }
       ]
     },
+    "syncGroup": {
+      "groupName": "Província",
+      "fieldChanges": true,
+      "filterChanges": true
+    },
     "drillFilterOtherVisuals": true
   },
   "parentGroupName": "5448260e899ecd554557",
@@ -293,25 +298,6 @@
           ]
         },
         "howCreated": "User"
-      },
-      {
-        "name": "e7a1a4b583211c6695c0",
-        "field": {
-          "HierarchyLevel": {
-            "Expression": {
-              "Hierarchy": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "Organisation Units"
-                  }
-                },
-                "Hierarchy": "Country Hierarchy"
-              }
-            },
-            "Level": "Província"
-          }
-        },
-        "type": "Categorical"
       }
     ]
   }

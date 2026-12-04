@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "8674d6e4dd9c6d26242e",
   "position": {
     "x": 205.35211267605632,
@@ -491,34 +491,6 @@
               }
             },
             "Property": "Outros pontos de atip"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "c178206c83211106e253",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Data Element Values"
-              }
-            },
-            "Property": "DQ_ATSC-ACT:Resultado_Teste_HIV-\"ICM\" Tested"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "96ba1a74c0c064538abe",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Data Element Values"
-              }
-            },
-            "Property": "DQ_ATSC-ACT:Resultado_Teste_HIV-\"OSM\" Tested"
           }
         },
         "type": "Advanced"

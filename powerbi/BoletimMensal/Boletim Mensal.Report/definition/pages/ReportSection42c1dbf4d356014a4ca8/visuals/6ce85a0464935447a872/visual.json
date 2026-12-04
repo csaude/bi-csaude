@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
-  "name": "8003fbeef32ae960850d",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "6ce85a0464935447a872",
   "position": {
-    "x": 540.80811752233831,
-    "y": 323.38466029336644,
+    "x": 538.67112671681775,
+    "y": 324.51064012594156,
     "z": 3000,
-    "height": 323.66197183098592,
-    "width": 533.23943661971828,
-    "tabOrder": 3000
+    "height": 322.92652160201834,
+    "width": 533.2900842456188,
+    "tabOrder": 2000
   },
   "visual": {
     "visualType": "pivotTable",
@@ -80,13 +80,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Data Element Values"
+                      "Entity": "AllMeasures"
                     }
                   },
-                  "Property": "TX_PVLS_D (Age/Sex) (Monthly): Denominador"
+                  "Property": "TX_PVLS_D"
                 }
               },
-              "queryRef": "Data Element Values.TX_PVLS_D (Age/Sex) (Monthly): Denominador",
+              "queryRef": "AllMeasures.TX_PVLS_D",
               "nativeQueryRef": "TX_PVLS (D)",
               "displayName": "TX_PVLS (D)"
             },
@@ -95,13 +95,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Data Element Values"
+                      "Entity": "AllMeasures"
                     }
                   },
-                  "Property": "Prev_Tx_Curr-6 Month"
+                  "Property": "TX_CURR (5 meses antes)"
                 }
               },
-              "queryRef": "Data Element Values.Prev_Tx_Curr-6 Month",
+              "queryRef": "AllMeasures.TX_CURR (5 meses antes)",
               "nativeQueryRef": "Tx_Curr-6Month ago",
               "displayName": "Tx_Curr-6Month ago"
             },
@@ -110,26 +110,28 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Data Element Values"
+                      "Entity": "AllMeasures"
                     }
                   },
-                  "Property": "TX_PVLS: Cobertura Viral"
+                  "Property": "TX_PVLS Cobertura CV"
                 }
               },
-              "queryRef": "Data Element Values.TX_PVLS: Cobertura Viral"
+              "queryRef": "AllMeasures.TX_PVLS Cobertura CV",
+              "nativeQueryRef": "TX_PVLS: Cobertura Viral",
+              "displayName": "TX_PVLS: Cobertura Viral"
             },
             {
               "field": {
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Data Element Values"
+                      "Entity": "AllMeasures"
                     }
                   },
-                  "Property": "TX_PVLS_D (Age/Sex) (Monthly): Adultos"
+                  "Property": "TX_PVLS_D Adultos"
                 }
               },
-              "queryRef": "Data Element Values.TX_PVLS_D (Age/Sex) (Monthly): Adultos",
+              "queryRef": "AllMeasures.TX_PVLS_D Adultos",
               "nativeQueryRef": "TX_PVLS (D): 15+",
               "displayName": "TX_PVLS (D): 15+"
             },
@@ -138,13 +140,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Data Element Values"
+                      "Entity": "AllMeasures"
                     }
                   },
-                  "Property": "Prev_Tx_Curr >=15 Anos - 6 Month"
+                  "Property": "TX_CURR (5 meses antes) Adultos"
                 }
               },
-              "queryRef": "Data Element Values.Prev_Tx_Curr >=15 Anos - 6 Month",
+              "queryRef": "AllMeasures.TX_CURR (5 meses antes) Adultos",
               "nativeQueryRef": "Tx_Curr-15+_6Month ago",
               "displayName": "Tx_Curr-15+_6Month ago"
             },
@@ -153,26 +155,28 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Data Element Values"
+                      "Entity": "AllMeasures"
                     }
                   },
-                  "Property": "TX_PVLS: Cobertura Viral Adultos"
+                  "Property": "TX_PVLS Cobertura CV Adultos"
                 }
               },
-              "queryRef": "Data Element Values.TX_PVLS: Cobertura Viral Adultos"
+              "queryRef": "AllMeasures.TX_PVLS Cobertura CV Adultos",
+              "nativeQueryRef": "TX_PVLS: Cobertura Viral Adultos",
+              "displayName": "TX_PVLS: Cobertura Viral Adultos"
             },
             {
               "field": {
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Data Element Values"
+                      "Entity": "AllMeasures"
                     }
                   },
-                  "Property": "TX_PVLS_D (Age/Sex) (Monthly): Criancas"
+                  "Property": "TX_PVLS_D Crianças"
                 }
               },
-              "queryRef": "Data Element Values.TX_PVLS_D (Age/Sex) (Monthly): Criancas",
+              "queryRef": "AllMeasures.TX_PVLS_D Crianças",
               "nativeQueryRef": "TX_PVLS (D): <15",
               "displayName": "TX_PVLS (D): <15"
             },
@@ -181,13 +185,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Data Element Values"
+                      "Entity": "AllMeasures"
                     }
                   },
-                  "Property": "Prev_Tx_Curr < 15 Anos - 6 Month"
+                  "Property": "TX_CURR (5 meses antes) Crianças"
                 }
               },
-              "queryRef": "Data Element Values.Prev_Tx_Curr < 15 Anos - 6 Month",
+              "queryRef": "AllMeasures.TX_CURR (5 meses antes) Crianças",
               "nativeQueryRef": "Tx_Curr-<15_6Month ago",
               "displayName": "Tx_Curr-<15_6Month ago"
             },
@@ -196,26 +200,28 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Data Element Values"
+                      "Entity": "AllMeasures"
                     }
                   },
-                  "Property": "TX_PVLS: Cobertura Viral Crianças"
+                  "Property": "TX_PVLS Cobertura CV Crianças"
                 }
               },
-              "queryRef": "Data Element Values.TX_PVLS: Cobertura Viral Crianças"
+              "queryRef": "AllMeasures.TX_PVLS Cobertura CV Crianças",
+              "nativeQueryRef": "TX_PVLS: Cobertura Viral Crianças",
+              "displayName": "TX_PVLS: Cobertura Viral Crianças"
             },
             {
               "field": {
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Data Element Values"
+                      "Entity": "AllMeasures"
                     }
                   },
-                  "Property": "TX_PVLS_D (Age/Sex) (Monthly): Pregnant"
+                  "Property": "TX_PVLS_D Grávidas"
                 }
               },
-              "queryRef": "Data Element Values.TX_PVLS_D (Age/Sex) (Monthly): Pregnant",
+              "queryRef": "AllMeasures.TX_PVLS_D Grávidas",
               "nativeQueryRef": "TX_PVLS (D): MG",
               "displayName": "TX_PVLS (D): MG"
             },
@@ -224,13 +230,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Data Element Values"
+                      "Entity": "AllMeasures"
                     }
                   },
-                  "Property": "DenominadorCV_12months"
+                  "Property": "PMTCT_ART Already on ART (12 meses)"
                 }
               },
-              "queryRef": "Data Element Values.DenominadorCV_12months",
+              "queryRef": "AllMeasures.PMTCT_ART Already on ART (12 meses)",
               "nativeQueryRef": "Tx_Curr (D): MG",
               "displayName": "Tx_Curr (D): MG"
             },
@@ -239,65 +245,20 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Data Element Values"
+                      "Entity": "AllMeasures"
                     }
                   },
-                  "Property": "TX_PVLS_N: Cobertura de carga de MG"
+                  "Property": "TX_PVLS Cobertura CV Grávidas"
                 }
               },
-              "queryRef": "Data Element Values.TX_PVLS_N: Cobertura de carga de MG",
+              "queryRef": "AllMeasures.TX_PVLS Cobertura CV Grávidas",
+              "nativeQueryRef": "TX_PVLS: Cobertura de carga de MG",
               "displayName": "TX_PVLS: Cobertura de carga de MG"
             }
           ]
         }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "HierarchyLevel": {
-                "Expression": {
-                  "Hierarchy": {
-                    "Expression": {
-                      "SourceRef": {
-                        "Entity": "Organisation Units"
-                      }
-                    },
-                    "Hierarchy": "Country Hierarchy"
-                  }
-                },
-                "Level": "Distrito"
-              }
-            },
-            "direction": "Ascending"
-          }
-        ]
       }
     },
-    "expansionStates": [
-      {
-        "roles": [
-          "Rows"
-        ],
-        "levels": [
-          {
-            "queryRefs": [
-              "Organisation Units.Country Hierarchy.Distrito"
-            ],
-            "isCollapsed": true,
-            "isPinned": true
-          },
-          {
-            "queryRefs": [
-              "Organisation Units.Country Hierarchy.US"
-            ],
-            "isCollapsed": true,
-            "isPinned": true
-          }
-        ],
-        "root": {}
-      }
-    ],
     "objects": {
       "subTotals": [
         {
@@ -433,7 +394,7 @@
     },
     "drillFilterOtherVisuals": true
   },
-  "parentGroupName": "3a4176e65d43572d0792",
+  "parentGroupName": "a4f871c041de595a4f91",
   "filterConfig": {
     "filters": [
       {
@@ -497,7 +458,8 @@
             "Property": "TX_PVLS_N: Cobertura de carga de MG"
           }
         },
-        "type": "Advanced"
+        "type": "Advanced",
+        "howCreated": "User"
       }
     ],
     "filterSortOrder": "Custom"

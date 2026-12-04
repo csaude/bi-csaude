@@ -1,8 +1,8 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "a39dec604b06154cb305",
   "position": {
-    "x": 0,
+    "x": 0.78727677270149354,
     "y": 0,
     "z": 0,
     "height": 315.59449311639548,
@@ -114,42 +114,45 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Data Element Values"
+                      "Entity": "AllMeasures"
                     }
                   },
-                  "Property": "TX_PVLS: Cobertura Viral LGO"
+                  "Property": "TX_PVLS Cobertura CV LGO"
                 }
               },
-              "queryRef": "Data Element Values.TX_PVLS: Cobertura Viral LGO",
-              "nativeQueryRef": "TX_PVLS: Cobertura Viral LGO"
+              "queryRef": "AllMeasures.TX_PVLS Cobertura CV LGO",
+              "nativeQueryRef": "TX_PVLS: Cobertura Viral LGO",
+              "displayName": "TX_PVLS: Cobertura Viral LGO"
             },
             {
               "field": {
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Data Element Values"
+                      "Entity": "AllMeasures"
                     }
                   },
-                  "Property": "TX_PVLS: Cobertura Viral Adultos LGO"
+                  "Property": "TX_PVLS Cobertura CV LGO Adultos"
                 }
               },
-              "queryRef": "Data Element Values.TX_PVLS: Cobertura Viral Adultos LGO",
-              "nativeQueryRef": "TX_PVLS: Cobertura Viral Adultos LGO"
+              "queryRef": "AllMeasures.TX_PVLS Cobertura CV LGO Adultos",
+              "nativeQueryRef": "TX_PVLS: Cobertura Viral Adultos LGO",
+              "displayName": "TX_PVLS: Cobertura Viral Adultos LGO"
             },
             {
               "field": {
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Data Element Values"
+                      "Entity": "AllMeasures"
                     }
                   },
-                  "Property": "TX_PVLS: Cobertura Viral Crianças LGO"
+                  "Property": "TX_PVLS Cobertura CV LGO Crianças"
                 }
               },
-              "queryRef": "Data Element Values.TX_PVLS: Cobertura Viral Crianças LGO",
-              "nativeQueryRef": "TX_PVLS: Cobertura Viral Crianças LGO"
+              "queryRef": "AllMeasures.TX_PVLS Cobertura CV LGO Crianças",
+              "nativeQueryRef": "TX_PVLS: Cobertura Viral Crianças LGO",
+              "displayName": "TX_PVLS: Cobertura Viral Crianças LGO"
             }
           ]
         }
