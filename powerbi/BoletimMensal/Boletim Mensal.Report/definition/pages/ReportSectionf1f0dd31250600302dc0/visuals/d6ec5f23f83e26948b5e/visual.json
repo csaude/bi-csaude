@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
-  "name": "73959e0768ee2b0de700",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "d6ec5f23f83e26948b5e",
   "position": {
-    "x": 561.12676056338023,
-    "y": 405.63380281690138,
-    "z": 3000,
-    "height": 306.76056338028167,
-    "width": 348.169014084507,
-    "tabOrder": 3000
+    "x": 918.19813688374666,
+    "y": 405.95856905865838,
+    "z": 11006,
+    "height": 306.646816112978,
+    "width": 355.43153685822449,
+    "tabOrder": 11006
   },
   "visual": {
     "visualType": "pivotTable",
@@ -80,13 +80,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Data Element Values"
+                      "Entity": "AllMeasures"
                     }
                   },
-                  "Property": "CPN:PTV_CPN- Tested"
+                  "Property": "ATS_ATIP SectorAgeSexHIVStatus"
                 }
               },
-              "queryRef": "Data Element Values.CPN:PTV_CPN- Tested",
+              "queryRef": "AllMeasures.ATS_ATIP SectorAgeSexHIVStatus",
+              "nativeQueryRef": "Testados",
               "displayName": "Testados"
             },
             {
@@ -94,13 +95,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Data Element Values"
+                      "Entity": "AllMeasures"
                     }
                   },
-                  "Property": "CPN:PTV_CPN- P"
+                  "Property": "ATS_ATIP Pos SectorAgeSexHIVStatus"
                 }
               },
-              "queryRef": "Data Element Values.CPN:PTV_CPN- P",
+              "queryRef": "AllMeasures.ATS_ATIP Pos SectorAgeSexHIVStatus",
+              "nativeQueryRef": "Positivos",
               "displayName": "Positivos"
             },
             {
@@ -108,13 +110,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Data Element Values"
+                      "Entity": "AllMeasures"
                     }
                   },
-                  "Property": "%Trend: CPN:PTV_CPN- Tested"
+                  "Property": "% ATS_ATIP Trend"
                 }
               },
-              "queryRef": "Data Element Values.%Trend: CPN:PTV_CPN- Tested",
+              "queryRef": "AllMeasures.% ATS_ATIP Trend",
+              "nativeQueryRef": "% Tendência",
               "displayName": "% Tendência"
             },
             {
@@ -122,13 +125,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Data Element Values"
+                      "Entity": "AllMeasures"
                     }
                   },
-                  "Property": "CPN:PTV_CPN- Positivity"
+                  "Property": "% ATS_ATIP Positivity"
                 }
               },
-              "queryRef": "Data Element Values.CPN:PTV_CPN- Positivity",
+              "queryRef": "AllMeasures.% ATS_ATIP Positivity",
+              "nativeQueryRef": "% Positividade",
               "displayName": "% Positividade"
             }
           ]
@@ -177,36 +181,6 @@
           }
         }
       ],
-      "columnFormatting": [
-        {
-          "properties": {
-            "labelPrecision": {
-              "expr": {
-                "Literal": {
-                  "Value": "0L"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Data Element Values.ATIP_ ACT:SAAJ- Tested"
-          }
-        },
-        {
-          "properties": {
-            "labelPrecision": {
-              "expr": {
-                "Literal": {
-                  "Value": "0L"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Data Element Values.ATIP_ ACT:SAAJ- P"
-          }
-        }
-      ],
       "subTotals": [
         {
           "properties": {
@@ -228,7 +202,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Partners of HIV- Pregnant Women at ANC'"
+                  "Value": "'SAAJ'"
                 }
               }
             },
@@ -335,6 +309,176 @@
           }
         },
         "type": "Advanced",
+        "howCreated": "User"
+      },
+      {
+        "name": "1e0037dbfef6961eda4e",
+        "ordinal": 1,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Date"
+              }
+            },
+            "Property": "Mês/Ano"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "69ac45be5d99ec814202",
+        "ordinal": 2,
+        "field": {
+          "HierarchyLevel": {
+            "Expression": {
+              "Hierarchy": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Organisation Units"
+                  }
+                },
+                "Hierarchy": "Country Hierarchy"
+              }
+            },
+            "Level": "Distrito"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "97bfd5da776e98426f4f",
+        "ordinal": 3,
+        "field": {
+          "HierarchyLevel": {
+            "Expression": {
+              "Hierarchy": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Organisation Units"
+                  }
+                },
+                "Hierarchy": "Country Hierarchy"
+              }
+            },
+            "Level": "US"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "4df6bdf54a1eb64493a5",
+        "ordinal": 4,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "AllMeasures"
+              }
+            },
+            "Property": "ATS_ATIP SectorAgeSexHIVStatus"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "35a4b5106cc5b9c8b102",
+        "ordinal": 5,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "AllMeasures"
+              }
+            },
+            "Property": "ATS_ATIP Pos SectorAgeSexHIVStatus"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "1464fb7321168ce0ffe6",
+        "ordinal": 6,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "AllMeasures"
+              }
+            },
+            "Property": "% ATS_ATIP Trend"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "deac43dfcdba8c92b900",
+        "ordinal": 7,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "AllMeasures"
+              }
+            },
+            "Property": "% ATS_ATIP Positivity"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "64bfcc50b902bd129e5a",
+        "ordinal": 8,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "BM_Mapping"
+              }
+            },
+            "Property": "Support"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "b",
+              "Entity": "BM_Mapping",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "b"
+                          }
+                        },
+                        "Property": "Support"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'CPF'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
         "howCreated": "User"
       }
     ],

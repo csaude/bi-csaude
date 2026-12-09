@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
-  "name": "8e55b565bad7e8c4d083",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "6461f17555dbb2102a17",
   "position": {
-    "x": 917.74647887323943,
-    "y": 76.901408450704224,
-    "z": 5000,
-    "height": 319.43661971830983,
-    "width": 355.77464788732397,
-    "tabOrder": 6000
+    "x": 561.78803654686487,
+    "y": 77.074578184783292,
+    "z": 11002,
+    "height": 323.71322837608983,
+    "width": 347.69198603357796,
+    "tabOrder": 11002
   },
   "visual": {
     "visualType": "lineClusteredColumnComboChart",
@@ -46,6 +46,7 @@
                 }
               },
               "queryRef": "Organisation Units.Country Hierarchy.Distrito",
+              "nativeQueryRef": "Country Hierarchy Distrito",
               "active": false
             },
             {
@@ -65,6 +66,7 @@
                 }
               },
               "queryRef": "Organisation Units.Country Hierarchy.US",
+              "nativeQueryRef": "Country Hierarchy US",
               "active": false
             }
           ]
@@ -76,13 +78,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Data Element Values"
+                      "Entity": "AllMeasures"
                     }
                   },
-                  "Property": "ATIP_ACT: CPF- Tested"
+                  "Property": "ATS_ATIP SectorAgeSexHIVStatus"
                 }
               },
-              "queryRef": "Data Element Values.ATIP_ACT: CPF- Tested",
+              "queryRef": "AllMeasures.ATS_ATIP SectorAgeSexHIVStatus",
+              "nativeQueryRef": "Testados",
               "displayName": "Testados"
             },
             {
@@ -90,13 +93,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Data Element Values"
+                      "Entity": "AllMeasures"
                     }
                   },
-                  "Property": "ATIP_ACT: CPF- P"
+                  "Property": "ATS_ATIP Pos SectorAgeSexHIVStatus"
                 }
               },
-              "queryRef": "Data Element Values.ATIP_ACT: CPF- P",
+              "queryRef": "AllMeasures.ATS_ATIP Pos SectorAgeSexHIVStatus",
+              "nativeQueryRef": "Positivos",
               "displayName": "Positivos"
             }
           ]
@@ -108,13 +112,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Data Element Values"
+                      "Entity": "AllMeasures"
                     }
                   },
-                  "Property": "%Trend: ATIP_ACT: CPF- Tested"
+                  "Property": "% ATS_ATIP Trend"
                 }
               },
-              "queryRef": "Data Element Values.%Trend: ATIP_ACT: CPF- Tested",
+              "queryRef": "AllMeasures.% ATS_ATIP Trend",
+              "nativeQueryRef": "% Tendência",
               "displayName": "% Tendência"
             },
             {
@@ -122,13 +127,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Data Element Values"
+                      "Entity": "AllMeasures"
                     }
                   },
-                  "Property": "ATIP_ACT: CPF- Positivity"
+                  "Property": "% ATS_ATIP Positivity"
                 }
               },
-              "queryRef": "Data Element Values.ATIP_ACT: CPF- Positivity",
+              "queryRef": "AllMeasures.% ATS_ATIP Positivity",
+              "nativeQueryRef": "% Positividade",
               "displayName": "% Positividade"
             }
           ]
@@ -165,13 +171,57 @@
                 }
               }
             },
-            "bold": {
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'''Segoe UI Bold'', wf_segoe-ui_bold, helvetica, arial, sans-serif'"
+                }
+              }
+            },
+            "enableBackground": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            },
+            "enableBackground": {
               "expr": {
                 "Literal": {
                   "Value": "true"
                 }
               }
+            },
+            "backgroundColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E1C233'"
+                    }
+                  }
+                }
+              }
             }
+          },
+          "selector": {
+            "metadata": "AllMeasures.% ATS_ATIP Trend"
           }
         },
         {
@@ -188,13 +238,19 @@
                 }
               }
             },
+            "enableBackground": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
             "backgroundColor": {
               "solid": {
                 "color": {
                   "expr": {
-                    "ThemeDataColor": {
-                      "ColorId": 8,
-                      "Percent": 0.2
+                    "Literal": {
+                      "Value": "'#D64550'"
                     }
                   }
                 }
@@ -202,92 +258,7 @@
             }
           },
           "selector": {
-            "metadata": "Data Element Values.%Trend: ATIP_ACT: CPF- Tested"
-          }
-        },
-        {
-          "properties": {
-            "backgroundColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "ThemeDataColor": {
-                      "ColorId": 9,
-                      "Percent": 0
-                    }
-                  }
-                }
-              }
-            },
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "ThemeDataColor": {
-                      "ColorId": 0,
-                      "Percent": 0
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Data Element Values.ATIP_ACT: CPF- Positivity"
-          }
-        },
-        {
-          "properties": {
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "ThemeDataColor": {
-                      "ColorId": 1,
-                      "Percent": 0
-                    }
-                  }
-                }
-              }
-            },
-            "backgroundTransparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "70L"
-                }
-              }
-            },
-            "enableBackground": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Data Element Values.ATIP_ACT: CPF- Tested"
-          }
-        },
-        {
-          "properties": {
-            "backgroundTransparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "70L"
-                }
-              }
-            },
-            "enableBackground": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Data Element Values.ATIP_ACT: CPF- P"
+            "metadata": "AllMeasures.% ATS_ATIP Positivity"
           }
         }
       ],
@@ -333,13 +304,6 @@
                 }
               }
             },
-            "secShow": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
             "secShowAxisTitle": {
               "expr": {
                 "Literal": {
@@ -357,9 +321,8 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "ThemeDataColor": {
-                      "ColorId": 8,
-                      "Percent": 0.2
+                    "Literal": {
+                      "Value": "'#A0D1FF'"
                     }
                   }
                 }
@@ -367,26 +330,7 @@
             }
           },
           "selector": {
-            "metadata": "Data Element Values.%Trend: ATIP_ACT: CPF- Tested"
-          }
-        },
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "ThemeDataColor": {
-                      "ColorId": 9,
-                      "Percent": 0
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Data Element Values.ATIP_ACT: CPF- Positivity"
+            "metadata": "AllMeasures.ATS_ATIP SectorAgeSexHIVStatus"
           }
         },
         {
@@ -396,7 +340,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#a0d1ff'"
+                      "Value": "'#D64550'"
                     }
                   }
                 }
@@ -404,7 +348,7 @@
             }
           },
           "selector": {
-            "metadata": "Data Element Values.ATIP_ACT: CPF- Tested"
+            "metadata": "AllMeasures.% ATS_ATIP Positivity"
           }
         },
         {
@@ -414,7 +358,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#12239E'"
+                      "Value": "'#E1C233'"
                     }
                   }
                 }
@@ -422,7 +366,7 @@
             }
           },
           "selector": {
-            "metadata": "Data Element Values.ATIP_ACT: CPF- P"
+            "metadata": "AllMeasures.% ATS_ATIP Trend"
           }
         }
       ]
@@ -434,7 +378,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'CPF - Clínicas de Planejamento Familiar'"
+                  "Value": "'PTV_CPN - MG Parceiros HIV+'"
                 }
               }
             },
@@ -543,6 +487,136 @@
           }
         },
         "type": "Advanced",
+        "howCreated": "User"
+      },
+      {
+        "name": "d3f281cf1259dbf944e4",
+        "ordinal": 1,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Date"
+              }
+            },
+            "Property": "Mês/Ano"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "61631faef710ecedeaf4",
+        "ordinal": 2,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "AllMeasures"
+              }
+            },
+            "Property": "ATS_ATIP SectorAgeSexHIVStatus"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "d3cf948f9067a9f2f0d9",
+        "ordinal": 3,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "AllMeasures"
+              }
+            },
+            "Property": "ATS_ATIP Pos SectorAgeSexHIVStatus"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "e94b12da7d457a8c0ad4",
+        "ordinal": 4,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "AllMeasures"
+              }
+            },
+            "Property": "% ATS_ATIP Trend"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "f0f1d61bc8add5b24522",
+        "ordinal": 5,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "AllMeasures"
+              }
+            },
+            "Property": "% ATS_ATIP Positivity"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "e51569b7f326a5cdb844",
+        "ordinal": 6,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "BM_Mapping"
+              }
+            },
+            "Property": "Support"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "b",
+              "Entity": "BM_Mapping",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "b"
+                          }
+                        },
+                        "Property": "Support"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'PTV_CPN'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
         "howCreated": "User"
       }
     ],

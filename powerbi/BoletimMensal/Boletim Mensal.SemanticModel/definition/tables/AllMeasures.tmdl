@@ -93,6 +93,55 @@ table AllMeasures
 		formatString: 0.0%;-0.0%;0.0%
 		lineageTag: 5c7f5d62-81fb-4b65-ad47-2ccead12b599
 
+	measure 'ATS_ATIP SectorAgeSexHIVStatus' =
+			CALCULATE(
+			    [Values],
+			    KEEPFILTERS(
+			        BM_Mapping[Support] IN {
+			            "PTV_CPN",
+			            "PTV_Maternidade",
+			            "ATIP_CPP",
+			            "ATIP_PAV",
+			            "CPF",
+			            "Banco de Sangue",
+			            "Laboratório",
+			            "SAAJ",
+			            "Estomatologia",
+			            "Clínica de TB",
+			            "Consulta Medicina",
+			            "CPN",
+			            "Maternidade",
+			            "CCR",
+			            "Consultas Externas",
+			            "Outros"
+			        }
+			    )
+			)
+		formatString: 0
+		lineageTag: d3478f72-a7ce-4681-97fb-f8fd5bcba51c
+
+	measure 'ATS_ATIP Pos SectorAgeSexHIVStatus' =
+			CALCULATE([ATS_ATIP SectorAgeSexHIVStatus],
+			    KEEPFILTERS(Dim_Resultado[Estado Seriologico] ="Positivo")
+			)
+		formatString: 0
+		lineageTag: 69c17b43-afc9-440a-92f4-29cd517d66cf
+
+	measure '% ATS_ATIP Positivity' = DIVIDE([ATS_ATIP Pos SectorAgeSexHIVStatus],[ATS_ATIP SectorAgeSexHIVStatus])
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: b179848d-13bb-4be8-8117-8174a13d505f
+
+	measure 'ATS_ATIP Previous Qrt SectorAgeSexHIVStatus' = CALCULATE([ATS_ATIP SectorAgeSexHIVStatus],PREVIOUSQUARTER('Date_Table'[Date]))
+		formatString: 0
+		lineageTag: 530e34ae-c713-4e54-af60-db68228fe7e8
+
+	measure '% ATS_ATIP Trend' = DIVIDE([ATS_ATIP SectorAgeSexHIVStatus] -[ATS_ATIP Previous Qrt SectorAgeSexHIVStatus],[ATS_ATIP Previous Qrt SectorAgeSexHIVStatus])
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 840381fd-3ddf-4cfa-ac7f-60cc18fbf137
+
+	measure 'ATS_ATIP sector_label' = SELECTEDVALUE(BM_Mapping[Support])
+		lineageTag: 7aebd691-3dfa-4104-910f-2a7520716876
+
 	column Column1
 		dataType: string
 		isHidden
